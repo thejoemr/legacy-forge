@@ -1,6 +1,82 @@
 # Registro de cambios de LegacyForge
 
-## Sin publicar · Node de los hooks automático y README ilustrado
+## 1.1.0 · 2026-12-01 · Actualizar, enseñar el negocio, preguntar menos
+
+Base: uso real de 1.0. Cinco fallas: delegaba a otra persona datos que
+el humano tenía a la mano (acceso a la base) sin preguntarle; lo
+entrevistaba sobre cosas que se deducían del código o simulándolo;
+pedía resultados en el cuadro de preguntas, que no acepta texto largo ni
+imágenes; había dejado de explicar el negocio mientras se avanzaba en lo
+técnico; y ofrecía versionar la memoria, que es solo local. Además, no
+había forma de actualizar una instalación sin pisar lo que el humano
+cambió.
+
+Nuevo:
+
+- `/lf-actualizar` (quinto punto de entrada) y `--update` en el
+  instalador (`-Update` en `install.ps1`). Instala la versión nueva en
+  una carpeta temporal con las mismas opciones, compara archivo por
+  archivo y muestra el plan (`--dry-run`): nuevos, que se actualizan,
+  que sobran (skills renombradas o quitadas) y los que el humano cambió.
+  Con `--conservar-editados` no los toca. Respalda todo lo que reemplaza
+  o borra, conserva las entradas del equipo en `settings.json`, vuelve a
+  elegir el Node, comprueba el resultado y arranca el hook instalado. No
+  baja de versión sin `--forzar`. Actualiza la instalación de usuario y
+  la del proyecto a la vez.
+- Manifiesto de instalación en `~/.legacyforge-instalaciones/` (versión,
+  opciones, Node y huella de cada archivo). Es local: nunca entra a un
+  proyecto. Las instalaciones de 1.0 sin manifiesto también se
+  actualizan; esa primera vez lo distinto se reemplaza con respaldo.
+- Hook `lf-guard-preguntas`: bloquea en el cuadro de preguntas lo que
+  espera que el humano pegue, adjunte, corra o describa algo, y las
+  preguntas sin opciones. Eso va en el chat.
+- `scripts/actualizacion.mjs` y `scripts/test/actualizar.test.mjs` (29
+  pruebas, en `npm test`). 15 pruebas nuevas de hooks.
+
+Cambiado:
+
+- Quién consigue un dato (`lf-delegacion`, `lf-asistente`,
+  `decisiones.md`): primero un agente, después el humano, que casi
+  siempre tiene la base, los logs y la aplicación; otra persona solo si
+  él no puede. Si no se sabe su acceso, se pregunta dentro del mismo
+  pedido, con la consulta ya lista. Leer en otra área no es D2: D2 es
+  decidir o escribir. La ficha de entornos guarda lo que alcanza el
+  humano.
+- Primero investigar, después preguntar (`lf-asistente`,
+  `lf-comunicacion`, `flujos.md`): ante un pedido, primero un agente;
+  cada pregunta pasa por "¿la responde el código, el historial, la
+  memoria o una simulación?", y al humano se le pide confirmar lo
+  deducido. `lf-simulacion` se usa para cualquier "¿qué pasa con este
+  caso?", no solo para lo intermitente; el Diagnóstico simula siempre el
+  caso concreto. Una pregunta en el informe de un agente dice qué se
+  intentó para responderla.
+- El negocio, mientras se trabaja (`lf-asistente`, `lf-comunicacion`
+  "Hilo de negocio", `lf-negocio`, `flujos.md`, `recorte.md`): cada
+  hallazgo, causa, propuesta y caso de prueba va anclado al proceso, a
+  quién afecta y al porqué de la regla, con espacio propio fuera de los
+  topes de brevedad. Los términos se explican la primera vez y la
+  memoria marca lo ya explicado. Los agentes traen `## Negocio` en su
+  informe. `/lf-cerrar` lista lo aprendido del negocio. El ejemplo de
+  recorte ya no quita la explicación de negocio.
+- Canal (`lf-asistente`, `lf-delegacion`, `lf-comunicacion`): el cuadro
+  de preguntas solo para decisiones cerradas; los pedidos van en el
+  chat y ahí termina el turno.
+- Memoria local (`almacenes.md`, `/lf-configurar`, `lf-memoria`,
+  `lf-versiones`, hooks): `.legacyforge/` nunca se versiona.
+  `/lf-configurar` ya no ofrece versionarla. `lf-inicio` la agrega a
+  `.git/info/exclude` si falta y avisa si encuentra archivos suyos
+  versionados; `lf-guard-git` bloquea `git add` de `.legacyforge/` y el
+  commit si hay archivos suyos en el stage.
+- Bloque de `AGENTS.md` v1.1.0: investigar antes de preguntar, el
+  negocio mientras se trabaja y la memoria local.
+- `/lf-ayuda` recomienda `/lf-actualizar` cuando hay versión nueva.
+
+Sin probar en un asistente real: el contenido de las skills; el patrón
+de `lf-guard-preguntas` con el nombre real de la herramienta de
+preguntas de Copilot (se reconoce por `ask…question`); `install.ps1` en
+Windows.
+
+### También en 1.1.0 · Node de los hooks automático y README ilustrado
 
 Base: los hooks se registraban como `node …/lf-hooks.mjs` y corrían con
 el `node` del PATH. En un proyecto heredado con `.nvmrc`,

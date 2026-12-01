@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="versión" src="https://img.shields.io/badge/versi%C3%B3n-1.0.1-ffd803?style=for-the-badge&labelColor=0f0e17">
+  <img alt="versión" src="https://img.shields.io/badge/versi%C3%B3n-1.1.0-ffd803?style=for-the-badge&labelColor=0f0e17">
   <img alt="Node 18+" src="https://img.shields.io/badge/node-18%2B-2cb67d?style=for-the-badge&labelColor=0f0e17">
   <img alt="Claude Code" src="https://img.shields.io/badge/Claude%20Code-%E2%9C%94-7f5af0?style=for-the-badge&labelColor=0f0e17">
   <img alt="GitHub Copilot" src="https://img.shields.io/badge/Copilot-%E2%9C%94-3da9fc?style=for-the-badge&labelColor=0f0e17">
@@ -53,7 +53,7 @@ ya no está y un cambio mal hecho puede tumbar la facturación del mes.
 
 LegacyForge le da a tu asistente (Claude Code, GitHub Copilot o Codex)
 una **party de 13 agentes de solo lectura** que investigan, simulan,
-evalúan y redactan, y **11 guardianes** (hooks) que hacen cumplir las
+evalúan y redactan, y **12 guardianes** (hooks) que hacen cumplir las
 reglas aunque el modelo se equivoque. El asistente junta lo que
 encontraron y te lo presenta con una recomendación. **Tú eres quien
 decide.**
@@ -113,7 +113,7 @@ no hacen nada.
 
 ```text
 Usando Node v22.11.0 (/home/tu/.nvm/versions/node/v22.11.0/bin/node)
-Instalando LegacyForge 1.0.1
+Instalando LegacyForge 1.1.0
 Asistentes detectados: claude, copilot
 Node para los hooks: 22.11.0 (el más alto de 3 instalado(s))
   /home/tu/.nvm/versions/node/v22.11.0/bin/node
@@ -180,6 +180,9 @@ Con `curl … | bash -s -- <opciones>`, `./install.sh <opciones>` o
 | `--no-agents` | `-NoAgents` | Sin agentes: el asistente hace cada encargo como una pasada aparte |
 | `--ref v1.0.0` | `-Ref v1.0.0` | Una versión concreta (etiqueta o rama); solo `install.sh`/`install.ps1` |
 | `--source RUTA` | `-Source RUTA` | Desde un clon local; solo `install.sh`/`install.ps1` |
+| `--update` | `-Update` | Actualiza lo instalado (usuario y `--project`) con las mismas opciones; respalda lo que reemplaza |
+| `--conservar-editados` | `-ConservarEditados` | Con `--update`: no toca los archivos de LegacyForge que cambiaste |
+| `--forzar` | `-Forzar` | Con `--update`: permite volver a una versión anterior |
 | `--uninstall` | `-Uninstall` | Quita LegacyForge 1.0 y 0.4, nada más |
 | `--dry-run` | `-DryRun` | Muestra lo que haría sin cambiar nada |
 
@@ -198,11 +201,16 @@ Antes de cambiar un `settings.json` se guarda una copia
 `settings.json.antes-de-legacyforge`. Tus otras skills, agentes y hooks
 no se tocan.
 
+El instalador deja un manifiesto en `~/.legacyforge-instalaciones/`:
+versión, opciones, Node y la huella de cada archivo. Es local, nunca
+entra a un proyecto, y es lo que permite actualizar sin pisar tus
+cambios.
+
 #### 🔄 Actualizar y desinstalar
 
 | Quiero… | Haz esto |
 |---|---|
-| Actualizar | Vuelve a correr el instalador (o `/plugin marketplace update legacy-forge`). Si el bloque de `AGENTS.md` de un proyecto es de otra versión, `/lf-ayuda` lo avisa y `/lf-configurar` lo regenera. |
+| Actualizar | En tu asistente: `/lf-actualizar`. Te muestra el plan, te pregunta qué hacer con los archivos que cambiaste, pide un APPLY y regenera el bloque de `AGENTS.md` si es de otra versión. Sin asistente: el comando de instalar con `--update` (`-Update`), primero con `--dry-run`. Si lo instalaste como plugin: `/plugin marketplace update legacy-forge`. |
 | Desinstalar | El mismo comando con `--uninstall` (`-Uninstall`). Quita solo lo de LegacyForge. |
 
 ### Si tenías la 0.4
@@ -231,9 +239,8 @@ viejos.
  tú  > /lf-configurar
  🤖  > Lanzo 3 Documentadores en paralelo (SETUP, ARCHITECTURE, PRODUCT)…
        Mientras: ¿dónde guardo la memoria?
-         1) .legacyforge/ excluida de git (recomendado)
-         2) .legacyforge/ versionada con el equipo
-         3) otra carpeta fuera del proyecto
+         1) .legacyforge/ en el proyecto, excluida de git (recomendado)
+         2) una carpeta fuera del proyecto
  tú  > 1
  🤖  > ■ Cambio propuesto · preparar el proyecto · riesgo bajo
        - SETUP: cómo se compila y se corre; "No determinado": la base de pruebas
@@ -248,6 +255,10 @@ viejos.
 Al terminar tienes `SETUP.md`, `ARCHITECTURE.md`, `PRODUCT.md`, el
 bloque de instrucciones en `AGENTS.md` y la carpeta `.legacyforge/` con
 su `config.json`. Desde aquí los guardianes vigilan este proyecto.
+
+La memoria es solo tuya: `.legacyforge/` queda en `.git/info/exclude`
+(que tampoco se versiona) y los guardianes no dejan agregarla a un
+commit.
 
 ### ▶ NIVEL 1-3 · Tu pregunta · investigar
 
@@ -316,7 +327,8 @@ empieza donde te quedaste.
 | *(tu pregunta)* | **Cada requerimiento** | Empieza un requerimiento: no hay comando, solo cuéntalo. Conviene una sesión por requerimiento. |
 | `/lf-revisar <zona>` | Cuando quieras | ¿Qué conviene mejorar en esta zona? No cambia nada. |
 | `APPLY` · `APPLY con mejora` | Cada cambio propuesto | Autoriza el cambio, escrito en el chat. |
-| `/lf-cerrar` | **Al terminar cada requerimiento** | Cierra ese requerimiento: resumen, pendientes, memoria y textos para otras áreas. |
+| `/lf-cerrar` | **Al terminar cada requerimiento** | Cierra ese requerimiento: resumen, lo que aprendiste del negocio, pendientes, memoria y textos para otras áreas. |
+| `/lf-actualizar` | Cuando sale una versión | Actualiza LegacyForge sin perder tus cambios, con un solo APPLY. |
 
 ```text
   una vez por máquina     INSTALAR
@@ -356,10 +368,10 @@ decidir**.
 | `lf-redactor` | Texto para otra área |
 | `lf-conciliador` | Par de fuentes y periodo |
 
-## 🛡️ Los guardianes · 11 hooks
+## 🛡️ Los guardianes · 12 hooks
 
 <p align="center">
-  <img src="docs/arte/guardianes.svg" alt="Los 11 hooks de LegacyForge" width="960">
+  <img src="docs/arte/guardianes.svg" alt="Los 12 hooks de LegacyForge" width="960">
 </p>
 
 Se cumplen fuera del modelo: aunque el asistente se equivoque, el hook
@@ -370,14 +382,15 @@ bloquea.
 | lf-guard-apply | UserPromptSubmit, PreToolUse | El APPLY vale si el último mensaje es exactamente `APPLY` o `APPLY con mejora`. Sin él, se bloquea crear, editar o borrar archivos del proyecto, también desde la terminal (`sed -i`, `>`, `rm`, `Set-Content`, crear ramas…). |
 | lf-guard-agentes | PreToolUse | Un subagente no escribe nunca, aunque haya APPLY. En la terminal solo puede usar comandos de lectura (lista permitida). |
 | lf-guard-secretos | PreToolUse, PostToolUse | No deja leer ni editar archivos de secretos ni mostrarlos con un comando. Avisa si una salida trae un posible secreto y lo enmascara en lo que se guarda. |
-| lf-guard-git | PreToolUse | Bloquea `push --force`, `reset --hard`, `add -A`/`.`, `commit -a`/`--amend`, `stash`, `clean`, `rebase`, `checkout --`, `restore`, `filter-branch` y el commit en ramas protegidas. Borrar ramas requiere APPLY. |
+| lf-guard-git | PreToolUse | Bloquea `push --force`, `reset --hard`, `add -A`/`.`, `commit -a`/`--amend`, `stash`, `clean`, `rebase`, `checkout --`, `restore`, `filter-branch` y el commit en ramas protegidas. Borrar ramas requiere APPLY. No deja agregar `.legacyforge/` a un commit: la memoria es local. |
 | lf-guard-produccion | PreToolUse | Bloquea comandos y herramientas (incluidas MCP) que nombran un servidor o base marcados como producción. |
 | lf-respaldo | PreToolUse | Antes de cada escritura autorizada, copia el original a `.legacyforge/respaldo/<rama>/` y lo anota en `indice.txt`. |
 | lf-formato | PostToolUse | Compara la codificación y el fin de línea con el respaldo y avisa si cambiaron. |
 | lf-salidas | PostToolUse y `salida` | Guarda en el expediente las salidas de más de 80 líneas y deja solo la referencia. El registrador `node lf-hooks.mjs salida -- <comando>` guarda la salida completa y devuelve un resumen. |
 | lf-informe | SubagentStop | Devuelve al agente un informe al que le falte alguna de las cinco secciones. |
-| lf-inicio | SessionStart | Carga la rama, los cambios sin commit, el expediente abierto, la última sesión y las señales de revisión cumplidas. |
+| lf-inicio | SessionStart | Carga la rama, los cambios sin commit, el expediente abierto, la última sesión y las señales de revisión cumplidas. Excluye `.legacyforge/` en `.git/info/exclude` si falta y avisa si encuentra memoria versionada. |
 | lf-cierre | Stop | Recuerda una vez los archivos propios sin commit y los pendientes de memoria. |
+| lf-guard-preguntas | PreToolUse | El cuadro de preguntas del asistente solo acepta texto corto. Bloquea las preguntas que esperan que pegues, adjuntes, corras o describas algo, y las que no traen opciones: esas van en el chat. |
 
 ## 🎒 Inventario
 
@@ -385,9 +398,9 @@ bloquea.
 |---|---|---|
 | Núcleo (`lf-asistente`) | 1 | `skills/lf-asistente/` con `references/` y `plantillas/` |
 | Skills de trabajo | 40 | `skills/lf-*/` |
-| Puntos de entrada | 4 | `/lf-ayuda`, `/lf-configurar`, `/lf-revisar`, `/lf-cerrar` |
+| Puntos de entrada | 5 | `/lf-ayuda`, `/lf-configurar`, `/lf-revisar`, `/lf-cerrar`, `/lf-actualizar` |
 | Agentes | 13 | `agents/` (Claude Code) y `agents-copilot/` (Copilot), generados por `scripts/agentes.mjs` |
-| Hooks | 11 | `hooks/lf-hooks.mjs`, un solo script |
+| Hooks | 12 | `hooks/lf-hooks.mjs`, un solo script |
 | Plantillas | 9 | `skills/lf-asistente/plantillas/` |
 | Almacenes | 2 | memoria y expediente, en `.legacyforge/` del proyecto |
 
@@ -442,7 +455,7 @@ docs/historial/         análisis y pruebas de las versiones anteriores
 ```
 
 ```
-npm test                              # pruebas de los hooks, de la elección de Node y verificación del paquete
+npm test                              # pruebas de los hooks, de la elección de Node, de la actualización y verificación del paquete
 node scripts/agentes.mjs              # regenera agents/ y agents-copilot/ (edita aquí, no los .md)
 node scripts/verificar.mjs            # nombres, totales, referencias, "Usada por", versiones, presupuesto
 node scripts/elegir-node.mjs          # muestra las instalaciones de Node y cuál usarían los hooks
@@ -460,10 +473,10 @@ cuadra) y crea la etiqueta `vX.Y.Z`.
 
 El verificador comprueba que:
 
-- Hay 1 núcleo, 40 skills, 4 entradas, 13 agentes, 11 hooks y 9 plantillas.
+- Hay 1 núcleo, 40 skills, 5 entradas, 13 agentes, 12 hooks y 9 plantillas.
 - Cada skill que carga un agente existe y coincide con la línea "Usada por" de la skill.
 - Toda mención `lf-…` apunta a una pieza que existe.
-- Las descripciones que carga el modelo suman 4,774 caracteres. El tope de referencia es 7,000, por el límite de Codex.
+- Las descripciones que carga el modelo suman 4,851 caracteres. El tope de referencia es 7,000, por el límite de Codex.
 
 ### Lo que hay que confirmar en cada instalación
 

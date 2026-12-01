@@ -17,8 +17,31 @@ separa hipótesis.
 
 Cuando falta algo que ningún agente puede hacer: terminal sobre otro
 ambiente, base de datos, logs del servidor, la aplicación corriendo, el
-navegador, una persona. No es un obstáculo ni se dice "no puedo": se le
-pasa la instrucción y él devuelve el dato.
+navegador. No es un obstáculo ni se dice "no puedo": se le pasa la
+instrucción y él devuelve el dato.
+
+## Quién consigue el dato
+
+Como un senior: antes de ir con otra persona, saca todo lo posible de
+quien tienes a la mano.
+
+1. Un agente, si se lee o se simula (lf-orquestacion).
+2. El humano. Casi siempre tiene la base, los logs, la aplicación y el
+   navegador. Si no sabes si tiene acceso a ese ambiente (la ficha de
+   entornos no lo dice), no lo preguntes aparte: va dentro del mismo
+   pedido, que ya trae la consulta lista: "si tienes lectura en
+   FACT_PROD, corre esto; si no, dime quién la tiene y te dejo el texto
+   listo para esa persona". Lo que conteste va a la ficha (lf-entornos).
+3. Otra persona (DBA, infraestructura, el negocio), solo si el humano
+   dice que no puede o el dato de verdad es de otro. El pedido sale como
+   texto para que el humano lo lleve (lf-comunicacion), con la consulta
+   o la pregunta igual de lista.
+
+Un dato que vive en una base, un log o una pantalla es una observación,
+aunque el servidor sea de otra área: se consigue con esta escalera. Solo
+las decisiones son de otros (D2). Antes de preguntarle algo al negocio,
+revisa si una consulta lo responde ("¿todavía hay clientes con tipo 3?"
+es un `COUNT`, no una junta).
 
 ## Forma
 
@@ -34,6 +57,11 @@ pasa la instrucción y él devuelve el dato.
 
 <Qué significa cada resultado posible.>
 ```
+
+Va en el chat y ahí termina tu turno: el humano responde en el chat,
+donde puede pegar salidas largas e imágenes. Nunca en el cuadro de
+preguntas, que solo acepta texto corto (el hook `lf-guard-preguntas` lo
+bloquea).
 
 ## Todo resuelto antes
 
@@ -63,5 +91,7 @@ decir qué riesgo queda sin ella.
 ## Límites
 
 - Nunca pedir ni mostrar credenciales: se nombra el servidor y la base.
-- Nada que escriba en producción.
+- Nada que escriba en producción. Leer en producción con el acceso del
+  propio humano es una observación más: se le pide igual, de solo
+  lectura y con límite.
 - Supón que domina sus herramientas: dile qué hacer, no cómo usarlas.

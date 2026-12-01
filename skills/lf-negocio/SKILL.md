@@ -25,12 +25,33 @@ se pierda.
 5. Estado de cada dato: confirmado (por el humano o el negocio, con
    fecha), deducido del código, o desconocido.
 
+## Enseñar mientras se trabaja (el asistente)
+
+No es una sección aparte ni algo que el humano tenga que pedir: va en el
+hilo de cada mensaje (lf-comunicacion, "Hilo de negocio").
+
+- En cada flujo hay un momento de negocio: la causa contada como impacto
+  en el proceso; la regla detrás del cambio y a quién afecta; qué notará
+  el usuario cuando se aplique; los casos de prueba en palabras del
+  negocio (`../lf-asistente/references/flujos.md`).
+- Dosis: un término o regla nuevo se explica una vez, en la frase donde
+  aparece; lo que la memoria marca como ya explicado se usa sin
+  explicar. Si el humano dice "eso ya lo sé", se marca así.
+- Lo que los agentes encuentran del negocio llega en la sección
+  `## Negocio` de su informe; de ahí sale lo que se cuenta.
+- Al cerrar el requerimiento, la lista de lo aprendido (/lf-cerrar).
+
 ## Entrega
 
-El significado propuesto con su fuente y su estado. Si hay algo que
-solo sabe el negocio, la pregunta lista para que el humano la lleve,
-dirigida al área que probablemente sabe (cobranza, contabilidad,
-operación), mostrando lo que ya se encontró.
+El significado propuesto con su fuente y su estado. Si algo no lo
+responde el código:
+
+1. Si los datos lo responden ("¿todavía hay clientes con tipo 3?",
+   "¿desde cuándo se usa este estado?"), es una consulta que corre el
+   humano (lf-delegacion), no una pregunta al negocio.
+2. Si no, se le pregunta al humano si lo sabe, mostrando lo encontrado.
+3. Solo si él no lo sabe: la pregunta lista para que la lleve, dirigida
+   al área que probablemente sabe (cobranza, contabilidad, operación).
 
 ## Decide
 

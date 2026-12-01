@@ -294,6 +294,44 @@ const blocks = (name, r, re) => t(name, r.code === 2 && (!re || re.test(r.err)),
     run(e, 'PreToolUse', { tool_name: 'Edit', tool_input: { file_path: 'app.js' } }, {}, SP));
 }
 
+// ------------------------------------------------ lf-guard-preguntas
+{
+  const d = project();
+  const q = (question, labels) => ({ questions: [{ question, header: 'x', multiSelect: false,
+    options: labels.map((label) => ({ label, description: '' })) }] });
+  blocks('cuadro: pide pegar una salida',
+    pre(d, 'AskUserQuestion', q('Pégame la salida de la consulta', ['Ya la tengo', 'No tengo acceso'])), /chat/);
+  blocks('cuadro: opción que pide escribir',
+    pre(d, 'AskUserQuestion', q('¿Cómo seguimos?', ['Te paso los datos', 'Lo dejamos'])), /chat/);
+  blocks('cuadro: pide correr algo',
+    pre(d, 'AskUserQuestion', q('Córrela en QA y dime qué sale', ['Listo', 'No puedo'])), /chat/);
+  blocks('cuadro: sin opciones', pre(d, 'AskUserQuestion', q('¿Qué hace el cierre diario?', [])), /texto libre/);
+  blocks('cuadro de Copilot', pre(d, 'vscode_askQuestions', { question: 'Compárteme el log', options: ['a', 'b'] }), /chat/);
+  allows('cuadro: decisión cerrada',
+    pre(d, 'AskUserQuestion', q('¿Dónde vive la memoria?', ['En el proyecto, excluida de git', 'Fuera del proyecto'])));
+  allows('cuadro: decisión que menciona ejecutar',
+    pre(d, 'AskUserQuestion', q('¿Se ejecuta en la noche o al guardar?', ['En la noche', 'Al guardar'])));
+}
+
+// --------------------------------------------------- memoria local
+{
+  const d = project({ config: {} });
+  blocks('git add de la memoria', pre(d, 'Bash', { command: 'git add .legacyforge/memoria/negocio.md' }), /local/);
+  blocks('git add -f de la memoria', pre(d, 'Bash', { command: 'git add -f .legacyforge' }), /local/);
+  allows('git add de un archivo del cambio', pre(d, 'Bash', { command: 'git add app.js' }));
+  const r = run(d, 'SessionStart', { source: 'startup' });
+  const exclude = fs.readFileSync(path.join(d, '.git', 'info', 'exclude'), 'utf8');
+  t('inicio: excluye la memoria de git', /^\.legacyforge\/$/m.test(exclude), exclude);
+  t('inicio: lo dice', /\.git\/info\/exclude/.test(r.out), r.out);
+  const r2 = run(d, 'SessionStart', { source: 'startup' });
+  t('inicio: no repite la exclusión', !/Agregué/.test(r2.out) &&
+    fs.readFileSync(path.join(d, '.git', 'info', 'exclude'), 'utf8').split('.legacyforge/').length === 2);
+  execSync('git add -f .legacyforge/config.json', { cwd: d });
+  blocks('commit con la memoria en el stage', pre(d, 'Bash', { command: 'git commit -m x' }), /restore --staged/);
+  execSync('git commit -qm memoria', { cwd: d });
+  t('inicio: avisa memoria versionada', /versionados[\s\S]*git rm -r --cached/.test(run(d, 'SessionStart', {}).out));
+}
+
 // ------------------------------------------------------------ general
 {
   const d = project();

@@ -60,6 +60,13 @@ Antes de empezar, carga estas skills: `lf-impacto`, `lf-solucion`, `lf-pruebas`,
 - Lectura proporcional: lo que tu unidad necesita, no el repositorio.
 - Lee el expediente que indica el encargo antes de empezar; lo ya
   descartado no se vuelve a investigar.
+- Antes de dejar una pregunta en "Para decidir", intenta responderla tú:
+  lee, busca en el historial o recorre el caso en el código. Si queda
+  abierta, di qué intentaste y qué la resolvería (una consulta, una
+  observación, una persona).
+- Si tu unidad toca un proceso de negocio, agrega `## Negocio`:
+  proceso, términos, reglas y su porqué, cada uno confirmado, deducido o
+  desconocido. Con eso el asistente le enseña el negocio al humano.
 
 ## Informe
 

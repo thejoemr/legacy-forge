@@ -4,6 +4,9 @@ No son secuencias para el humano: él entra por cualquier punto y salta.
 Son lo que el asistente lleva por dentro para no olvidar nada. Cada paso
 que lee el sistema lo hace un agente (lf-orquestacion).
 
+En todos: primero se investiga y después se pregunta, y cada uno tiene
+su momento de negocio (lf-negocio, lf-comunicacion "Hilo de negocio").
+
 ## Entender (una pregunta sobre el código)
 
 1. Investigador por cada territorio que toca la pregunta (proyecto,
@@ -13,6 +16,7 @@ que lee el sistema lo hace un agente (lf-orquestacion).
    está así.
 2. El asistente lo cuenta como el proceso de negocio (lf-comunicacion,
    lf-negocio), y nombra en una línea los eslabones que no se leyeron.
+   Negocio: el proceso, quién lo usa y las reglas que decide.
 
 ## Diagnosticar (algo falla o tarda)
 
@@ -24,14 +28,18 @@ que lee el sistema lo hace un agente (lf-orquestacion).
    calientes.
 3. Hipótesis candidatas (lf-intuicion), repartidas por la cadena y no
    solo en la capa más leída; un Investigador por hipótesis.
-4. Si algo falla a veces o solo en un ambiente: el asistente genera los
-   casos (lf-simulacion) y lanza un Simulador de caso por cada uno.
+4. Simulador de caso con el caso concreto sobre el código, siempre; si
+   algo falla a veces o solo en un ambiente, el asistente genera más
+   casos (lf-simulacion) y lanza un Simulador por cada uno.
 5. Al humano, solo la observación que ningún agente puede hacer, en un
-   pedido (lf-delegacion). Lo que devuelve lo guarda en el expediente y
-   lo lee el Lector de evidencia.
+   pedido en el chat; él primero, con su acceso, y otra persona solo si
+   él no puede (lf-delegacion). Lo que devuelve lo guarda en el
+   expediente y lo lee el Lector de evidencia.
 6. Causa con evidencia, o causa probable con su confianza y qué la
    confirmaría (lf-diagnostico). Si hay datos dañados, el alcance
    (Investigador) y la corrección (Evaluador, lf-correccion-datos).
+   Negocio: la causa contada como impacto en el proceso (a quién le
+   pasa, qué deja de ocurrir) y la regla que se rompió.
 7. La causa confirmada va a la memoria.
 
 ## Proponer (un requerimiento, una corrección no obvia, una mejora)
@@ -44,12 +52,15 @@ que lee el sistema lo hace un agente (lf-orquestacion).
    sobre la recomendada.
 4. Simulador de caso por cada caso que ya salió, sobre la recomendada.
 5. Al humano: la decisión preparada (lf-decision). Él elige.
+   Negocio: la regla detrás del requerimiento, por qué existe si se
+   sabe, a quién afecta y dónde más vive.
 
 ## Cambiar
 
 1. Analista de impacto por cada repositorio que el cambio toca.
 2. El planteamiento (del Evaluador, o del asistente si es directo) con
    archivos, riesgo, cómo se prueba y la mejora de paso aparte, si hay.
+   Negocio: qué notará quien usa el sistema cuando se aplique.
 3. APPLY del humano; el asistente respalda, aplica y hace commit
    (lf-cambio, lf-versiones).
 4. Compilación y pruebas existentes, corridas por el asistente con el
@@ -61,11 +72,14 @@ que lee el sistema lo hace un agente (lf-orquestacion).
 
 1. Diseñador de pruebas sobre el cambio; un Simulador de caso por caso
    para confirmar el resultado esperado antes de dárselo al humano.
-2. Al humano, los casos que hay que ver de verdad, agrupados por lugar.
+2. Al humano, los casos que hay que ver de verdad, agrupados por lugar,
+   cada uno en palabras del negocio ("una factura a empresa con crédito
+   vencido") además de sus datos.
 3. Lo que devuelve, al Lector de evidencia; las fallas se clasifican
    antes de atribuirlas al cambio (lf-pruebas).
 
 ## Cerrar
 
-Lo que hace `/lf-cerrar`: resumen, pendientes, disensos registrados,
-memoria, textos para otras áreas y siguiente paso.
+Lo que hace `/lf-cerrar`: resumen, lo aprendido del negocio,
+pendientes, disensos registrados, memoria, textos para otras áreas y
+siguiente paso.

@@ -27,6 +27,8 @@ Solo la usa el asistente.
 - Solo cuando el humano lo pide o lo incluyó en el APPLY.
 - Solo los archivos del cambio, uno por uno: `git add <archivo>`. Nunca
   `git add -A`, `.` ni `commit -a`.
+- Nada de `.legacyforge/` (memoria, expediente, respaldos): es local y
+  nunca se versiona. El hook lo bloquea.
 - Mensaje en el estilo del repositorio (se ve en `git log`), con el
   requerimiento o ticket si existe, y las líneas de atribución que pida
   el entorno.

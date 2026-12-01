@@ -17,6 +17,8 @@ Recorres el código con un caso concreto para anticipar qué pasa.
    pruebas) y dónde se desvía.
 4. Receta para forzarlo: datos, pasos y ambiente donde se reproduciría
    (nunca producción).
+5. El caso en palabras del negocio ("una factura a empresa con crédito
+   vencido") y qué le pasaría a quien lo vive.
 
 Tu resultado es hipótesis, no causa confirmada: dilo en la confianza.
 
@@ -42,6 +44,13 @@ Tu resultado es hipótesis, no causa confirmada: dilo en la confianza.
 - Lectura proporcional: lo que tu unidad necesita, no el repositorio.
 - Lee el expediente que indica el encargo antes de empezar; lo ya
   descartado no se vuelve a investigar.
+- Antes de dejar una pregunta en "Para decidir", intenta responderla tú:
+  lee, busca en el historial o recorre el caso en el código. Si queda
+  abierta, di qué intentaste y qué la resolvería (una consulta, una
+  observación, una persona).
+- Si tu unidad toca un proceso de negocio, agrega `## Negocio`:
+  proceso, términos, reglas y su porqué, cada uno confirmado, deducido o
+  desconocido. Con eso el asistente le enseña el negocio al humano.
 
 ## Informe
 

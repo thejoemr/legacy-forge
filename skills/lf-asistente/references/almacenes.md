@@ -3,12 +3,21 @@
 Los escribe solo el asistente. Los agentes los leen. El humano elige
 dónde viven, los ve, los corrige y los borra.
 
+Son de uso local: nunca entran al repositorio del proyecto. Guardan
+salidas de comandos, datos de casos y respaldos que no son para el
+equipo ni para el historial de git.
+
 ## Ubicación
 
-Por defecto `.legacyforge/` en la raíz del proyecto, excluida de git con
-`.git/info/exclude` (no ensucia el repositorio). El humano puede pedir
-otra cosa al configurar el proyecto: versionarla con el equipo, o fuera del proyecto
-(`LF_HOME`). Lo que eligió queda en `.legacyforge/config.json`.
+Por defecto `.legacyforge/` en la raíz del proyecto, siempre excluida de
+git con `.git/info/exclude`, que es local y tampoco se versiona. La otra
+opción es fuera del proyecto (`LF_HOME`). Lo que eligió queda en
+`.legacyforge/config.json`.
+
+El hook de inicio agrega la exclusión si falta y avisa si encuentra
+archivos de `.legacyforge/` ya versionados; `lf-guard-git` bloquea un
+`git add` que los incluya. Con otro control de versiones (Subversion,
+TFS), se le dice al humano cómo excluirla; el asistente no lo cambia.
 
 ```
 .legacyforge/

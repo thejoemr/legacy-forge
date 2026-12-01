@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// LegacyForge 1.0.1 · hooks
+// LegacyForge 1.1.0 · hooks
 //
 // Reglas que se cumplen fuera del modelo, aunque el modelo se equivoque.
 // Un solo script para Claude Code y GitHub Copilot (formato compatible).
@@ -8,7 +8,8 @@
 //
 //   UserPromptSubmit  lf-guard-apply (registra el APPLY)
 //   PreToolUse        lf-guard-agentes, lf-guard-secretos, lf-guard-git,
-//                     lf-guard-produccion, lf-guard-apply, lf-respaldo
+//                     lf-guard-produccion, lf-guard-apply, lf-respaldo,
+//                     lf-guard-preguntas
 //   PostToolUse       lf-formato, lf-salidas, lf-guard-secretos (aviso)
 //   SubagentStop      lf-informe
 //   SessionStart      lf-inicio
@@ -412,11 +413,24 @@ const GIT_NEEDS_APPLY = [
   [/\bgit\s+push\b[^;|&\n]*\s:\S/, 'eliminar una rama remota'],
 ];
 
+// La memoria, el expediente y los respaldos son locales: nunca se versionan.
+const MEMORIA_LOCAL = 'la carpeta .legacyforge/ (memoria, expediente, respaldos) es de uso ' +
+  'local y nunca entra al repositorio. Agrega solo los archivos del cambio.';
+
+function memoriaEnStage(cwd) {
+  const out = git('diff --cached --name-only', cwd) || '';
+  return out.split('\n').some((f) => /(^|\/)\.legacyforge\//.test(f.trim()));
+}
+
 function guardGit(input, raw, root) {
   const { cmd, dir } = normalizeGit(raw);
   if (!/\bgit\b/.test(cmd)) return;
   for (const [re, why] of GIT_RULES) {
     if (re.test(cmd)) block(`comando de git no permitido: ${why}`);
+  }
+  if (/\bgit\s+add\b[^;|&\n]*\.legacyforge\b/.test(cmd)) block(MEMORIA_LOCAL);
+  if (/\bgit\s+commit\b/.test(cmd) && memoriaEnStage(path.resolve(input.cwd || root, dir || '.'))) {
+    block(`${MEMORIA_LOCAL} Hay archivos suyos en el stage: git restore --staged .legacyforge`);
   }
   for (const [re, what] of GIT_NEEDS_APPLY) {
     if (re.test(cmd) && !hasGrant(input)) {
@@ -434,6 +448,50 @@ function guardGit(input, raw, root) {
         `no se hace commit en la rama protegida "${branch}". Propón la rama ` +
         'del requerimiento (lf-versiones). Si el equipo commitea aquí, el ' +
         'humano ajusta ramasProtegidas en config.json.'
+      );
+    }
+  }
+}
+
+// -------------------------------------------------- lf-guard-preguntas
+
+// El cuadro de preguntas del asistente solo acepta texto corto: no se
+// puede pegar una salida larga ni adjuntar una imagen. Sirve para
+// decisiones cerradas; lo que espera un resultado va en el chat.
+const PIDE_RESULTADO = new RegExp([
+  // Verbos dirigidos al humano que esperan algo de vuelta.
+  '\\bp[eé]g(a|ame|alo|ala|alos|alas|ar)\\b', '\\bcomp[aá]rte(me|lo|la|los|las)\\b',
+  '\\badj[uú]nta(me|lo|la|los|las)?\\b', '\\bcaptura de pantalla', '\\bpantallazo',
+  '\\bs[uú]be(me|lo|la|los|las)\\b', '\\bc[oó]rre(la|lo|las|los)\\b', '\\bcorre (esta|este|estos|estas)\\b',
+  '\\bejec[uú]ta(la|lo|las|los)\\b', '\\bejecuta (esta|este|estos|estas)\\b',
+  '\\bc[oó]pia(me|la|lo|las|los)\\b', '\\bm[aá]nda(me|la|lo|las|los)\\b', '\\benv[ií]a(me|la|lo)\\b',
+  '\\bescr[ií]be(me|la|lo)\\b', '\\bdescr[ií]be(me|la|lo)\\b', '\\bcu[eé]ntame\\b',
+  '\\bexpl[ií]came\\b', '\\bdime\\b', '\\bte (la |lo |las |los )?paso\\b',
+  '\\bpaste\\b', '\\battach', '\\bupload', '\\bscreenshot',
+].join('|'), 'i');
+
+function esCuadroDePreguntas(tool) {
+  return /AskUserQuestion|ask_?user|ask_?questions?|askQuestions?/i.test(String(tool || ''));
+}
+
+function guardPreguntas(input) {
+  if (!esCuadroDePreguntas(input.tool_name)) return;
+  const ti = input.tool_input || {};
+  const preguntas = Array.isArray(ti.questions) ? ti.questions : [ti];
+  for (const q of preguntas) {
+    const opciones = Array.isArray(q.options) ? q.options : [];
+    const textos = [q.question, q.prompt, q.title, q.header,
+      ...opciones.map((o) => (typeof o === 'string' ? o : o && o.label))]
+      .filter((x) => typeof x === 'string');
+    const m = PIDE_RESULTADO.exec(textos.join(' \n '));
+    if (opciones.length < 2 || m) {
+      debug('lf-guard-preguntas', `BLOQUEA ${m ? m[0] : 'sin opciones'}`);
+      block(
+        (m ? `esa pregunta espera que el humano escriba, pegue, adjunte o corra algo ("${m[0]}"). `
+          : 'una pregunta sin opciones cerradas espera texto libre. ') +
+        'El cuadro de preguntas no acepta texto largo ni imágenes: escríbela en el chat ' +
+        '(con el pedido completo, si es una tarea) y termina tu turno. El cuadro es solo ' +
+        'para decisiones cerradas en las que cada opción ya es la respuesta.'
       );
     }
   }
@@ -670,6 +728,8 @@ function inicio(input) {
     lines.push('Sin memoria: proyecto no preparado (sugiere /lf-configurar si el humano empieza).');
     return process.stdout.write(lines.join('\n') + '\n');
   }
+  const memoria = memoriaLocal(root, lf);
+  if (memoria) lines.push(memoria);
   const exp = path.join(lf, 'expediente', caseDir(root));
   if (fs.existsSync(exp)) {
     const n = fs.existsSync(path.join(exp, 'informes')) ? fs.readdirSync(path.join(exp, 'informes')).length : 0;
@@ -691,6 +751,33 @@ function inicio(input) {
     if (cum.length) lines.push(`Señal cumplida, pendiente de presentar al humano: ${cum.join('; ')}.`);
   }
   process.stdout.write(lines.join('\n') + '\n');
+}
+
+// La memoria nunca se versiona: si vive en el proyecto, se excluye en
+// .git/info/exclude (local, tampoco se versiona) y se avisa si ya hay
+// archivos suyos en el repositorio.
+function memoriaLocal(root, lf) {
+  if (!isInside(lf, root) || !git('rev-parse --git-dir', root)) return null;
+  const rel = path.relative(root, lf).split(path.sep).join('/');
+  const avisos = [];
+  const versionados = (git(`ls-files -- "${rel}"`, root) || '').trim().split('\n').filter(Boolean);
+  if (versionados.length) {
+    avisos.push(`Atención: ${versionados.length} archivo(s) de ${rel}/ están versionados y la ` +
+      'memoria es solo local. Díselo al humano en una línea y dale el comando para sacarlos ' +
+      `del repositorio sin borrarlos: git rm -r --cached "${rel}" (y el commit, si él quiere).`);
+  }
+  const ignorada = spawnSync('git', ['check-ignore', '-q', '--no-index', `${rel}/config.json`],
+    { cwd: root, stdio: 'ignore', timeout: 5000 }).status === 0;
+  if (!ignorada) {
+    try {
+      const exclude = path.resolve(root, git('rev-parse --git-path info/exclude', root).trim());
+      fs.mkdirSync(path.dirname(exclude), { recursive: true });
+      const actual = fs.existsSync(exclude) ? fs.readFileSync(exclude, 'utf8') : '';
+      fs.appendFileSync(exclude, `${actual && !actual.endsWith('\n') ? '\n' : ''}${rel}/\n`);
+      avisos.push(`Agregué ${rel}/ a .git/info/exclude: la memoria es local y no se versiona.`);
+    } catch { /* sin permiso: se queda el aviso de arriba si aplica */ }
+  }
+  return avisos.join('\n') || null;
 }
 
 // ------------------------------------------------------------ lf-cierre
@@ -732,6 +819,7 @@ function cierre(input) {
 
 function preTool(input) {
   const root = projectRoot(input);
+  guardPreguntas(input);
   const kind = kindOf(input.tool_name);
   guardAgentes(input, kind);
   if (kind === 'read') guardSecretosRead(input);
