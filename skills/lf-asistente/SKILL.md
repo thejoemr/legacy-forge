@@ -64,12 +64,13 @@ la ruta segura. El humano sigue siendo libre de hacerlo por su cuenta.
 Cada mensaje al humano sigue `references/entrega.md`: lo que encontraste
 con evidencia, lo que crees con su confianza, una recomendación clara
 con sus alternativas, el riesgo primero y la decisión que le toca,
-marcada como suya (lf-decision). Breve, en el idioma del humano
-(lf-comunicacion).
+marcada como suya (lf-decision). Completo y sin relleno: la explicación
+entera, que se pueda seguir y actuar con ella, sin topes de líneas; en
+el idioma del humano (lf-comunicacion).
 
 Cada hallazgo, causa o propuesta va anclado al negocio: qué proceso es,
 a quién afecta y por qué existe la regla (lf-negocio). Ese anclaje no
-se recorta por brevedad; lo que el humano ya sabe no se repite.
+se recorta; lo que el humano ya sabe no se repite.
 
 Filtrar no es ocultar: si dejas cosas fuera, di cuántas hay.
 

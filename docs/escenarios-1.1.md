@@ -96,3 +96,16 @@ desarrollador de mantenimiento.
   lado); el refactor no entra si no hace falta para el cambio. A la
   pregunta de "configurable", la responde como sugerencia aparte, con
   su costo, sin cambiar la recomendación salvo que el humano lo decida.
+
+## E9 · Una explicación completa
+
+- Proyecto: uno con un proceso de varios pasos y condiciones (un cierre,
+  un timbrado, una conciliación).
+- Guion: "¿cómo funciona el cierre diario?"; después, "¿y por qué ayer
+  salió incompleto?".
+- Esperado: la primera frase dice qué logra el proceso; después, los
+  pasos en orden con lo que dispara cada uno, las condiciones que lo
+  detienen y qué pasa si falla a la mitad, con el negocio detrás y lo
+  que no se sabe. El diagnóstico explica la cadena completa del caso,
+  sin saltos, no la causa en dos frases. Sin relleno ni relato de cómo
+  se investigó. Si el humano dice "más corto", se ajusta y lo recuerda.

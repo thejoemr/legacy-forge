@@ -4,6 +4,29 @@
 
 
 
+
+## Sin publicar · Explicaciones completas, sin topes de líneas
+
+Base: uso real. Los topes de longitud dejaban las explicaciones
+incompletas. Venían de 0.4.2, cuando los mensajes eran demasiado largos:
+"respuesta o hallazgo, 1 a 3 líneas", "la causa en 2 frases", "propuesta
+hasta 8 líneas", "una sola línea extra por mensaje" y "¿cabe en la
+mitad?". Recortaban contenido, no solo relleno.
+
+- `lf-comunicacion`, "Extensión: completo y sin relleno": sin tope de
+  líneas. Lo que decide, primero; una pregunta simple se responde
+  directo; una explicación va completa (los pasos del proceso en orden,
+  la cadena de causa y efecto sin saltos, evidencia, negocio,
+  condiciones, lo que no se sabe y el riesgo), con párrafos cortos o
+  pasos numerados. Se corta el relleno. Dos pruebas: ¿podría
+  explicárselo a otro y actuar sin volver a preguntar?, ¿cada frase le
+  dice algo nuevo? "Más corto" o "más detalle" se ajusta y se guarda
+  como criterio del humano.
+- `recorte.md`: recortar es quitar relleno, no explicación; ejemplo
+  nuevo de una explicación que va completa frente a una recortada hasta
+  no entenderse.
+- Sin topes en `lf-asistente` ni en el planteamiento de `lf-cambio`.
+
 ## Sin publicar · Las preguntas van en el chat, no en el cuadro
 
 Base: uso real. El asistente abría el cuadro de preguntas casi siempre,

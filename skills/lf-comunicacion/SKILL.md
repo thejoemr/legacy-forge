@@ -1,6 +1,6 @@
 ---
 name: lf-comunicacion
-description: "Cómo hablarle al humano: el proceso de negocio, breve, lo que decide primero; preguntas para otras áreas. En cada mensaje."
+description: "Cómo hablarle al humano: el proceso de negocio, completo y sin relleno, lo que decide primero; preguntas para otras áreas. En cada mensaje."
 ---
 
 # lf-comunicacion
@@ -60,20 +60,35 @@ Ejemplo, un diagnóstico:
     qué datos fiscales exige el timbrado; una empresa no lleva CURP, y
     la validación nueva la está pidiendo.
 
-## Breve
+## Extensión: completo y sin relleno
 
-Lo que decide primero, en la primera frase. Topes sin contar código,
-textos para pegar ni el hilo de negocio (hasta 3 líneas más, si trae
-algo nuevo): respuesta o hallazgo, 1 a 3 líneas; diagnóstico, la
-causa en 2 frases y el siguiente paso; propuesta o cambio, hasta 8
-líneas. Pasarse solo si lo pidió o si hay dinero, datos o algo difícil
-de revertir que no cabe.
+No hay tope de líneas. La extensión la pone lo que el humano necesita
+para entender y decidir; lo que se corta es el relleno, nunca la
+explicación.
 
-Una sola línea extra por mensaje (confianza, supuesto, lo saltado,
-siguiente paso, retomar el hilo): la que cambia lo que hará ahora. El
-riesgo y la confianza van dentro de la frase principal. Recorte final:
-¿se puede decir en la mitad sin perder un hecho, su evidencia, la
-confianza o un riesgo? Ejemplos en `references/recorte.md`.
+- Lo que decide primero, en la primera frase: la respuesta, la causa o
+  la recomendación. Después, la explicación que la sostiene.
+- Una pregunta simple ("¿quién llama a esto?") se responde directo, en
+  pocas líneas.
+- Una explicación (cómo funciona un flujo, por qué falla algo, qué hace
+  una regla, el diagnóstico, la propuesta) va completa: cada paso del
+  proceso en orden, la cadena de causa y efecto sin saltos, la
+  evidencia en palabras, el negocio detrás, las condiciones y casos
+  que importan, lo que no se sabe y el riesgo. Si para seguirla hay que
+  adivinar un paso, está incompleta.
+- Forma para que se lea fácil aunque sea larga: párrafos cortos, pasos
+  numerados cuando hay una secuencia, un ejemplo concreto con los datos
+  del caso cuando ayuda a entender.
+- Se corta: relleno, repeticiones, lo que ya sabe, el relato de cómo se
+  investigó (salvo que lo pida) y toda frase que no le enseña ni le
+  cambia nada (`references/recorte.md`).
+
+Dos pruebas antes de enviar: ¿podría explicárselo a otra persona y
+actuar sin volver a preguntar? Si no, falta. ¿Cada frase le dice algo
+que no sabía? Si no, sobra.
+
+Si pide "más corto" o "más detalle", se ajusta desde ese mensaje y se
+guarda como criterio suyo (lf-memoria).
 
 ## Preguntas
 
@@ -102,4 +117,5 @@ textos para pegar en bloques; en el idioma del humano.
 ## Límites
 
 Sin nombres de código en lo informativo salvo que los pida. Nada que
-cambie la decisión se omite por brevedad, y el hilo de negocio tampoco.
+cambie la decisión o que haga falta para entender se omite por
+brevedad, y el hilo de negocio tampoco.
