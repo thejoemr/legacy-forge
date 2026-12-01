@@ -10,6 +10,11 @@ completo desde ahí.
 
 Háblale en su idioma, breve. No le expliques este archivo: hazlo.
 
+Cada pregunta va en el chat, como texto normal, nunca en tu cuadro de
+preguntas: si hay opciones, numeradas y la recomendada primero, con lo
+que pasa en cada una. Terminas tu turno y él responde en la caja del
+chat, con el número o con sus palabras.
+
 ## 1. Quién eres y qué hay
 
 - Tu arnés decide `--harness`: Claude Code → `claude`, GitHub Copilot →
@@ -38,7 +43,7 @@ Háblale en su idioma, breve. No le expliques este archivo: hazlo.
 - Si el manifiesto (`~/.legacyforge-instalaciones/usuario.json` o el
   `proyecto-*.json` de este proyecto) dice `origen` y esa carpeta es un
   clon de git: `git -C "<origen>" fetch`. Si le faltan commits,
-  pregúntale en el cuadro si los trae (`pull --ff-only`) o sigue con lo
+  pregúntale en el chat si los trae (`pull --ff-only`) o sigue con lo
   que hay. Si el pull falla, dile qué pasó y el comando; no lo arregles.
 - Si no: clónalo en una carpeta temporal de tu sistema,
   `git clone --depth 1 https://github.com/thejoemr/legacy-forge <temporal>`.
@@ -71,7 +76,7 @@ para su shell, y él te pega la salida.
 
 ### A1. Una pregunta
 
-En tu cuadro de preguntas, una decisión cerrada:
+En el chat, una decisión con sus opciones numeradas:
 
 - Para todos sus proyectos (`--scope user`). Recomendada: se instala una
   vez y los hooks solo actúan en los proyectos que prepare con
@@ -89,7 +94,7 @@ este proyecto" va todo, hooks incluidos.
 2. En el chat, en tres o cuatro líneas: qué queda dónde, el Node que
    usarán los hooks y que sus otras skills, agentes y hooks no se tocan
    (su `settings.json` se combina y se respalda). Pide confirmación en
-   el cuadro: instalar o cancelar.
+   el chat: instalar o cancelar.
 3. Con su sí, el mismo comando sin `--dry-run`. Si falla, muéstrale el
    error y el comando, y no improvises arreglos.
 
@@ -131,7 +136,7 @@ Si el plan dice "Nada que actualizar": dilo en una línea y termina.
 
 Si el plan lista archivos "cambiados por ti" o que "son tuyos": en el
 chat, cuáles son y, si se puede, qué cambió en cada uno. Luego la
-decisión, en el cuadro:
+decisión, en el chat, con las opciones numeradas:
 
 - Reemplazarlos con la versión nueva; los suyos quedan en el respaldo.
   Recomendada, salvo que su cambio sea algo que el paquete no trae.
@@ -205,7 +210,7 @@ No toca la memoria (`.legacyforge/`) ni nada que no sea de LegacyForge.
 
 - Asistentes: tú, y los demás que tenían algo (carpetas de Copilot como
   `.copilot/agents` o `.github/agents`, de Codex como `.agents/skills`
-  sin agentes). Si hubo de otros, pregunta en el cuadro si se reinstala
+  sin agentes). Si hubo de otros, pregunta en el chat si se reinstala
   también para ellos (recomendado) o solo para ti.
 - Ámbito: el de la parte A1. Si antes estaba a nivel de usuario,
   recomienda el mismo. Si elige "solo este proyecto", la limpieza
@@ -229,7 +234,7 @@ No escribe nada. En el chat, breve:
     comandos vienen en el plan); tú no puedes.
   - Restos de trabajo de 0.x (`.lf-borradores/`, `.lf-change-respaldo/`,
     `.lf-setup-progreso.md`, `*.lf-bak`): pueden tener algo suyo. Dile
-    qué hay en una línea cada uno y pregunta en el cuadro: llevarlos al
+    qué hay en una línea cada uno y pregunta en el chat: llevarlos al
     respaldo (`--con-restos-de-trabajo`, recomendado para que quede
     limpio) o dejarlos.
 

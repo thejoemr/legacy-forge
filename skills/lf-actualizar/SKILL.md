@@ -17,7 +17,7 @@ cambiar cómo se actualiza sin que te quedes con pasos viejos.
    el sistema operativo:
    - Si el manifiesto de `~/.legacyforge-instalaciones/` dice `origen` y
      esa carpeta es un clon de git: `git -C "<origen>" fetch`, y si le
-     faltan commits, pregúntale en el cuadro si los trae
+     faltan commits, pregúntale en el chat si los trae
      (`pull --ff-only`) o sigue con lo que hay.
    - Si no: `git clone --depth 1 https://github.com/thejoemr/legacy-forge <temporal>`.
      Sin git, descarga y descomprime

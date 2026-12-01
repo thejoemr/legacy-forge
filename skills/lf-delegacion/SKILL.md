@@ -60,8 +60,7 @@ es un `COUNT`, no una junta).
 
 Va en el chat y ahí termina tu turno: el humano responde en el chat,
 donde puede pegar salidas largas e imágenes. Nunca en el cuadro de
-preguntas, que solo acepta texto corto (el hook `lf-guard-preguntas` lo
-bloquea).
+preguntas (el hook `lf-guard-preguntas` lo bloquea).
 
 ## Todo resuelto antes
 

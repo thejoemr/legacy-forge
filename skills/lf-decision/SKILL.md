@@ -29,8 +29,9 @@ información completa.
 3. Una decisión a la vez. Si hay varias, la que destraba a las demás
    primero; las de la misma prioridad que no dependen entre sí pueden ir
    juntas.
-4. En el chat, prosa corta; el cuadro de opciones solo para decisiones
-   cerradas con opciones cortas, cada una diciendo qué pasará.
+4. En el chat, prosa corta, con las opciones numeradas en el texto, cada
+   una diciendo qué pasará; nunca en el cuadro de preguntas
+   (`../lf-asistente/references/entrega.md`, "Canal").
 5. Con la respuesta: si tuvo consecuencias, al registro
    (lf-plantilla-registro); si fue contra la recomendación,
    lf-disentimiento.

@@ -3,6 +3,30 @@
 
 
 
+
+## Sin publicar · Las preguntas van en el chat, no en el cuadro
+
+Base: uso real. El asistente abría el cuadro de preguntas casi siempre,
+también al empezar, en lugar de escribir la pregunta en el chat. Causas:
+`/lf-configurar`, `/lf-actualizar`, `lf-decision` e `INSTALAR.md` (cinco
+lugares) mandaban decisiones al cuadro; "decisión cerrada" es tan amplio
+que casi cualquier pregunta cabe; y el hook solo bloqueaba lo que pedía
+pegar o correr algo.
+
+- Toda pregunta va en el chat, como texto: si hay opciones, numeradas,
+  la recomendada primero y con lo que pasa en cada una. El humano
+  responde en la caja del chat, con el número o con sus palabras.
+  `entrega.md`, "Canal", trae el formato con un ejemplo.
+- `lf-guard-preguntas` bloquea el cuadro de preguntas siempre. Con
+  `"cuadroDePreguntas": true` en `config.json` lo permite, solo para
+  decisiones cerradas y nunca para lo que espera un resultado.
+- Quitadas las instrucciones que mandaban al cuadro en `lf-asistente`,
+  `lf-comunicacion`, `lf-decision`, `lf-delegacion`, `/lf-configurar`,
+  `/lf-actualizar` e `INSTALAR.md`.
+- La regla va también en la línea del hook de inicio y en las
+  instrucciones de Codex.
+- 2 pruebas nuevas de hooks; E3 actualizado.
+
 ## Sin publicar · La solución más simple y de menor impacto que cumpla
 
 Base: uso real. Las soluciones propuestas crecían más de lo necesario.
