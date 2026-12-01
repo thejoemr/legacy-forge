@@ -1,5 +1,38 @@
 # Registro de cambios de LegacyForge
 
+## Sin publicar · Node de los hooks automático y README ilustrado
+
+Base: los hooks se registraban como `node …/lf-hooks.mjs` y corrían con
+el `node` del PATH. En un proyecto heredado con `.nvmrc`,
+`.node-version` o `.tool-versions`, nvm, fnm, volta, asdf o mise
+activan la versión del proyecto (Node 8, 10…) y los hooks, que
+necesitan 18 o posterior, no arrancan. `install.sh` e `install.ps1`
+además se detenían si el `node` del PATH era viejo, aunque hubiera otro
+más nuevo instalado.
+
+Cambiado:
+
+- `scripts/elegir-node.mjs` (nuevo): busca las instalaciones de Node
+  (PATH, nvm, nvm-windows, fnm, volta, asdf, mise, n, nodenv, nodebrew,
+  Homebrew, scoop e instalador del sistema), descarta shims y elige la
+  versión más alta que cumpla el mínimo. Corrido solo, muestra lo que
+  encontró.
+- `scripts/instalar.mjs`: escribe la ruta absoluta del Node elegido en
+  los hooks de Claude Code (`settings.json`) y Copilot
+  (`legacyforge.json`). Opción nueva `--node RUTA`. Si no hay Node 18+
+  (o `--node` no sirve), se detiene antes de copiar nada.
+- `install.sh` e `install.ps1`: corren el instalador con el Node más alto
+  que encuentran, no solo con el del PATH. `install.ps1` acepta `-Node`.
+- `scripts/test/elegir-node.test.mjs` (nuevo, en `npm test`): detección,
+  shims, formato del comando y el instalador de punta a punta.
+- `README.md`: reescrito con estilo de videojuego pixel art; instalación
+  paso a paso y uso por niveles. Imágenes en `docs/arte/`, generadas por
+  `docs/arte/generar.mjs`.
+
+El plugin de Claude Code no pasa por el instalador: sus hooks siguen
+usando el `node` del PATH. `install.ps1` y el formato de comandos en
+Windows no se probaron en Windows.
+
 ## 1.0.1 · 2026-11-25 · Investigación de punta a punta
 
 Base: feedback de uso real. Al investigar, el harness no cubría el flujo

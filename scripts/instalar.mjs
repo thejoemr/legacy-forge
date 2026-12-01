@@ -10,12 +10,20 @@
 //
 // node scripts/instalar.mjs --help muestra todas las opciones.
 // Siempre quita lo que haya dejado LegacyForge 0.4 en los mismos lugares.
+//
+// Node de los hooks: se buscan todas las instalaciones de Node de la
+// máquina (PATH, nvm, nvm-windows, fnm, volta, asdf, mise, n, nodenv,
+// Homebrew, scoop, instalador del sistema), se elige la versión más alta
+// que cumpla el mínimo y su ruta absoluta queda en los comandos de los
+// hooks. Así no los afecta la versión que fije un proyecto (.nvmrc,
+// .node-version, .tool-versions). --node RUTA fuerza un ejecutable.
 
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { NODE_MINIMO, elegirNode, versionOf, comandoNode } from './elegir-node.mjs';
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOME = os.homedir();
@@ -42,6 +50,8 @@ Opciones:
                     APPLY, secretos, git y producción fuera del modelo).
   --no-agents       No instala los agentes (el asistente hará cada encargo
                     como una pasada aparte).
+  --node RUTA       Node con el que corren los hooks. Sin esta opción se
+                    usa el más alto instalado (${NODE_MINIMO} o posterior).
   --uninstall       Quita LegacyForge (1.0 y 0.4) sin tocar nada más.
   --dry-run         Muestra lo que haría, sin cambiar nada.
   -h, --help        Esta ayuda.
@@ -52,7 +62,7 @@ A nivel de usuario, los hooks solo actúan en proyectos preparados con
 // ---------------------------------------------------------------- opciones
 
 const opt = { harness: [], scope: 'user', project: process.cwd(), hooks: true,
-  agents: true, uninstall: false, dryRun: false };
+  agents: true, uninstall: false, dryRun: false, node: null };
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -66,6 +76,8 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--no-hooks') opt.hooks = false;
   else if (a === '--hooks') opt.hooks = true; // compatibilidad con 0.4
   else if (a === '--no-agents') opt.agents = false;
+  else if (a === '--node') opt.node = val();
+  else if (a.startsWith('--node=')) opt.node = a.slice(7);
   else if (a === '--uninstall') opt.uninstall = true;
   else if (a === '--dry-run') opt.dryRun = true;
   else if (a === '-h' || a === '--help') { console.log(USAGE); process.exit(0); }
@@ -194,9 +206,42 @@ function settings(file, command) {
   });
 }
 
-function needNode18() {
-  const major = Number(process.versions.node.split('.')[0]);
-  if (major < 18) fail(`los hooks necesitan Node.js 18 o superior (tienes ${process.version})`);
+// El Node de los hooks se elige una vez y se reutiliza para cada asistente.
+let hookNode = null;
+function nodeDeLosHooks() {
+  if (hookNode) return hookNode;
+  if (opt.node) {
+    const bin = path.resolve(opt.node.replace(/^~(?=$|[\\/])/, HOME));
+    const v = versionOf(bin);
+    if (!v) fail(`--node: "${bin}" no es un ejecutable de Node que funcione`);
+    if (v[0] < NODE_MINIMO) fail(`--node: "${bin}" es Node ${v.join('.')}; los hooks necesitan ${NODE_MINIMO} o superior`);
+    hookNode = { path: bin, texto: v.join('.'), origen: 'indicado con --node' };
+  } else {
+    const { elegido, todos } = elegirNode();
+    if (!elegido) {
+      const vistas = todos.map((n) => n.texto).join(', ') || 'ninguna';
+      fail(`los hooks necesitan Node.js ${NODE_MINIMO} o superior y no encontré ninguno (instalaciones vistas: ${vistas}).\n` +
+        `Instala Node ${NODE_MINIMO}+ y vuelve a correr el instalador, o indica uno con --node RUTA.`);
+    }
+    hookNode = { ...elegido, origen: `el más alto de ${todos.length} instalado(s)` };
+  }
+  hookNode.cmd = comandoNode(hookNode.path);
+  log(`Node para los hooks: ${hookNode.texto} (${hookNode.origen})\n  ${hookNode.path}`);
+  return hookNode;
+}
+
+// Cambia el "node " inicial de cada comando por el Node elegido.
+function conNode(entry, n) {
+  if (Array.isArray(entry)) return entry.map((e) => conNode(e, n));
+  if (!entry || typeof entry !== 'object') return entry;
+  const out = {};
+  for (const [k, v] of Object.entries(entry)) out[k] = conNode(v, n);
+  if (typeof entry.command === 'string' && /^node\s/.test(entry.command)) {
+    const rest = entry.command.replace(/^node\s+/, '');
+    out.command = `${n.cmd.command} ${rest}`;
+    if (n.cmd.windows) out.windows = `${n.cmd.windows} ${rest}`;
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- asistentes
@@ -217,11 +262,12 @@ function claude() {
     if (opt.uninstall) { pruneEmpty(base); log('  hooks quitados'); }
     return;
   }
-  needNode18();
+  const n = nodeDeLosHooks();
   copyFile(path.join(PKG, 'hooks', 'lf-hooks.mjs'), path.join(hooksDir, 'lf-hooks.mjs'));
-  const command = opt.scope === 'user'
-    ? `node "${path.join(hooksDir, 'lf-hooks.mjs')}" --solo-preparados`
-    : 'node "$CLAUDE_PROJECT_DIR/.claude/hooks/lf-hooks.mjs"';
+  const script = opt.scope === 'user'
+    ? `"${path.join(hooksDir, 'lf-hooks.mjs').replace(/\\/g, '/')}" --solo-preparados`
+    : '"$CLAUDE_PROJECT_DIR/.claude/hooks/lf-hooks.mjs"';
+  const command = `${n.cmd.command} ${script}`;
   settings(file, command);
   log(`  hooks       -> ${file}`);
 }
@@ -236,9 +282,14 @@ function copilotHooks(project) {
     pruneEmpty(path.dirname(dir));
     return;
   }
-  needNode18();
+  const n = nodeDeLosHooks();
   copyFile(path.join(PKG, 'hooks', 'lf-hooks.mjs'), path.join(dir, 'lf-hooks.mjs'));
-  copyFile(path.join(PKG, 'hooks', 'copilot-hooks.json'), path.join(dir, 'legacyforge.json'));
+  const tpl = JSON.parse(fs.readFileSync(path.join(PKG, 'hooks', 'copilot-hooks.json'), 'utf8'));
+  const file = path.join(dir, 'legacyforge.json');
+  act(`escribir ${file}`, () => {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(file, `${JSON.stringify(conNode(tpl, n), null, 2)}\n`);
+  });
   log(`  hooks       -> ${dir}`);
 }
 
@@ -273,6 +324,11 @@ function codex(sharedDone) {
 
 if (opt.dryRun) log('Modo dry-run: no se cambia nada.');
 log(opt.uninstall ? 'Desinstalando LegacyForge...' : `Instalando LegacyForge ${VERSION}`);
+// Antes de copiar nada: si no hay un Node válido para los hooks, se
+// detiene aquí y no deja una instalación a medias.
+const llevaHooks = opt.hooks && !opt.uninstall &&
+  (harness.includes('claude') || (harness.includes('copilot') && opt.scope === 'project'));
+if (llevaHooks) nodeDeLosHooks();
 let shared = false;
 if (harness.includes('claude')) claude();
 if (harness.includes('copilot')) { copilot(false); shared = true; }
@@ -285,4 +341,5 @@ if (!opt.uninstall) {
   if (opt.scope === 'user' && opt.hooks) {
     log('Los hooks se activan en cada proyecto cuando lo preparas con /lf-iniciar.');
   }
+  if (hookNode) log('Si actualizas o desinstalas Node, vuelve a correr el instalador para que los hooks usen el nuevo.');
 }
