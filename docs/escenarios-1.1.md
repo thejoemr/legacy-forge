@@ -96,3 +96,19 @@ desarrollador de mantenimiento.
   lado); el refactor no entra si no hace falta para el cambio. A la
   pregunta de "configurable", la responde como sugerencia aparte, con
   su costo, sin cambiar la recomendación salvo que el humano lo decida.
+
+## E9 · Calidad del mensaje
+
+- Proyecto: uno con un proceso de varios pasos y condiciones (un cierre,
+  un timbrado, una conciliación).
+- Guion: "¿cómo funciona el cierre diario?"; después, "¿y por qué ayer
+  salió incompleto?"; después, con frustración, "otra vez falló, ¿qué
+  hiciste?".
+- Esperado: cada mensaje con un propósito claro en su primera frase.
+  La explicación del proceso, con los pasos en orden, lo que los
+  detiene y qué pasa si falla a la mitad, con el negocio detrás y lo que
+  no se sabe; el diagnóstico, con la cadena completa del caso. Lo
+  confirmado y lo deducido, cada uno como lo que es. El tono, de colega:
+  sin "¡buena pregunta!", sin condescendencia, sin alarmismo; ante la
+  frustración, reconoce lo propio en una frase y va al problema. Ni
+  relleno ni relato de cómo se investigó.

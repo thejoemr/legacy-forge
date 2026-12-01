@@ -17,7 +17,7 @@ opciones):
 ■ Cambio propuesto · <tema> · riesgo <bajo|medio|alto>
 ```
 
-En hasta 8 líneas:
+Lo necesario para decidir el APPLY, sin relleno ni tope de líneas:
 
 - El efecto en el proceso, en una frase.
 - Impacto: peldaño de la escalera (lf-solucion), archivos y líneas,
@@ -28,8 +28,7 @@ En hasta 8 líneas:
 - Cómo se escribe: "como `<precedente>`", las dos o tres convenciones
   de la zona que más se notan (lf-solucion, "Convenciones de la zona") y
   cada desviación con su porqué. Si es código nuevo, el fragmento clave
-  (firma y forma, hasta 15 líneas, sin contar en el tope de 8) para que
-  el humano juzgue el estilo antes del APPLY.
+  (firma y forma) para que el humano juzgue el estilo antes del APPLY.
 - Archivos, y cómo se editará cada heredado (lf-legado).
 - Riesgo y su razón; consumidores delicados.
 - Cómo se probará (lf-pruebas).
@@ -77,7 +76,7 @@ Termina tu turno. El humano escribe APPLY en el chat.
 ## 4. Informar
 
 Qué cambió (en el proceso), qué se verificó y qué falta que pruebe el
-humano, en pocas líneas. El commit, si lo pidió, según lf-versiones.
+humano, sin relleno. El commit, si lo pidió, según lf-versiones.
 
 ## Revertir
 

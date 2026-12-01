@@ -4,6 +4,33 @@
 
 
 
+
+## Sin publicar · Calidad del mensaje, no topes de líneas
+
+Base: uso real. Los topes de longitud dejaban las explicaciones
+deficientes. Venían de 0.4.2 ("respuesta o hallazgo, 1 a 3 líneas", "la
+causa en 2 frases", "propuesta hasta 8 líneas", "una sola línea extra",
+"¿cabe en la mitad?") y recortaban contenido. Lo que importa no es el
+largo, sino la calidad.
+
+- `lf-comunicacion`, "Calidad del mensaje", en lugar de los topes. Cada
+  mensaje pasa por: propósito (uno, en la primera frase); contenido
+  (correcto, relevante y suficiente para ese propósito); claridad
+  (orden, términos explicados, ejemplo con los datos del caso, sin
+  relleno); tono (colega senior: directo, tranquilo y cordial, seguro
+  con evidencia y franco con la duda, sin condescendencia, servilismo
+  ni alarmismo, reconoce sus errores en una frase, se ajusta a la
+  urgencia o la frustración); precisión y honestidad (exacto,
+  confirmado frente a deducido, lo dejado fuera con su cuenta); y lo
+  que sigue. El largo es consecuencia. Lo que el humano pida sobre la
+  forma se guarda como su criterio.
+- `recorte.md`: recortar es quitar lo que no sirve al propósito; un
+  ejemplo de explicación completa frente a una recortada hasta no
+  cumplir su propósito.
+- `lf-asistente`: la entrega se mide por su calidad, no por su largo;
+  sin topes en el planteamiento de `lf-cambio`.
+- `docs/escenarios-1.1.md`: E9.
+
 ## Sin publicar · Las preguntas van en el chat, no en el cuadro
 
 Base: uso real. El asistente abría el cuadro de preguntas casi siempre,

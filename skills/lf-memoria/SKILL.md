@@ -36,7 +36,8 @@ Solo lo confirmado que costó averiguar:
   el humano confirmó o corrigió, con su cita. Una corrección de estilo
   del humano se guarda aquí en ese momento, para no repetir el error.
 - Criterio del humano: cómo prefiere trabajar ("quiere ver nombres de
-  clase", "commits pequeños", "no tocar el módulo de nómina").
+  clase", "commits pequeños", "no tocar el módulo de nómina", "más
+  técnico al explicar").
 
 ## Cómo
 
