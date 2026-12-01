@@ -2,6 +2,48 @@
 
 
 
+
+## Sin publicar · La solución más simple y de menor impacto que cumpla
+
+Base: uso real. Las soluciones propuestas crecían más de lo necesario.
+Causas: "el cambio más pequeño" no tenía forma de medirse ni un orden
+para buscarlo; "no empeorar" pedía una pieza nueva aunque bastara con
+una línea; el refactor que "cabe" entraba a la propuesta aunque no
+hiciera falta; no había una lista de lo que no entra; y nadie tenía que
+evaluar la opción mínima.
+
+Cambiado:
+
+- `lf-solucion`: la mejor solución es la más simple y de menor impacto
+  que cumple el requerimiento; encaje y "no empeorar" eligen entre
+  opciones parecidas, nunca justifican subir de impacto.
+  - Primero, los criterios de aceptación en una lista corta: cada línea
+    de código responde a uno.
+  - Escalera de impacto, de abajo hacia arriba: sin código (dato,
+    parámetro, configuración), reutilizar, corregir en el lugar,
+    extender lo existente, pieza nueva en el mismo lugar, cambiar un
+    contrato, algo que el sistema no tiene. Se sube solo si el peldaño
+    no cumple un criterio, y se dice cuál. Del contrato en adelante
+    decide el humano.
+  - Impacto medido en hechos: archivos y líneas, consumidores, contratos,
+    datos o esquemas, pasos extra al liberar y reversibilidad.
+  - Lo que no entra: generalizar, parametrizar, validaciones o logs
+    extra, renombrar, limpiar al lado; si vale la pena, va aparte.
+  - "No empeorar" sube un solo peldaño, no rediseña.
+  - La primera opción es siempre la mínima; la ventana opcional queda al
+    final, aparte, con señales claras, y no cambia la recomendación.
+- `lf-refactor`: solo cabe si sin él el cambio mínimo no se puede hacer
+  bien; si se puede, se reporta.
+- Evaluador: encargo "la mínima"; peldaño, impacto medido y qué criterio
+  no cumpliría el de abajo; quita de la opción lo que nadie pidió.
+- Crítico: es objeción que un peldaño más bajo cumpla, o que la
+  propuesta traiga algo que ningún criterio pide.
+- `lf-cambio`: el planteamiento dice el peldaño y el impacto.
+- Flujo de proponer: criterios primero, un Evaluador para la mínima y
+  otros solo si hace falta; se compara por impacto medido.
+- `lf-asistente` y las instrucciones de Codex: la regla, en una línea.
+- `docs/escenarios-1.1.md`: E8.
+
 ## Sin publicar · El código propuesto respeta las convenciones del proyecto
 
 Base: uso real. El código que proponía no seguía los patrones ni las

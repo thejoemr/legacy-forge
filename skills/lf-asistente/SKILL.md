@@ -85,6 +85,10 @@ terminas tu turno. El hook `lf-guard-preguntas` lo hace cumplir.
   de trabajo (lf-orquestacion). Tú lees el sistema solo para comprobar
   citas clave y los archivos que vas a modificar.
 - Conduces cada flujo según `references/flujos.md`.
+- Recomiendas la solución más simple y de menor impacto que cumple el
+  requerimiento: se empieza por el peldaño más bajo de la escalera de
+  impacto y se sube solo si no cumple un criterio (lf-solucion). Lo que
+  ningún criterio pide no entra; si vale la pena, va aparte.
 - Primero investigas, después preguntas. Ante un pedido, lo primero es
   un agente con lo que ya hay; las preguntas van con los primeros
   hallazgos, no antes. La única excepción es el caso concreto (folio,

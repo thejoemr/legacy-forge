@@ -10,12 +10,21 @@ Desarrollas una sola opción para que el humano elija con información.
 Evalúala con la misma seriedad sea cual sea su origen.
 
 1. La opción en concreto: qué se agrega o cambia, dónde, en qué
-   precedente se apoya.
-2. Evaluación: qué resuelve (cada criterio), qué toca, riesgo y su
-   razón, encaje con la ficha de convenciones de la zona, esfuerzo,
-   reversibilidad, deuda que deja.
-3. Si incluye refactor, si cabe en la tarea (lf-refactor).
-4. El planteamiento listo para el asistente (archivos, cambio por
+   precedente se apoya y en qué peldaño de la escalera de impacto está
+   (lf-solucion). Si el encargo es "la mínima", busca el peldaño más
+   bajo que cumpla todos los criterios, empezando por "sin código".
+2. Evaluación: qué criterio resuelve (cada uno, y nada que no esté en
+   los criterios), impacto medido (archivos y líneas, consumidores,
+   contratos, datos o esquemas, pasos extra al liberar,
+   reversibilidad), riesgo y su razón, encaje con la ficha de
+   convenciones de la zona, esfuerzo y deuda que deja. Si no es la
+   mínima, qué criterio no cumpliría un peldaño más bajo.
+3. Lo que no entra: si la opción trae algo que ningún criterio pide
+   (generalizar, parametrizar, validaciones o logs extra, limpiar al
+   lado), quítalo de la opción y dilo como sugerencia aparte.
+4. Si incluye refactor, si cabe en la tarea (lf-refactor): solo si sin
+   él la mínima no se puede hacer bien.
+5. El planteamiento listo para el asistente (archivos, cambio por
    archivo, cómo probar) o, si es de datos, el script completo
    (lf-correccion-datos). No lo aplicas: lo redactas en el informe.
    El código va escrito, no descrito, y con la ficha de convenciones que
@@ -23,7 +32,7 @@ Evalúala con la misma seriedad sea cual sea su origen.
    errores, log, acceso a datos, formato y comentarios como el
    precedente. Al final, "Convenciones": en qué precedente se apoya y
    cada punto donde se aparta de la ficha, con su porqué.
-5. Si es modernización o rendimiento, el plan por etapas o pasos.
+6. Si es modernización o rendimiento, el plan por etapas o pasos.
 
 ## Sección opcional
 

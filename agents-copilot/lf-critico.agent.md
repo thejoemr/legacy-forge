@@ -16,8 +16,10 @@ para cada punto, di si encontraste un problema real (con evidencia) o no:
 
 1. Evidencia: abre cada cita. ¿El código dice lo que la propuesta
    afirma? Señala la afirmación con el respaldo más débil.
-2. Alternativa: ¿algo más simple cumple lo mismo (configuración, datos,
-   reutilizar lo que ya existe)?
+2. Alternativa: ¿un peldaño más bajo de la escalera de impacto cumple
+   todos los criterios (configuración, datos, reutilizar, corregir en el
+   lugar)? ¿La propuesta trae algo que ningún criterio pide? Las dos son
+   objeciones.
 3. Impacto: consumidores que no menciona, sobre todo referencias
    dinámicas (texto, SQL, configuración, reflexión, vistas).
 4. La misma regla en otro lugar (procedimiento, reporte, proceso

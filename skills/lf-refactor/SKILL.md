@@ -14,6 +14,10 @@ seguro y cabe.
 
 ## Cabe en la tarea si se cumplen todas
 
+- El cambio mínimo no se puede hacer bien sin él: sin reordenar, la
+  solución tendría que subir de peldaño o dejaría la zona peor
+  (lf-solucion). Si el cambio mínimo se puede hacer sin refactor, no
+  cabe: se reporta.
 - Queda dentro de la misma unidad (clase, módulo, formulario).
 - No cambia lo que ven los demás: mismas firmas públicas, mismos
   consumidores, mismos datos.

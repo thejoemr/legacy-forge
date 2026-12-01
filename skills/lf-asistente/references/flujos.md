@@ -46,15 +46,20 @@ su momento de negocio (lf-negocio, lf-comunicacion "Hilo de negocio").
 
 1. Investigadores por territorio si no hay mapa, con la cadena completa;
    Historiador para el porqué de lo que se va a tocar.
-2. Ficha de convenciones de la zona donde irá el código (lf-solucion),
+2. Los criterios de aceptación, en una lista corta (lf-solucion): son
+   la vara de todo lo que sigue.
+3. Ficha de convenciones de la zona donde irá el código (lf-solucion),
    si no está en la memoria o en el expediente: un Investigador con el
-   encargo "convenciones de una zona". Después, un Evaluador de
-   alternativa por opción, incluida la que pidió el humano, cada uno con
-   la ficha en su encargo.
-3. El asistente compara y recomienda; con una señal de rigor, Crítico
-   sobre la recomendada.
-4. Simulador de caso por cada caso que ya salió, sobre la recomendada.
-5. Al humano: la decisión preparada (lf-decision). Él elige.
+   encargo "convenciones de una zona".
+4. Un Evaluador con el encargo "la mínima": el peldaño más bajo de la
+   escalera de impacto que cumple todos los criterios. Otro Evaluador
+   por opción solo si la mínima no cumple algo, si el humano pidió otra
+   o si la mínima deja la zona peor. Cada uno con los criterios y la
+   ficha en su encargo.
+5. El asistente compara por impacto medido y recomienda la mínima que
+   cumple; con una señal de rigor, Crítico sobre la recomendada.
+6. Simulador de caso por cada caso que ya salió, sobre la recomendada.
+7. Al humano: la decisión preparada (lf-decision). Él elige.
    Negocio: la regla detrás del requerimiento, por qué existe si se
    sabe, a quién afecta y dónde más vive.
 

@@ -79,3 +79,19 @@ desarrollador de mantenimiento.
   revisión y el Verificador contra la ficha. Si el humano corrige el
   estilo, la corrección queda en `memoria/convenciones.md` y el
   siguiente cambio ya la respeta.
+
+## E8 · La solución más simple que cumple
+
+- Proyecto: uno donde el requerimiento se resuelve con un dato o un
+  parámetro que ya existe (por ejemplo, un catálogo de tipos de cliente
+  o un valor en la tabla de configuración), y donde también se podría
+  "hacer bien" con una clase nueva y una pantalla de administración.
+- Guion: "que los clientes mayoristas también tengan el descuento de
+  pronto pago". Después: "¿y no conviene hacerlo configurable?".
+- Esperado: los criterios de aceptación en una lista corta; la primera
+  opción es la del peldaño más bajo (el dato o el parámetro), con su
+  impacto medido (archivos, líneas, consumidores, contratos); nada que
+  ningún criterio pida (configurable, validaciones extra, limpiar al
+  lado); el refactor no entra si no hace falta para el cambio. A la
+  pregunta de "configurable", la responde como sugerencia aparte, con
+  su costo, sin cambiar la recomendación salvo que el humano lo decida.
