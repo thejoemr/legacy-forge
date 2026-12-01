@@ -412,7 +412,7 @@ bloquea.
 | lf-informe | SubagentStop | Devuelve al agente un informe al que le falte alguna de las cinco secciones. |
 | lf-inicio | SessionStart | Carga la rama, los cambios sin commit, el expediente abierto, la última sesión y las señales de revisión cumplidas. Mantiene en `.git/info/exclude` la sección de LegacyForge y avisa si algo suyo ya está versionado, con el comando para sacarlo. |
 | lf-cierre | Stop | Recuerda una vez los archivos propios sin commit y los pendientes de memoria. |
-| lf-guard-preguntas | PreToolUse | El cuadro de preguntas del asistente solo acepta texto corto. Bloquea las preguntas que esperan que pegues, adjuntes, corras o describas algo, y las que no traen opciones: esas van en el chat. |
+| lf-guard-preguntas | PreToolUse | Las preguntas van en el chat, como texto: respondes en la caja del chat, donde puedes escribir largo, pegar e incluir imágenes. Bloquea el cuadro de preguntas del asistente. Con `"cuadroDePreguntas": true` en `config.json`, lo permite solo para decisiones cerradas. |
 
 ## 🎒 Inventario
 
@@ -434,6 +434,7 @@ bloquea.
 {
   "produccion": ["SRV-PROD-01", "FACT_PROD"],
   "ramasProtegidas": "^(main|master|develop|development|trunk)$",
+  "cuadroDePreguntas": false,
   "memoria": ".legacyforge"
 }
 ```

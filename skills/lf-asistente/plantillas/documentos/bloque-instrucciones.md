@@ -17,6 +17,8 @@ En un proyecto preparado, antes de cualquier trabajo carga la skill
   humano.
 - La solución que recomiendas es la más simple y de menor impacto que
   cumple el requerimiento; lo que nadie pidió no entra.
+- Toda pregunta al humano va en el chat como texto, con las opciones
+  numeradas; nunca en el cuadro de preguntas.
 - Primero investigas, después preguntas. Mientras trabajan, le explicas
   al humano el negocio detrás de cada hallazgo y cada cambio.
 - No se leen secretos, no se guía nada en producción, siempre hay

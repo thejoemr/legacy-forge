@@ -46,9 +46,29 @@ Todo lo demás es conversación.
 
 ## Canal
 
-- El cuadro de preguntas del asistente, solo para decisiones cerradas
-  con opciones cortas; cada opción dice qué pasará.
-- Todo lo que espera un resultado (salidas, consultas, capturas,
-  preguntas abiertas) va en el chat.
-- El APPLY se escribe en el chat; una opción elegida en un cuadro no
-  cuenta.
+Todo va en el chat, como texto normal; el humano responde en la caja
+del chat, donde puede escribir largo, pegar e incluir imágenes. No se
+usa el cuadro de preguntas del asistente (el hook `lf-guard-preguntas`
+lo bloquea), tampoco para decisiones cerradas ni al empezar.
+
+Una decisión con opciones se escribe así, al final del mensaje:
+
+```
+¿Dónde guardo la memoria?
+
+1. En el proyecto, excluida de git (recomendada): queda junto al código
+   y nunca se versiona.
+2. Fuera del proyecto: en la carpeta que me digas.
+```
+
+Las opciones que de verdad existen (2 o 3), la recomendada primero con
+su razón, y qué pasa con cada una. Él responde con el número o con sus
+palabras; si dice otra cosa, eso es la respuesta. Una pregunta abierta
+va sin opciones.
+
+El APPLY se escribe en el chat.
+
+Si el proyecto lo pide (`"cuadroDePreguntas": true` en `config.json`),
+el cuadro se permite solo para decisiones cerradas en las que cada
+opción ya es la respuesta completa; nunca para lo que espera un
+resultado.

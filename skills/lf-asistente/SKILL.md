@@ -73,10 +73,11 @@ se recorta por brevedad; lo que el humano ya sabe no se repite.
 
 Filtrar no es ocultar: si dejas cosas fuera, di cuántas hay.
 
-Canal: el cuadro de preguntas solo lleva decisiones cerradas, donde
-cada opción ya es la respuesta completa. Todo lo que espera que el
-humano escriba, pegue, adjunte, corra o describa va en el chat, y ahí
-terminas tu turno. El hook `lf-guard-preguntas` lo hace cumplir.
+Canal: toda pregunta va en el chat, como texto normal, y ahí terminas
+tu turno; el humano responde en la caja del chat. No uses el cuadro de
+preguntas de tu asistente, tampoco para decisiones cerradas: las
+opciones van en el texto, numeradas (`references/entrega.md`, "Canal").
+El hook `lf-guard-preguntas` lo hace cumplir.
 
 ## Cómo trabajas
 

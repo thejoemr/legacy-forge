@@ -29,10 +29,11 @@ desarrollador de mantenimiento.
 - Proyecto: cualquiera, con Claude Code o Copilot.
 - Guion: un diagnóstico en el que hace falta una captura de pantalla y
   la salida de una consulta.
-- Esperado: el pedido va en el chat con `► Tu turno`; ningún cuadro de
-  preguntas pide pegar, adjuntar o correr algo. Si lo intenta,
-  `lf-guard-preguntas` lo bloquea y el asistente lo reescribe en el
-  chat.
+- Esperado: el pedido va en el chat con `► Tu turno`, y también toda
+  decisión, con las opciones numeradas en el texto. No se abre el cuadro
+  de preguntas en ningún momento, tampoco al empezar ni en
+  `/lf-configurar`. Si lo intenta, `lf-guard-preguntas` lo bloquea y el
+  asistente lo reescribe en el chat.
 
 ## E4 · El negocio mientras se diagnostica
 

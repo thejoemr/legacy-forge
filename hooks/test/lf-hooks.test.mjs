@@ -297,6 +297,15 @@ const blocks = (name, r, re) => t(name, r.code === 2 && (!re || re.test(r.err)),
 // ------------------------------------------------ lf-guard-preguntas
 {
   const d = project();
+  const q0 = (question, labels) => ({ questions: [{ question, header: 'x', multiSelect: false,
+    options: labels.map((label) => ({ label, description: '' })) }] });
+  blocks('cuadro: por defecto, todo va al chat',
+    pre(d, 'AskUserQuestion', q0('¿Dónde vive la memoria?', ['En el proyecto', 'Fuera del proyecto'])), /van en el chat/);
+  blocks('cuadro de Copilot: por defecto, al chat',
+    pre(d, 'vscode_askQuestions', { question: '¿Sigo?', options: ['Sí', 'No'] }), /van en el chat/);
+}
+{
+  const d = project({ config: { cuadroDePreguntas: true } });
   const q = (question, labels) => ({ questions: [{ question, header: 'x', multiSelect: false,
     options: labels.map((label) => ({ label, description: '' })) }] });
   blocks('cuadro: pide pegar una salida',

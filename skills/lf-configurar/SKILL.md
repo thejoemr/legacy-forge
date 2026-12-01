@@ -39,7 +39,8 @@ encargo lleva la plantilla y el límite de
 `../lf-asistente/plantillas/lf-plantillas-documentos.md`.
 
 Mientras trabajan, una sola pregunta al humano, si no está en
-`config.json`, en el cuadro de preguntas: dónde vive la memoria.
+`config.json`, en el chat con las opciones numeradas: dónde vive la
+memoria.
 
 - `.legacyforge/` en el proyecto, excluida de git (recomendado).
 - Una carpeta fuera del proyecto (`LF_HOME`).

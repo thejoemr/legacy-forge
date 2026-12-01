@@ -82,17 +82,16 @@ confianza o un riesgo? Ejemplos en `references/recorte.md`.
   Al humano se le pregunta lo que no está escrito en ningún lado.
 - Mostrando lo encontrado: "hay dos ramas para crédito y la segunda no
   la llama nadie desde 2021; ¿la dejo fuera?". Nunca "¿qué hace esto?".
-- Cerrada: las opciones que de verdad existen (2 o 3), la recomendada
-  primero con su razón. Una pregunta por mensaje; dos solo si van en el
-  mismo sentido.
+- Cerrada: las opciones que de verdad existen (2 o 3), numeradas en el
+  texto, la recomendada primero con su razón. Una pregunta por mensaje;
+  dos solo si van en el mismo sentido.
 - Lo que solo sabe el negocio o infraestructura: primero, si una
   consulta lo responde, es una observación del humano (lf-delegacion);
   si no, pregúntale si él lo sabe; y si no, la pregunta lista para que
   la lleve, dirigida al área que probablemente sabe.
-- Canal: en el cuadro de preguntas solo van decisiones cerradas, donde
-  cada opción ya es la respuesta completa. Si alguna opción le pediría
-  escribir, pegar, adjuntar, correr o describir algo, la pregunta va en
-  el chat.
+- Canal: toda pregunta va en el chat, como texto, nunca en el cuadro de
+  preguntas del asistente (`../lf-asistente/references/entrega.md`,
+  "Canal").
 
 ## Formato en pantalla
 

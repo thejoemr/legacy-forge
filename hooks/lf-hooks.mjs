@@ -497,9 +497,11 @@ function guardGit(input, raw, root) {
 
 // -------------------------------------------------- lf-guard-preguntas
 
-// El cuadro de preguntas del asistente solo acepta texto corto: no se
-// puede pegar una salida larga ni adjuntar una imagen. Sirve para
-// decisiones cerradas; lo que espera un resultado va en el chat.
+// Las preguntas al humano van en el chat, como texto: él responde en la
+// caja del chat, donde puede escribir largo, pegar e incluir imágenes.
+// El cuadro de preguntas del asistente se bloquea siempre, salvo que el
+// proyecto lo permita para decisiones cerradas ("cuadroDePreguntas": true
+// en config.json); aun así, nunca para lo que espera un resultado.
 const PIDE_RESULTADO = new RegExp([
   // Verbos dirigidos al humano que esperan algo de vuelta.
   '\\bp[eé]g(a|ame|alo|ala|alos|alas|ar)\\b', '\\bcomp[aá]rte(me|lo|la|los|las)\\b',
@@ -516,8 +518,17 @@ function esCuadroDePreguntas(tool) {
   return /AskUserQuestion|ask_?user|ask_?questions?|askQuestions?/i.test(String(tool || ''));
 }
 
-function guardPreguntas(input) {
+const PREGUNTA_EN_CHAT = 'en este proyecto las preguntas van en el chat, no en el cuadro de ' +
+  'preguntas. Escríbela como texto normal: si hay opciones, numeradas y la recomendada primero, ' +
+  'con lo que pasa en cada una; luego termina tu turno. El humano responde en la caja del chat, ' +
+  'con el número o con sus palabras.';
+
+function guardPreguntas(input, root) {
   if (!esCuadroDePreguntas(input.tool_name)) return;
+  if (config(root).cuadroDePreguntas !== true) {
+    debug('lf-guard-preguntas', 'BLOQUEA cuadro (preguntas en el chat)');
+    block(PREGUNTA_EN_CHAT);
+  }
   const ti = input.tool_input || {};
   const preguntas = Array.isArray(ti.questions) ? ti.questions : [ti];
   for (const q of preguntas) {
@@ -759,7 +770,8 @@ function inicio(input) {
   const root = projectRoot(input);
   const lf = lfDir(root);
   const lines = ['LegacyForge: carga la skill lf-asistente y síguela. Nada de LegacyForge ' +
-    '(memoria, documentos, instalación) se versiona en este proyecto.'];
+    '(memoria, documentos, instalación) se versiona en este proyecto. Toda pregunta al humano ' +
+    'va en el chat como texto (opciones numeradas), nunca en el cuadro de preguntas.'];
   const branch = branchOf(root);
   if (branch !== null || git('rev-parse --git-dir', root)) {
     const dirty = (git('status --porcelain', root) || '').trim().split('\n').filter(Boolean).length;
@@ -867,7 +879,7 @@ function cierre(input) {
 
 function preTool(input) {
   const root = projectRoot(input);
-  guardPreguntas(input);
+  guardPreguntas(input, root);
   const kind = kindOf(input.tool_name);
   guardAgentes(input, kind);
   if (kind === 'read') guardSecretosRead(input);
