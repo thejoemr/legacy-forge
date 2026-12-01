@@ -17,6 +17,7 @@ comprobar citas clave y los archivos que va a modificar.
 | Necesidad | Agente | Una instancia por |
 |---|---|---|
 | Entender, ubicar, confirmar o descartar | lf-investigador | Proyecto, módulo, flujo, hipótesis o decisión con disenso |
+| Cómo escribe el equipo en una zona | lf-investigador | Zona (carpeta, capa o módulo) donde irá el código |
 | Por qué está así, desde cuándo | lf-historiador | Zona o conjunto de archivos |
 | Una salida larga (log, traza, plan, build) | lf-lector-evidencia | Salida |
 | Qué pasaría con un caso | lf-simulador-caso | Caso |

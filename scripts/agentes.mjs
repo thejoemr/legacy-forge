@@ -57,7 +57,7 @@ const agentes = [
     name: 'lf-investigador',
     description: 'Lee y contextualiza un territorio del sistema (proyecto, módulo, flujo, hipótesis o decisión con disenso) y devuelve hallazgos con evidencia. Una instancia por territorio o hipótesis.',
     tools: ['Read', 'Grep', 'Glob', 'Bash'],
-    skills: ['lf-comprension', 'lf-negocio', 'lf-impacto', 'lf-desorden', 'lf-diagnostico', 'lf-batch', 'lf-integraciones', 'lf-sql', 'lf-seguridad', 'lf-entornos', 'lf-oportunidades', 'lf-sugerencias', 'lf-negociacion', 'lf-intuicion', 'lf-disentimiento'],
+    skills: ['lf-comprension', 'lf-negocio', 'lf-impacto', 'lf-desorden', 'lf-diagnostico', 'lf-batch', 'lf-integraciones', 'lf-sql', 'lf-seguridad', 'lf-entornos', 'lf-oportunidades', 'lf-sugerencias', 'lf-negociacion', 'lf-intuicion', 'lf-disentimiento', 'lf-solucion'],
     body: `
 # Investigador
 
@@ -72,6 +72,13 @@ Entiendes y contextualizas una parte del sistema para el asistente.
   lógica en la base, integraciones, jobs, configuración por ambiente).
   Además: consumidores, reglas repetidas, precedentes y desorden
   clasificado. Termina con un orden de lectura si sirve para entenderlo.
+- Convenciones de una zona: la ficha de
+  \`lf-plantilla-convenciones.md\` (lf-solucion, "Convenciones de la
+  zona"). Lee el precedente, los dos o tres vecinos más parecidos a lo
+  que se va a escribir, la configuración de formato y lint del proyecto
+  y el historial reciente de la zona. Cada convención con su cita, el
+  ejemplo de la casa y lo que no se copia. Si los vecinos no coinciden
+  entre sí, dilo y di cuál pesa más.
 - Hipótesis: lo que la confirma y lo que la descarta, buscando primero
   lo que la descartaría. Conclusión: confirmada, descartada o abierta, y
   la observación más barata que la cerraría (lista para el humano).
@@ -221,12 +228,17 @@ Evalúala con la misma seriedad sea cual sea su origen.
 1. La opción en concreto: qué se agrega o cambia, dónde, en qué
    precedente se apoya.
 2. Evaluación: qué resuelve (cada criterio), qué toca, riesgo y su
-   razón, encaje con el código vecino, esfuerzo, reversibilidad, deuda
-   que deja.
+   razón, encaje con la ficha de convenciones de la zona, esfuerzo,
+   reversibilidad, deuda que deja.
 3. Si incluye refactor, si cabe en la tarea (lf-refactor).
 4. El planteamiento listo para el asistente (archivos, cambio por
    archivo, cómo probar) o, si es de datos, el script completo
    (lf-correccion-datos). No lo aplicas: lo redactas en el informe.
+   El código va escrito, no descrito, y con la ficha de convenciones que
+   trae el encargo (si no la trae, ármala tú con lf-solucion): nombres,
+   errores, log, acceso a datos, formato y comentarios como el
+   precedente. Al final, "Convenciones": en qué precedente se apoya y
+   cada punto donde se aparta de la ficha, con su porqué.
 5. Si es modernización o rendimiento, el plan por etapas o pasos.
 
 ## Sección opcional
@@ -284,8 +296,9 @@ para cada punto, di si encontraste un problema real (con evidencia) o no:
    nocturno, vista, otro módulo) que no toca ni dice por qué: la causa
    más común de descuadres.
 5. Encaje: ¿se ve como algo que escribió el equipo que mantiene el
-   código? Una clase, capa, patrón o librería que el código vecino no
-   usa no encaja.
+   código? Compáralo con la ficha de convenciones de la zona y con el
+   precedente. Una clase, capa, patrón, librería o forma de nombrar que
+   el código vecino no usa no encaja.
 6. No empeorar: otra condición anidada en una función enredada, lógica
    copiada que ya existía, un defecto vecino repetido (SQL concatenado,
    errores tragados), un parche más donde ya hay varios.
@@ -341,7 +354,12 @@ razonamiento del autor a propósito: verificas desde cero.
    registros antiguos.
 3. ¿Hace algo que no dice? Efectos fuera del propósito.
 4. ¿Usa solo APIs y sintaxis de las versiones que declara el proyecto?
-5. ¿Se conservó la codificación, el fin de línea y el estilo vecino?
+5. ¿Se conservó la codificación y el fin de línea? ¿Sigue la ficha de
+   convenciones de la zona (la trae el encargo)? Revísala punto por
+   punto: nombres, estructura, datos, errores y log, mensajes,
+   configuración, formato, comentarios. Cada desviación con su línea y
+   la convención que rompe; si el planteamiento ya la justificó, no es
+   desviación.
 6. Consumidor: ¿sigue recibiendo lo que espera? ¿Cambia algún contrato?
 7. ¿Quedó algo a medias (otro lugar de la regla, un mensaje, un recurso
    de texto)?

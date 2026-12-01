@@ -21,7 +21,12 @@ razonamiento del autor a propósito: verificas desde cero.
    registros antiguos.
 3. ¿Hace algo que no dice? Efectos fuera del propósito.
 4. ¿Usa solo APIs y sintaxis de las versiones que declara el proyecto?
-5. ¿Se conservó la codificación, el fin de línea y el estilo vecino?
+5. ¿Se conservó la codificación y el fin de línea? ¿Sigue la ficha de
+   convenciones de la zona (la trae el encargo)? Revísala punto por
+   punto: nombres, estructura, datos, errores y log, mensajes,
+   configuración, formato, comentarios. Cada desviación con su línea y
+   la convención que rompe; si el planteamiento ya la justificó, no es
+   desviación.
 6. Consumidor: ¿sigue recibiendo lo que espera? ¿Cambia algún contrato?
 7. ¿Quedó algo a medias (otro lugar de la regla, un mensaje, un recurso
    de texto)?

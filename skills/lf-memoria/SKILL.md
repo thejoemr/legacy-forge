@@ -32,6 +32,9 @@ Solo lo confirmado que costó averiguar:
 - Decisiones y disensos (lf-plantilla-registro).
 - Sugerencias aceptadas y rechazadas, con su razón.
 - Calibración: qué hipótesis fue la causa y en qué lugar iba.
+- Convenciones por zona (`memoria/convenciones.md`): las de la ficha que
+  el humano confirmó o corrigió, con su cita. Una corrección de estilo
+  del humano se guarda aquí en ese momento, para no repetir el error.
 - Criterio del humano: cómo prefiere trabajar ("quiere ver nombres de
   clase", "commits pequeños", "no tocar el módulo de nómina").
 

@@ -21,7 +21,12 @@ En hasta 8 líneas:
 
 - El efecto en el proceso, en una frase.
 - Qué se agrega o cambia, con el detalle técnico justo para evaluarlo
-  (clase, método o consulta; enfoque; en qué precedente se apoya).
+  (clase, método o consulta; enfoque).
+- Cómo se escribe: "como `<precedente>`", las dos o tres convenciones
+  de la zona que más se notan (lf-solucion, "Convenciones de la zona") y
+  cada desviación con su porqué. Si es código nuevo, el fragmento clave
+  (firma y forma, hasta 15 líneas, sin contar en el tope de 8) para que
+  el humano juzgue el estilo antes del APPLY.
 - Archivos, y cómo se editará cada heredado (lf-legado).
 - Riesgo y su razón; consumidores delicados.
 - Cómo se probará (lf-pruebas).
@@ -42,6 +47,10 @@ Termina tu turno. El humano escribe APPLY en el chat.
 - Respaldo: el hook `lf-respaldo` copia cada archivo antes de
   modificarlo a `.legacyforge/respaldo/<rama>/`. Si el hook no está
   instalado, haz la copia tú antes de editar.
+- Escribe con la ficha de convenciones de la zona y el precedente
+  abiertos, no de memoria: el código aplicado es el del planteamiento,
+  con las mismas convenciones. Sin ficha (cambio directo, sin
+  Evaluador), antes de escribir lee el precedente y un vecino.
 - Aplica con la herramienta adecuada para el formato del archivo
   (lf-legado). Si `lf-formato` avisa que cambió la codificación o el fin
   de línea, restaura desde el respaldo y aplica de otra forma.
@@ -50,7 +59,16 @@ Termina tu turno. El humano escribe APPLY en el chat.
 
 - Compila o corre lo que exista (build, pruebas) con el registrador de
   salidas; una salida larga la lee el Lector de evidencia.
-- Un Verificador por archivo o consumidor, en paralelo.
+- Si el proyecto tiene formateador o linter configurado (lo dice la
+  ficha), córrelo en modo revisión sobre los archivos cambiados, sin que
+  reescriba nada (`--check`, `--verify-no-changes`, `--dry-run` o
+  equivalente). Lo que marque en líneas tuyas se corrige; lo que ya
+  estaba en el archivo, no.
+- Un Verificador por archivo o consumidor, en paralelo, con la ficha de
+  convenciones en el encargo.
+- Una desviación de estilo en lo que escribiste se corrige en el mismo
+  archivo sin nuevo APPLY (es parte del mismo cambio) y se dice en una
+  línea; si cambia lo que hace el código, se vuelve a plantear.
 - Si algo falla por el cambio: dilo, propone corregir o revertir.
 
 ## 4. Informar

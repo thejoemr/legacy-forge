@@ -423,7 +423,7 @@ bloquea.
 | Puntos de entrada | 5 | `/lf-ayuda`, `/lf-configurar`, `/lf-revisar`, `/lf-cerrar`, `/lf-actualizar` |
 | Agentes | 13 | `agents/` (Claude Code) y `agents-copilot/` (Copilot), generados por `scripts/agentes.mjs` |
 | Hooks | 12 | `hooks/lf-hooks.mjs`, un solo script |
-| Plantillas | 9 | `skills/lf-asistente/plantillas/` |
+| Plantillas | 10 | `skills/lf-asistente/plantillas/` |
 | Almacenes | 2 | memoria y expediente, en `.legacyforge/` del proyecto |
 
 ## 💾 Partidas guardadas · configuración
@@ -495,7 +495,7 @@ cuadra) y crea la etiqueta `vX.Y.Z`.
 
 El verificador comprueba que:
 
-- Hay 1 núcleo, 40 skills, 5 entradas, 13 agentes, 12 hooks y 9 plantillas.
+- Hay 1 núcleo, 40 skills, 5 entradas, 13 agentes, 12 hooks y 10 plantillas.
 - Cada skill que carga un agente existe y coincide con la línea "Usada por" de la skill.
 - Toda mención `lf-…` apunta a una pieza que existe.
 - Las descripciones que carga el modelo suman 4,851 caracteres. El tope de referencia es 7,000, por el límite de Codex.

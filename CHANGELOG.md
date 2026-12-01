@@ -1,6 +1,50 @@
 # Registro de cambios de LegacyForge
 
 
+
+## Sin publicar · El código propuesto respeta las convenciones del proyecto
+
+Base: uso real. El código que proponía no seguía los patrones ni las
+convenciones del sistema. Causas: "encajar con el código vecino" era una
+regla abstracta, sin un paso que leyera y anotara las convenciones; el
+código lo escribía el asistente al aplicar, leyendo solo el archivo a
+modificar, sin el precedente ni los vecinos; el encaje solo lo revisaba
+el Crítico con una señal de rigor; no se usaban el `.editorconfig`, el
+linter ni el formateador del proyecto; y el humano no veía el código
+antes del APPLY.
+
+Nuevo:
+
+- Ficha de convenciones de una zona (`lf-plantilla-convenciones.md`,
+  décima plantilla): nombres, estructura, datos, errores y log,
+  mensajes, configuración, formato, comentarios y pruebas, cada una con
+  su cita; el ejemplo de la casa (un fragmento del precedente) y lo que
+  no se copia. La arma un Investigador (encargo "convenciones de una
+  zona") leyendo el precedente, los vecinos más parecidos, la
+  configuración de formato y lint y el historial reciente. Lo que el
+  humano confirma o corrige queda en `memoria/convenciones.md`.
+
+Cambiado:
+
+- `lf-solucion`, "Convenciones de la zona": cómo se arma la ficha y cómo
+  se escribe con ella; tus costumbres no entran; apartarse es una
+  decisión que se dice con su porqué; una corrección de estilo del
+  humano no se repite.
+- Evaluador de alternativa: el código va escrito con la ficha, no
+  descrito, y termina con "Convenciones": el precedente y cada
+  desviación con su porqué.
+- `lf-cambio`: el planteamiento dice "como `<precedente>`", las
+  convenciones que más se notan y muestra el fragmento clave del código
+  nuevo antes del APPLY. El asistente aplica con la ficha y el
+  precedente abiertos. Después corre el formateador o linter del
+  proyecto en modo revisión sobre los archivos cambiados; una desviación
+  de estilo en lo propio se corrige sin nuevo APPLY.
+- Verificador y Crítico revisan el encaje contra la ficha, punto por
+  punto, con la línea y la convención que se rompe.
+- Flujos, orquestación, memoria y almacenes: el paso de la ficha antes
+  de proponer y `memoria/convenciones.md`.
+- `docs/escenarios-1.1.md`: E7.
+
 ## Sin publicar · Nada de LegacyForge se versiona y reinstalación de cero comprobada
 
 Nada de LegacyForge entra al repositorio de un proyecto:
