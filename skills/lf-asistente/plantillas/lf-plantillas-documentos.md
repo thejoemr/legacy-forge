@@ -30,6 +30,6 @@ Si no cabe, se resume por áreas y se dice qué quedó fuera.
 
 ## Instrucciones del proyecto
 
-`/lf-iniciar` agrega a `AGENTS.md` (y a `CLAUDE.md` con `@AGENTS.md`)
+`/lf-configurar` agrega a `AGENTS.md` (y a `CLAUDE.md` con `@AGENTS.md`)
 el bloque de `documentos/bloque-instrucciones.md`, que carga al
 asistente en cada sesión.

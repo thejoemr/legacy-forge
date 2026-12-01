@@ -29,21 +29,21 @@ archivo, el asistente le explica el cambio y le pide escribir APPLY.
 
 ## 2. Recomendación (el primer caso que aplique)
 
-1. Primer uso: una frase de bienvenida y `/lf-iniciar`, con qué hará.
+1. Primer uso: una frase de bienvenida y `/lf-configurar`, con qué hará.
 2. Trae algo concreto: que lo cuente con sus palabras.
 3. Sesión anterior sin cerrar: qué era, en qué quedó; puede retomarlo
    diciéndolo.
 4. Instrucciones de una versión anterior o documentos desactualizados:
-   una frase y `/lf-iniciar`.
+   una frase y `/lf-configurar`.
 5. Ninguno: la guía rápida.
 
 ## 3. Guía rápida
 
-- Acabo de llegar al proyecto: `/lf-iniciar`.
+- Acabo de llegar al proyecto (una sola vez): `/lf-configurar`.
 - Me reportaron un problema, tengo un requerimiento, quiero entender o
   cambiar algo: cuéntamelo.
 - ¿Qué conviene mejorar en esta zona?: `/lf-revisar <zona>`.
-- Terminé: `/lf-cerrar`.
+- Terminé el requerimiento: `/lf-cerrar`.
 
 Una línea: conviene una sesión por requerimiento. En Codex los comandos
 van con `$` en lugar de `/`.

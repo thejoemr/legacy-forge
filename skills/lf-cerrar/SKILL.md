@@ -1,13 +1,14 @@
 ---
 name: lf-cerrar
-description: "Cierra un requerimiento en orden: resumen, pendientes, disensos, memoria y textos para otras áreas. Solo con /lf-cerrar."
+description: "Cierra el requerimiento en curso, cada vez que se termina uno: resumen, pendientes, disensos, memoria y textos para otras áreas. Solo con /lf-cerrar."
 disable-model-invocation: true
 ---
 
 # /lf-cerrar
 
-Cuando el humano dice que terminó. Todo sale del expediente; no se
-relee el sistema.
+Cuando el humano dice que terminó un requerimiento. Se usa al final de
+cada uno; no tiene pareja al empezar (para empezar basta contar lo que
+se necesita). Todo sale del expediente; no se relee el sistema.
 
 ## 1. Revisar (D0)
 

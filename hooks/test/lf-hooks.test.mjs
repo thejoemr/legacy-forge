@@ -258,7 +258,7 @@ const blocks = (name, r, re) => t(name, r.code === 2 && (!re || re.test(r.err)),
 {
   const d = project();
   const r = run(d, 'SessionStart', { source: 'startup' });
-  t('inicio sin memoria sugiere iniciar', /lf-asistente/.test(r.out) && /\/lf-iniciar/.test(r.out), r.out);
+  t('inicio sin memoria sugiere configurar', /lf-asistente/.test(r.out) && /\/lf-configurar/.test(r.out), r.out);
   const lf = path.join(d, '.legacyforge');
   fs.mkdirSync(path.join(lf, 'memoria'), { recursive: true });
   fs.mkdirSync(path.join(lf, 'expediente', 'lf_correccion-rfc', 'informes'), { recursive: true });
