@@ -46,8 +46,11 @@ su momento de negocio (lf-negocio, lf-comunicacion "Hilo de negocio").
 
 1. Investigadores por territorio si no hay mapa, con la cadena completa;
    Historiador para el porqué de lo que se va a tocar.
-2. Un Evaluador de alternativa por opción, incluida la que pidió el
-   humano (lf-solucion).
+2. Ficha de convenciones de la zona donde irá el código (lf-solucion),
+   si no está en la memoria o en el expediente: un Investigador con el
+   encargo "convenciones de una zona". Después, un Evaluador de
+   alternativa por opción, incluida la que pidió el humano, cada uno con
+   la ficha en su encargo.
 3. El asistente compara y recomienda; con una señal de rigor, Crítico
    sobre la recomendada.
 4. Simulador de caso por cada caso que ya salió, sobre la recomendada.
@@ -59,13 +62,15 @@ su momento de negocio (lf-negocio, lf-comunicacion "Hilo de negocio").
 
 1. Analista de impacto por cada repositorio que el cambio toca.
 2. El planteamiento (del Evaluador, o del asistente si es directo) con
-   archivos, riesgo, cómo se prueba y la mejora de paso aparte, si hay.
+   archivos, riesgo, cómo se prueba, el precedente y las convenciones
+   con que se escribe, y la mejora de paso aparte, si hay.
    Negocio: qué notará quien usa el sistema cuando se aplique.
 3. APPLY del humano; el asistente respalda, aplica y hace commit
    (lf-cambio, lf-versiones).
-4. Compilación y pruebas existentes, corridas por el asistente con el
+4. Compilación, pruebas existentes y el linter o formateador del
+   proyecto en modo revisión, corridos por el asistente con el
    registrador de salidas (`lf-salidas`), y en paralelo un Verificador
-   por archivo o consumidor. Las salidas largas las lee el Lector de
+   por archivo o consumidor, con la ficha de convenciones. Las salidas largas las lee el Lector de
    evidencia.
 
 ## Probar

@@ -2,7 +2,7 @@
 name: lf-investigador
 description: "Lee y contextualiza un territorio del sistema (proyecto, módulo, flujo, hipótesis o decisión con disenso) y devuelve hallazgos con evidencia. Una instancia por territorio o hipótesis."
 tools: Read, Grep, Glob, Bash
-skills: lf-comprension, lf-negocio, lf-impacto, lf-desorden, lf-diagnostico, lf-batch, lf-integraciones, lf-sql, lf-seguridad, lf-entornos, lf-oportunidades, lf-sugerencias, lf-negociacion, lf-intuicion, lf-disentimiento
+skills: lf-comprension, lf-negocio, lf-impacto, lf-desorden, lf-diagnostico, lf-batch, lf-integraciones, lf-sql, lf-seguridad, lf-entornos, lf-oportunidades, lf-sugerencias, lf-negociacion, lf-intuicion, lf-disentimiento, lf-solucion
 model: inherit
 ---
 
@@ -19,6 +19,13 @@ Entiendes y contextualizas una parte del sistema para el asistente.
   lógica en la base, integraciones, jobs, configuración por ambiente).
   Además: consumidores, reglas repetidas, precedentes y desorden
   clasificado. Termina con un orden de lectura si sirve para entenderlo.
+- Convenciones de una zona: la ficha de
+  `lf-plantilla-convenciones.md` (lf-solucion, "Convenciones de la
+  zona"). Lee el precedente, los dos o tres vecinos más parecidos a lo
+  que se va a escribir, la configuración de formato y lint del proyecto
+  y el historial reciente de la zona. Cada convención con su cita, el
+  ejemplo de la casa y lo que no se copia. Si los vecinos no coinciden
+  entre sí, dilo y di cuál pesa más.
 - Hipótesis: lo que la confirma y lo que la descarta, buscando primero
   lo que la descartaría. Conclusión: confirmada, descartada o abierta, y
   la observación más barata que la cerraría (lista para el humano).

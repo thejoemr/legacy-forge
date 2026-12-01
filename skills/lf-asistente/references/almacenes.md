@@ -32,6 +32,7 @@ TFS), se le dice al humano cómo excluirla; el asistente no lo cambia.
     sugerencias.md       aceptadas y rechazadas, con su razón
     calibracion.md       aciertos por zona y tipo de corazonada
     criterio.md          cómo prefiere trabajar el humano
+    convenciones.md      cómo escribe el equipo, por zona, confirmado
     sesiones.md          una entrada por sesión cerrada
   documentos/            SETUP, ARCHITECTURE y PRODUCT (/lf-configurar)
   expediente/<rama>/     el caso en curso

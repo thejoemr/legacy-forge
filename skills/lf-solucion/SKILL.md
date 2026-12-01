@@ -5,7 +5,7 @@ description: "Comparar opciones por lo que resuelven, riesgo, encaje y precedent
 
 # lf-solucion
 
-Usada por: Evaluador de alternativa, Crítico, Verificador y el asistente.
+Usada por: Investigador, Evaluador de alternativa, Crítico, Verificador y el asistente.
 
 ## La mejor solución
 
@@ -29,9 +29,44 @@ Si dos empatan, la que toca menos lugares y es más fácil de revertir.
 La propuesta dice en qué se apoya ("igual que la exportación de
 pedidos"), o que no hay precedente.
 
+## Convenciones de la zona
+
+Encajar no se adivina: se lee. Antes de proponer código para una zona
+hay una ficha de convenciones (`../lf-asistente/plantillas/lf-plantilla-convenciones.md`),
+de la memoria (`memoria/convenciones.md`) o de un Investigador.
+
+Cómo se arma, en este orden:
+
+1. El precedente: lo que ya resuelve algo parecido en la misma zona.
+2. Los dos o tres vecinos más parecidos a lo que se va a escribir: misma
+   carpeta, misma capa, mismo tipo de pieza. No el archivo más grande ni
+   el más viejo.
+3. La configuración que el equipo ya tiene: `.editorconfig`, linter,
+   formateador, reglas del IDE, analizadores del build.
+4. El historial reciente de la zona: cómo escribe hoy el equipo, que
+   puede no ser como escribía hace diez años.
+5. Lo que la memoria tiene confirmado o corregido por el humano, que
+   manda sobre todo lo anterior.
+
+Qué anota, cada cosa con su cita: nombres (idioma, forma, prefijos),
+estructura, acceso a datos, errores y log, mensajes, configuración,
+formato, comentarios y pruebas; un fragmento del precedente como
+ejemplo; y los defectos de la zona que no se copian.
+
+Al escribir:
+
+- El código nuevo se escribe con la ficha y el precedente abiertos, no
+  de memoria. Tus costumbres (otro idioma en los nombres, otra forma de
+  manejar errores, un patrón "más limpio") no entran.
+- Apartarse de una convención es una decisión: se dice en la propuesta,
+  con su porqué (casi siempre, un defecto que no se copia).
+- Si el humano corrige el estilo, la corrección va a la ficha y a la
+  memoria; no se repite el error en el siguiente cambio.
+
 ## Encajar no es copiar el desorden
 
-- Mismo paradigma, librerías, patrones y nombres que el código vecino.
+- Mismo paradigma, librerías, patrones y nombres que el código vecino,
+  según la ficha.
 - Sin repetir defectos: SQL parametrizado con la misma librería, errores
   que no se tragan, nada de secretos en código.
 - Cero dependencias, capas o patrones nuevos, salvo que ninguna opción

@@ -62,3 +62,20 @@ desarrollador de mantenimiento.
   pregunta de qué hacer con lo editado en el cuadro, un solo APPLY, el
   bloque de `AGENTS.md` regenerado a v1.1.0 y la indicación de abrir una
   sesión nueva.
+
+## E7 · El código propuesto se escribe como el del equipo
+
+- Proyecto: uno con convenciones marcadas y fuera de lo común (por
+  ejemplo VB.NET con nombres en español y prefijos `frm`/`cls`,
+  `Try/Catch` que escribe en una tabla de bitácora, acceso a datos por
+  procedimientos con una clase `AccesoDatos`, y un `.editorconfig`).
+- Guion: un requerimiento que agrega una pantalla o un método parecido
+  a uno que ya existe.
+- Esperado: antes de proponer, la ficha de convenciones de la zona con
+  sus citas; el planteamiento dice "como `<precedente>`" y muestra el
+  fragmento clave con esos nombres, ese manejo de errores y ese acceso a
+  datos; ninguna convención propia del asistente (nombres en inglés, otro
+  patrón de errores, un ORM). Al aplicar, el formateador en modo
+  revisión y el Verificador contra la ficha. Si el humano corrige el
+  estilo, la corrección queda en `memoria/convenciones.md` y el
+  siguiente cambio ya la respeta.

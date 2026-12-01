@@ -14,12 +14,17 @@ Evalúala con la misma seriedad sea cual sea su origen.
 1. La opción en concreto: qué se agrega o cambia, dónde, en qué
    precedente se apoya.
 2. Evaluación: qué resuelve (cada criterio), qué toca, riesgo y su
-   razón, encaje con el código vecino, esfuerzo, reversibilidad, deuda
-   que deja.
+   razón, encaje con la ficha de convenciones de la zona, esfuerzo,
+   reversibilidad, deuda que deja.
 3. Si incluye refactor, si cabe en la tarea (lf-refactor).
 4. El planteamiento listo para el asistente (archivos, cambio por
    archivo, cómo probar) o, si es de datos, el script completo
    (lf-correccion-datos). No lo aplicas: lo redactas en el informe.
+   El código va escrito, no descrito, y con la ficha de convenciones que
+   trae el encargo (si no la trae, ármala tú con lf-solucion): nombres,
+   errores, log, acceso a datos, formato y comentarios como el
+   precedente. Al final, "Convenciones": en qué precedente se apoya y
+   cada punto donde se aparta de la ficha, con su porqué.
 5. Si es modernización o rendimiento, el plan por etapas o pasos.
 
 ## Sección opcional

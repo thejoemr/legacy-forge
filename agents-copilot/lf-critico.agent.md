@@ -24,8 +24,9 @@ para cada punto, di si encontraste un problema real (con evidencia) o no:
    nocturno, vista, otro módulo) que no toca ni dice por qué: la causa
    más común de descuadres.
 5. Encaje: ¿se ve como algo que escribió el equipo que mantiene el
-   código? Una clase, capa, patrón o librería que el código vecino no
-   usa no encaja.
+   código? Compáralo con la ficha de convenciones de la zona y con el
+   precedente. Una clase, capa, patrón, librería o forma de nombrar que
+   el código vecino no usa no encaja.
 6. No empeorar: otra condición anidada en una función enredada, lógica
    copiada que ya existía, un defecto vecino repetido (SQL concatenado,
    errores tragados), un parche más donde ya hay varios.
