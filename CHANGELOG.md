@@ -13,6 +13,18 @@ cambió.
 
 Nuevo:
 
+- Instalación por el asistente: `INSTALAR.md`, escrito para el LLM y no
+  para la persona. Se le dice a Claude Code, Copilot o Codex "instala
+  LegacyForge desde github.com/thejoemr/legacy-forge siguiendo su
+  INSTALAR.md": clona con sus herramientas, instala para sí mismo
+  (`--harness` por ser quien es, no por el PATH), busca un Node 18+,
+  hace una sola pregunta (todos los proyectos o solo este), muestra el
+  plan y corre el instalador en su shell. El sistema operativo deja de
+  importar. Si ya hay una instalación, hace la actualización.
+  `install.sh`, `install.ps1` y npx quedan como modo manual.
+  Actualizar funciona igual: `/lf-actualizar` consigue el paquete nuevo
+  con git y sigue la parte "Actualizar" de su `INSTALAR.md`. Los pasos
+  vienen siempre de la versión nueva, no de la skill instalada.
 - `/lf-actualizar` (quinto punto de entrada) y `--update` en el
   instalador (`-Update` en `install.ps1`). Instala la versión nueva en
   una carpeta temporal con las mismas opciones, compara archivo por
