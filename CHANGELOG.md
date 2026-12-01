@@ -1,5 +1,63 @@
 # Registro de cambios de LegacyForge
 
+
+## Sin publicar · Nada de LegacyForge se versiona y reinstalación de cero comprobada
+
+Nada de LegacyForge entra al repositorio de un proyecto:
+
+- Instalación por proyecto: todo queda en `.git/info/exclude` (una
+  sección de LegacyForge, local). Los hooks de Claude Code van en
+  `.claude/settings.local.json`, no en el `settings.json` del equipo; las
+  entradas que tenía ahí se quitan, y la copia original se guarda en
+  `~/.legacyforge-instalaciones/respaldos/`, no en el proyecto.
+- `/lf-configurar` ya no escribe en `AGENTS.md` ni `CLAUDE.md`, y los
+  documentos (SETUP, ARCHITECTURE, PRODUCT) van a
+  `.legacyforge/documentos/`. Si encuentra el bloque o los documentos de
+  una versión anterior, propone pasarlos a local, con APPLY.
+- Instrucciones: Claude Code y Copilot las reciben del hook de inicio;
+  Codex, de un bloque en su `AGENTS.md` a nivel de usuario
+  (`~/.codex/AGENTS.md` o `$CODEX_HOME`), que solo aplica en proyectos
+  preparados. El instalador lo escribe, lo actualiza y lo quita.
+- Hooks: `lf-inicio` mantiene la sección de `.git/info/exclude` y avisa
+  si algo de LegacyForge ya está versionado, con el comando para
+  sacarlo; `lf-guard-git` bloquea `git add` y el commit de cualquier
+  archivo de LegacyForge en el proyecto (no solo la memoria).
+- `scripts/local.mjs`: la lista de lo local (la misma que el hook; el
+  verificador comprueba que coincidan), la exclusión y el bloque de
+  Codex.
+
+Reinstalar de cero, y comprobado:
+
+- `--limpiar` en el instalador (`-Limpiar` en `install.ps1`). Quita, con
+  respaldo en `~/.legacyforge-instalaciones/respaldos/limpieza-…/`:
+  - en el HOME y en el proyecto, todo lo `lf-*` o `legacyforge*` en
+    skills, agents, hooks, commands, prompts, instructions y chatmodes
+    de `.claude`, `.agents`, `.github`, `.copilot` y `.codex`, y las
+    entradas de hooks de LegacyForge en `settings.json` y
+    `settings.local.json`;
+  - el bloque de Codex a nivel de usuario;
+  - en el proyecto, el bloque de `AGENTS.md`, `CLAUDE.md` y
+    `copilot-instructions.md`, las copias `settings*.antes-de-legacyforge`
+    y `*.lf-bak`; mueve SETUP, ARCHITECTURE y PRODUCT con marcas `lf-` a
+    `.legacyforge/documentos/`;
+  - con `--con-restos-de-trabajo`, los restos de 0.x (`.lf-borradores/`…).
+  Lo ajeno y la memoria no se tocan.
+- Después de instalar, **comprueba** que lo único de LegacyForge que
+  queda es la instalación nueva, archivo por archivo contra su
+  manifiesto: nada fuera de lugar, nada distinto al paquete, ningún
+  `lf-guard`, ningún bloque en archivos del equipo, un solo bloque de
+  Codex de la versión. Si algo sobra, lo lista y termina con error. El
+  plugin de 0.4.1, los archivos aún versionados y los restos que se
+  eligió dejar salen como pendientes.
+- Avisa si reinstalar solo para el proyecto va a quitar la instalación
+  de usuario, que sirve a otros proyectos.
+- `INSTALAR.md`, parte C: cuándo elegirla, para qué asistentes, plan,
+  APPLY, restos de trabajo, lectura de la comprobación y pendientes.
+  `/lf-actualizar` lleva a ella cuando la instalación no está para
+  actualizarse.
+- `scripts/limpieza.mjs` y `scripts/test/limpiar.test.mjs` (41 pruebas);
+  10 pruebas nuevas de hooks.
+
 ## 1.1.0 · 2026-12-01 · Actualizar, enseñar el negocio, preguntar menos
 
 Base: uso real de 1.0. Cinco fallas: delegaba a otra persona datos que

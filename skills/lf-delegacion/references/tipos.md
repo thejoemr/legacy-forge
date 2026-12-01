@@ -27,7 +27,7 @@ migraciones, scripts o modelos; los valores del caso.
 
 ## Comando
 
-Resuelve: sistema operativo y shell (memoria, SETUP.md; si no se sabe y
+Resuelve: sistema operativo y shell (memoria, documentos/SETUP.md; si no se sabe y
 cambia el comando, pregúntalo una vez con el primer pedido); carpeta y
 comando completo; para git, rutas reales, fechas, commit o rama.
 
@@ -58,7 +58,7 @@ del endpoint.
 
 Lo último: antes confirma que lo más barato no separa las hipótesis.
 
-Resuelve: unidad a ejecutar y cómo arrancarla (SETUP.md); puntos de
+Resuelve: unidad a ejecutar y cómo arrancarla (documentos/SETUP.md); puntos de
 interrupción (archivo, línea, método, condición); cómo disparar el flujo
 con los datos del caso; qué inspeccionar; qué valor espera cada
 hipótesis.

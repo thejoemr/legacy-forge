@@ -1,8 +1,12 @@
 <!-- legacyforge:inicio v1.1.0 -->
 ## LegacyForge
 
-Este proyecto se mantiene con el asistente LegacyForge. Antes de
-cualquier trabajo, carga la skill `lf-asistente` y síguela.
+Solo en proyectos preparados para LegacyForge: los que tienen la carpeta
+`.legacyforge/` (o cuya memoria apunta `LF_HOME`). En los demás, ignora
+esta sección.
+
+En un proyecto preparado, antes de cualquier trabajo carga la skill
+`lf-asistente` y síguela.
 
 - Tú planteas; el humano decide. Lo que cambia el sistema, el alcance,
   el riesgo o lo que se dice a otros lo decide él, con tu recomendación.
@@ -15,7 +19,6 @@ cualquier trabajo, carga la skill `lf-asistente` y síguela.
   al humano el negocio detrás de cada hallazgo y cada cambio.
 - No se leen secretos, no se guía nada en producción, siempre hay
   respaldo y toda afirmación tiene evidencia.
-- Memoria y expediente: `<ubicación elegida>`. Son locales: nunca se
-  versionan.
-- Documentos: `SETUP.md`, `ARCHITECTURE.md`, `PRODUCT.md`.
+- Nada de LegacyForge se versiona: memoria, expediente y documentos
+  (`.legacyforge/documentos/`) son locales.
 <!-- legacyforge:fin -->

@@ -24,15 +24,17 @@ cambiar cómo se actualiza sin que te quedes con pasos viejos.
      `https://codeload.github.com/thejoemr/legacy-forge/tar.gz/main`.
 2. Lee completo `<paquete>/INSTALAR.md` con tu lector de archivos y
    sigue la parte **B. Actualizar**, con el proyecto de trabajo
-   (`../lf-asistente/references/proyecto.md`) como `<proyecto>`.
+   (`../lf-asistente/references/proyecto.md`) como `<proyecto>`. Si la
+   instalación es muy vieja o está revuelta, el mismo archivo te lleva a
+   la parte **C. Reinstalar de cero**.
 
 Si lo instaló como plugin de Claude Code, no hay nada que correr: dile
 en una línea que se actualiza desde `/plugin`.
 
 ## Límites
 
-- Lo que no se negocia sigue igual durante la actualización: el bloque
-  de `AGENTS.md` solo se toca con APPLY, y nada de memoria, expediente
-  ni `config.json`.
+- Lo que no se negocia sigue igual durante la actualización: nada
+  del proyecto cambia sin APPLY, y nada de memoria, expediente ni
+  `config.json`. Nada de LegacyForge se versiona.
 - Si el paquete no trae `INSTALAR.md` (es anterior a 1.1): dile que ese
   paquete es más viejo que lo instalado y no sigas.

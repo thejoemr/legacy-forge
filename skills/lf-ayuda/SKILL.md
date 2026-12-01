@@ -19,9 +19,12 @@ archivo, el asistente le explica el cambio y le pide escribir APPLY.
 
 1. Proyecto de trabajo (`../lf-asistente/references/proyecto.md`); si
    hay varios y no dijo cuál, lístalos y pregunta.
-2. Si `AGENTS.md` tiene `<!-- legacyforge:inicio` y con qué versión.
-3. Si existen SETUP.md, ARCHITECTURE.md y PRODUCT.md; si la huella
-   apunta a otro commit, están desactualizados.
+2. Si el proyecto está configurado: existe `.legacyforge/` (o la
+   memoria en `LF_HOME`).
+3. Si existen `.legacyforge/documentos/` SETUP.md, ARCHITECTURE.md y
+   PRODUCT.md; si la huella apunta a otro commit, están desactualizados.
+   Si en cambio hay un bloque `<!-- legacyforge:inicio` en `AGENTS.md` o
+   documentos con marcas `lf-` en la raíz, son de una versión anterior.
 4. Si existe `.legacyforge/`: la última entrada de `memoria/sesiones.md`
    y los registros con estado "señal cumplida".
 5. La versión instalada: `~/.legacyforge-instalaciones/` (manifiesto) o
@@ -38,8 +41,9 @@ archivo, el asistente le explica el cambio y le pide escribir APPLY.
    diciéndolo.
 4. Hay una versión más nueva de LegacyForge: una frase y
    `/lf-actualizar`.
-5. Instrucciones de una versión anterior o documentos desactualizados:
-   una frase y `/lf-configurar`.
+5. Bloque o documentos de una versión anterior en el proyecto, o
+   documentos desactualizados: una frase y `/lf-configurar`, que los
+   pasa a local.
 6. Ninguno: la guía rápida.
 
 ## 3. Guía rápida

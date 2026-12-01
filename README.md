@@ -190,6 +190,8 @@ Con `curl … | bash -s -- <opciones>`, `./install.sh <opciones>` o
 | `--update` | `-Update` | Actualiza lo instalado (usuario y `--project`) con las mismas opciones; respalda lo que reemplaza |
 | `--conservar-editados` | `-ConservarEditados` | Con `--update`: no toca los archivos de LegacyForge que cambiaste |
 | `--forzar` | `-Forzar` | Con `--update`: permite volver a una versión anterior |
+| `--limpiar` | `-Limpiar` | Reinstala de cero: quita lo que dejó cualquier versión (0.1 en adelante) en tu HOME y en el proyecto, con respaldo, instala limpio y **comprueba** que solo quede la instalación nueva. Quita el bloque de `AGENTS.md`/`CLAUDE.md` y pasa SETUP, ARCHITECTURE y PRODUCT a `.legacyforge/documentos/`. No toca la memoria |
+| `--con-restos-de-trabajo` | — | Con `--limpiar`: también los borradores y respaldos de 0.x (`.lf-borradores/`…), al respaldo |
 | `--uninstall` | `-Uninstall` | Quita LegacyForge 1.0 y 0.4, nada más |
 | `--dry-run` | `-DryRun` | Muestra lo que haría sin cambiar nada |
 
@@ -198,15 +200,23 @@ Con `curl … | bash -s -- <opciones>`, `./install.sh <opciones>` o
 | Asistente | Ámbito | Skills | Agentes | Hooks |
 |---|---|---|---|---|
 | Claude Code | usuario | `~/.claude/skills` | `~/.claude/agents` | `~/.claude/hooks` + `~/.claude/settings.json` (solo proyectos preparados) |
-| Claude Code | proyecto | `.claude/skills` | `.claude/agents` | `.claude/hooks` + `.claude/settings.json` |
+| Claude Code | proyecto | `.claude/skills` | `.claude/agents` | `.claude/hooks` + `.claude/settings.local.json` |
 | Copilot | usuario | `~/.agents/skills` | `~/.copilot/agents` | solo por proyecto |
 | Copilot | proyecto | `.agents/skills` | `.github/agents` | `.github/hooks` |
-| Codex | usuario | `~/.agents/skills` | no tiene subagentes | no tiene hooks |
-| Codex | proyecto | `.agents/skills` | no tiene subagentes | no tiene hooks |
+| Codex | usuario | `~/.agents/skills` | no tiene subagentes | instrucciones en `~/.codex/AGENTS.md` |
+| Codex | proyecto | `.agents/skills` | no tiene subagentes | instrucciones en `~/.codex/AGENTS.md` |
+
+**Nada de LegacyForge se versiona en tu proyecto.** Lo que se instala
+por proyecto queda en `.git/info/exclude` (local, tampoco se versiona),
+los hooks de Claude Code van en tu `.claude/settings.local.json`
+personal y no en el `settings.json` del equipo, y las instrucciones de
+Codex viven en tu `~/.codex/AGENTS.md`, no en el del proyecto. Los
+guardianes no dejan agregar nada de eso a un commit.
 
 Antes de cambiar un `settings.json` se guarda una copia
-`settings.json.antes-de-legacyforge`. Tus otras skills, agentes y hooks
-no se tocan.
+(`settings.json.antes-de-legacyforge` en tu HOME; la del proyecto, en
+`~/.legacyforge-instalaciones/respaldos/`). Tus otras skills, agentes y
+hooks no se tocan.
 
 El instalador deja un manifiesto en `~/.legacyforge-instalaciones/`:
 versión, opciones, Node y la huella de cada archivo. Es local, nunca
@@ -218,6 +228,7 @@ cambios.
 | Quiero… | Haz esto |
 |---|---|
 | Actualizar | Igual que instalar: en tu asistente, `/lf-actualizar` (o la misma frase de instalar). Consigue la versión nueva con git y sigue su `INSTALAR.md`: te muestra el plan, te pregunta qué hacer con los archivos que cambiaste, pide un APPLY y regenera el bloque de `AGENTS.md` si es de otra versión. Manual: el comando de instalar con `--update` (`-Update`), primero con `--dry-run`. Plugin: `/plugin marketplace update legacy-forge`. |
+| Instalación muy vieja o revuelta | Dile a tu asistente: *"Reinstala LegacyForge de cero desde github.com/thejoemr/legacy-forge siguiendo su INSTALAR.md"*. También lo propone él si encuentra una versión anterior a 1.0 o copias repetidas. Quita todo rastro de cualquier versión, con respaldo, instala limpio y comprueba que no quede nada más que la instalación nueva; si algo sobra, te lo dice. |
 | Desde 1.0 | Tu instalación aún no tiene `/lf-actualizar`. Dile a tu asistente: *"Actualiza LegacyForge desde github.com/thejoemr/legacy-forge siguiendo su INSTALAR.md"*: verá que ya está instalado y hará la actualización. |
 | Desinstalar | El mismo comando con `--uninstall` (`-Uninstall`). Quita solo lo de LegacyForge. |
 
@@ -254,19 +265,22 @@ viejos.
        - SETUP: cómo se compila y se corre; "No determinado": la base de pruebas
        - ARCHITECTURE: capas, módulos y dónde encontrar cada cosa
        - PRODUCT: qué hace el sistema para el negocio
-       - Bloque para AGENTS.md (y CLAUDE.md con @AGENTS.md)
+       - Todo en .legacyforge/documentos/, sin tocar archivos del equipo
        - ¿Hay servidores o bases de producción que nunca deba tocar?
  tú  > SRV-PROD-01 y FACT_PROD
  tú  > APPLY
 ```
 
-Al terminar tienes `SETUP.md`, `ARCHITECTURE.md`, `PRODUCT.md`, el
-bloque de instrucciones en `AGENTS.md` y la carpeta `.legacyforge/` con
+Al terminar tienes `SETUP.md`, `ARCHITECTURE.md` y `PRODUCT.md` en
+`.legacyforge/documentos/` y la carpeta `.legacyforge/` con
 su `config.json`. Desde aquí los guardianes vigilan este proyecto.
 
-La memoria es solo tuya: `.legacyforge/` queda en `.git/info/exclude`
-(que tampoco se versiona) y los guardianes no dejan agregarla a un
-commit.
+Todo es solo tuyo: `.legacyforge/` (memoria, expediente y documentos)
+queda en `.git/info/exclude`, que tampoco se versiona, y los guardianes
+no dejan agregarla a un commit. `/lf-configurar` no escribe en
+`AGENTS.md`, `CLAUDE.md` ni en otro archivo del equipo; si encuentra el
+bloque o los documentos de una versión anterior, propone pasarlos a
+local.
 
 ### ▶ NIVEL 1-3 · Tu pregunta · investigar
 
@@ -390,13 +404,13 @@ bloquea.
 | lf-guard-apply | UserPromptSubmit, PreToolUse | El APPLY vale si el último mensaje es exactamente `APPLY` o `APPLY con mejora`. Sin él, se bloquea crear, editar o borrar archivos del proyecto, también desde la terminal (`sed -i`, `>`, `rm`, `Set-Content`, crear ramas…). |
 | lf-guard-agentes | PreToolUse | Un subagente no escribe nunca, aunque haya APPLY. En la terminal solo puede usar comandos de lectura (lista permitida). |
 | lf-guard-secretos | PreToolUse, PostToolUse | No deja leer ni editar archivos de secretos ni mostrarlos con un comando. Avisa si una salida trae un posible secreto y lo enmascara en lo que se guarda. |
-| lf-guard-git | PreToolUse | Bloquea `push --force`, `reset --hard`, `add -A`/`.`, `commit -a`/`--amend`, `stash`, `clean`, `rebase`, `checkout --`, `restore`, `filter-branch` y el commit en ramas protegidas. Borrar ramas requiere APPLY. No deja agregar `.legacyforge/` a un commit: la memoria es local. |
+| lf-guard-git | PreToolUse | Bloquea `push --force`, `reset --hard`, `add -A`/`.`, `commit -a`/`--amend`, `stash`, `clean`, `rebase`, `checkout --`, `restore`, `filter-branch` y el commit en ramas protegidas. Borrar ramas requiere APPLY. No deja agregar a un commit nada de LegacyForge (memoria, documentos, skills, agentes y hooks instalados en el proyecto): es local. |
 | lf-guard-produccion | PreToolUse | Bloquea comandos y herramientas (incluidas MCP) que nombran un servidor o base marcados como producción. |
 | lf-respaldo | PreToolUse | Antes de cada escritura autorizada, copia el original a `.legacyforge/respaldo/<rama>/` y lo anota en `indice.txt`. |
 | lf-formato | PostToolUse | Compara la codificación y el fin de línea con el respaldo y avisa si cambiaron. |
 | lf-salidas | PostToolUse y `salida` | Guarda en el expediente las salidas de más de 80 líneas y deja solo la referencia. El registrador `node lf-hooks.mjs salida -- <comando>` guarda la salida completa y devuelve un resumen. |
 | lf-informe | SubagentStop | Devuelve al agente un informe al que le falte alguna de las cinco secciones. |
-| lf-inicio | SessionStart | Carga la rama, los cambios sin commit, el expediente abierto, la última sesión y las señales de revisión cumplidas. Excluye `.legacyforge/` en `.git/info/exclude` si falta y avisa si encuentra memoria versionada. |
+| lf-inicio | SessionStart | Carga la rama, los cambios sin commit, el expediente abierto, la última sesión y las señales de revisión cumplidas. Mantiene en `.git/info/exclude` la sección de LegacyForge y avisa si algo suyo ya está versionado, con el comando para sacarlo. |
 | lf-cierre | Stop | Recuerda una vez los archivos propios sin commit y los pendientes de memoria. |
 | lf-guard-preguntas | PreToolUse | El cuadro de preguntas del asistente solo acepta texto corto. Bloquea las preguntas que esperan que pegues, adjuntes, corras o describas algo, y las que no traen opciones: esas van en el chat. |
 
@@ -473,7 +487,7 @@ claude plugin validate .              # valida el plugin de Claude Code
 
 Para publicar una versión: cambia `VERSION`, `package.json`,
 `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
-`plugin.json` y la versión del bloque en
+`plugin.json` y la versión de las instrucciones de Codex en
 `skills/lf-asistente/plantillas/documentos/bloque-instrucciones.md`;
 agrega la sección en `CHANGELOG.md`; regenera las imágenes con
 `node docs/arte/generar.mjs`; corre `npm test` (avisa si una versión no
