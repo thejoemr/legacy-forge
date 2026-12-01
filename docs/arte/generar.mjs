@@ -313,14 +313,14 @@ function party() {
 const GUARDIANES = [
   ['APPLY', C.rojo], ['AGENTES', C.morado], ['SECRETOS', C.oro], ['GIT', C.naranja],
   ['PRODUCCION', C.rojo], ['RESPALDO', C.verde], ['FORMATO', C.azul], ['SALIDAS', C.gris],
-  ['INFORME', C.morado], ['INICIO', C.verde], ['CIERRE', C.azul],
+  ['INFORME', C.morado], ['INICIO', C.verde], ['CIERRE', C.azul], ['PREGUNTAS', C.naranja],
 ];
 
 function guardianes() {
   const cols = 6, cw = 156.67, ch = 112, top = 56;
   const W = 960, H = top + Math.ceil(GUARDIANES.length / cols) * ch + 10;
   const b = [`<rect width="${W}" height="${H}" fill="${C.noche}"/>`];
-  b.push(texto('11 GUARDIANES (HOOKS) VIGILAN FUERA DEL MODELO', W / 2, 18, 2, C.oro, { centro: true, sombra: C.rojo }));
+  b.push(texto(`${GUARDIANES.length} GUARDIANES (HOOKS) VIGILAN FUERA DEL MODELO`, W / 2, 18, 2, C.oro, { centro: true, sombra: C.rojo }));
   GUARDIANES.forEach(([nombre, col], i) => {
     const fila = Math.floor(i / cols);
     const enFila = fila === 0 ? cols : GUARDIANES.length - cols;
@@ -329,7 +329,7 @@ function guardianes() {
     b.push(sprite(ESCUDO, x + cw / 2 - 22, y, 5, { K: C.negro, M: col, L: C.tinta }));
     b.push(texto(nombre, x + cw / 2, y + 62, 2, C.tinta, { centro: true }));
   });
-  return svg(W, H, b.join('\n'), 'LegacyForge: los 11 hooks');
+  return svg(W, H, b.join('\n'), `LegacyForge: los ${GUARDIANES.length} hooks`);
 }
 
 function separador() {

@@ -24,7 +24,10 @@ archivo, el asistente le explica el cambio y le pide escribir APPLY.
    apunta a otro commit, están desactualizados.
 4. Si existe `.legacyforge/`: la última entrada de `memoria/sesiones.md`
    y los registros con estado "señal cumplida".
-5. Solo si pregunta por la instalación: si están los agentes `lf-` y los
+5. La versión instalada: `~/.legacyforge-instalaciones/` (manifiesto) o
+   la cabecera de `lf-hooks.mjs`; y, si se puede consultar, la última del
+   paquete (`VERSION` en el repositorio).
+6. Solo si pregunta por la instalación: si están los agentes `lf-` y los
    hooks (README del paquete).
 
 ## 2. Recomendación (el primer caso que aplique)
@@ -33,9 +36,11 @@ archivo, el asistente le explica el cambio y le pide escribir APPLY.
 2. Trae algo concreto: que lo cuente con sus palabras.
 3. Sesión anterior sin cerrar: qué era, en qué quedó; puede retomarlo
    diciéndolo.
-4. Instrucciones de una versión anterior o documentos desactualizados:
+4. Hay una versión más nueva de LegacyForge: una frase y
+   `/lf-actualizar`.
+5. Instrucciones de una versión anterior o documentos desactualizados:
    una frase y `/lf-configurar`.
-5. Ninguno: la guía rápida.
+6. Ninguno: la guía rápida.
 
 ## 3. Guía rápida
 
@@ -44,6 +49,7 @@ archivo, el asistente le explica el cambio y le pide escribir APPLY.
   cambiar algo: cuéntamelo.
 - ¿Qué conviene mejorar en esta zona?: `/lf-revisar <zona>`.
 - Terminé el requerimiento: `/lf-cerrar`.
+- Salió una versión nueva de LegacyForge: `/lf-actualizar`.
 
 Una línea: conviene una sesión por requerimiento. En Codex los comandos
 van con `$` en lugar de `/`.

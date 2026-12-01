@@ -1,6 +1,6 @@
 // Revisa la coherencia del paquete. Uso: node scripts/verificar.mjs
 // - Cada skill tiene SKILL.md con name igual a su carpeta y description.
-// - Totales: 1 núcleo, 40 skills, 4 puntos de entrada, 13 agentes, 11 hooks, 9 plantillas.
+// - Totales: 1 núcleo, 40 skills, 5 puntos de entrada, 13 agentes, 12 hooks, 9 plantillas.
 // - Las skills de cada agente existen, y la línea "Usada por" de cada
 //   skill coincide con los agentes que la cargan.
 // - Toda mención `lf-…` apunta a una pieza que existe.
@@ -16,10 +16,10 @@ const errors = [];
 const warn = [];
 const err = (m) => errors.push(m);
 
-const ENTRADAS = ['lf-ayuda', 'lf-configurar', 'lf-revisar', 'lf-cerrar'];
+const ENTRADAS = ['lf-ayuda', 'lf-configurar', 'lf-revisar', 'lf-cerrar', 'lf-actualizar'];
 const HOOKS = ['lf-guard-apply', 'lf-guard-agentes', 'lf-guard-secretos', 'lf-guard-git',
   'lf-guard-produccion', 'lf-respaldo', 'lf-formato', 'lf-salidas', 'lf-informe',
-  'lf-inicio', 'lf-cierre'];
+  'lf-inicio', 'lf-cierre', 'lf-guard-preguntas'];
 const PLANTILLAS = ['lf-plantilla-encargo', 'lf-plantilla-informe', 'lf-plantilla-decision',
   'lf-plantilla-registro', 'lf-plantilla-entornos', 'lf-plantilla-desc',
   'lf-plantilla-postmortem', 'lf-plantilla-runbook', 'lf-plantillas-documentos'];

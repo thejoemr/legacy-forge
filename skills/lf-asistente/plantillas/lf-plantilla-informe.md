@@ -21,11 +21,29 @@ que traiga los cinco encabezados; si falta uno, el agente lo completa.
 - <lo que tocaría una decisión del humano o de otros: riesgo que
   aceptar, regla que confirmar con el negocio, observación que solo él
   puede hacer (lista para ejecutar). "Nada" si nada>
+- <pregunta que el código no resuelve> — intenté: <dónde se buscó, qué
+  se simuló>; la resolvería: <consulta, observación o persona>
 ```
 
+Una pregunta en "Para decidir" dice qué se intentó para responderla. Sin
+eso, el asistente no se la pasa al humano: primero encarga lo que
+faltó (leer, simular, una consulta).
+
 Secciones opcionales, después de las cinco, según el agente:
-`## Cadena`, `## Consultas`, `## Casos`, `## Planteamiento`,
+`## Negocio`, `## Cadena`, `## Consultas`, `## Casos`, `## Planteamiento`,
 `## Borrador`, `## Receta`, `## Diferencias`.
+
+`## Negocio` es obligatoria cuando la unidad es un flujo, territorio o
+hipótesis: lo que la unidad enseña del negocio, para que el asistente
+se lo cuente al humano mientras trabajan (lf-negocio).
+
+```
+## Negocio
+- Proceso: <quién lo dispara, cuándo, qué logra, qué pasa después>
+- Término: <nombre> = <significado> — <de dónde sale> (confirmado | deducido | desconocido)
+- Regla: <condición en palabras del negocio> — `<ruta>:<línea>`; vive también en <dónde>
+- Porqué: <lo que dice el código, un commit o un comentario> | pregunta para el negocio
+```
 
 `## Cadena` es obligatoria cuando la unidad es un flujo o territorio:
 

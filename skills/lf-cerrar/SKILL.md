@@ -24,12 +24,16 @@ se necesita). Todo sale del expediente; no se relee el sistema.
 1. Lo hecho, en dos o tres frases de negocio, y en qué rama quedó.
 2. Lo que queda abierto, si hay: sin commit, pruebas sin confirmar,
    riesgos aceptados.
-3. Lo que se guardará en la memoria, en una línea por entrada; el humano
+3. Lo que aprendió del negocio en este requerimiento: los términos,
+   reglas y porqués que aparecieron, uno por línea, cada uno con su
+   estado (confirmado, deducido del código o pregunta abierta para el
+   negocio).
+4. Lo que se guardará en la memoria, en una línea por entrada; el humano
    puede quitar o corregir antes de guardar (lf-memoria).
-4. Textos listos para otras áreas que apliquen (resumen del cambio, nota
+5. Textos listos para otras áreas que apliquen (resumen del cambio, nota
    de pruebas, reporte de deuda, avance para jefatura), en bloques para
    copiar. Los largos los prepara el Redactor.
-5. Una pregunta: qué hacer con lo abierto (commit, dejarlo, revertir) y
+6. Una pregunta: qué hacer con lo abierto (commit, dejarlo, revertir) y
    si guarda la memoria así.
 
 ## 3. Con su respuesta

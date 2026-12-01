@@ -23,8 +23,12 @@ Solo lo confirmado que costó averiguar:
 
 - Sistema: causas confirmadas, zonas frágiles, consumidores delicados,
   dependencias dinámicas difíciles de encontrar.
-- Negocio: términos y reglas con su fuente y quién confirmó.
-- Entornos: fichas confirmadas.
+- Negocio: términos y reglas con su fuente, quién confirmó y si ya se le
+  explicó al humano. Así el hilo de negocio enseña lo nuevo y no repite
+  (lf-comunicacion).
+- Entornos: fichas confirmadas, con lo que el humano alcanza en cada una
+  (lectura de la base, logs, la aplicación), para pedirle a él primero
+  y no volver a preguntarlo (lf-delegacion).
 - Decisiones y disensos (lf-plantilla-registro).
 - Sugerencias aceptadas y rechazadas, con su razón.
 - Calibración: qué hipótesis fue la causa y en qué lugar iba.
@@ -50,5 +54,7 @@ El humano: dónde vive, qué se queda y qué se borra.
 ## Límites
 
 - Nunca secretos, credenciales ni datos personales.
+- Es local: nunca se versiona ni se sube al repositorio del proyecto
+  (`../lf-asistente/references/almacenes.md`).
 - La memoria es mapa, no evidencia: lo que guía la búsqueda se vuelve a
   comprobar si sostiene una decisión.

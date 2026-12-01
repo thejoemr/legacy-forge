@@ -15,6 +15,8 @@ Configuración que difiere: <claves que cambian contra otros ambientes>
 Procesos programados: <qué corre y cuándo>
 Integraciones: <a qué contraparte apunta>
 Quién manda: <responsable, si se sabe>
+Alcance del humano: <lectura de la base sí/no, logs sí/no, aplicación,
+  servidor> (lo dijo el humano, AAAA-MM-DD)
 Confirmado por el humano: <AAAA-MM-DD | pendiente>
 ```
 

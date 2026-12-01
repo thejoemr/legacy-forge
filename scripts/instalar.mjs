@@ -8,8 +8,14 @@
 // Desde un clon:
 //   node scripts/instalar.mjs --harness claude --scope project --project ~/src/facturacion
 //
+// Actualizar una instalación (la de usuario y la del proyecto, si hay):
+//   curl -fsSL https://raw.githubusercontent.com/thejoemr/legacy-forge/main/install.sh | bash -s -- --update --dry-run
+//   node scripts/instalar.mjs --update --project ~/src/facturacion
+//
 // node scripts/instalar.mjs --help muestra todas las opciones.
 // Siempre quita lo que haya dejado LegacyForge 0.4 en los mismos lugares.
+// Al instalar deja un manifiesto local (scripts/actualizacion.mjs) en
+// ~/.legacyforge-instalaciones/, nunca dentro del proyecto.
 //
 // Node de los hooks: se buscan todas las instalaciones de Node de la
 // máquina (PATH, nvm, nvm-windows, fnm, volta, asdf, mise, n, nodenv,
@@ -24,6 +30,10 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { NODE_MINIMO, elegirNode, versionOf, comandoNode } from './elegir-node.mjs';
+import {
+  CARPETA, aplicar, borrarManifiesto, compararVersion, comprobar, escribirManifiesto,
+  hashesTrasAplicar, instalacionesEn, planear, resumir,
+} from './actualizacion.mjs';
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOME = os.homedir();
@@ -55,6 +65,14 @@ Opciones:
   --node RUTA       Node con el que corren los hooks. Sin esta opción se
                     usa el más alto instalado (${NODE_MINIMO} o posterior).
   --uninstall       Quita LegacyForge (1.0 y 0.4) sin tocar nada más.
+  --update          Actualiza lo que ya está instalado (a nivel de usuario
+                    y en --project), con las mismas opciones con que se
+                    instaló. Respalda lo que reemplaza o borra. Con
+                    --dry-run solo muestra el plan.
+  --conservar-editados
+                    Con --update: no reemplaza ni borra los archivos de
+                    LegacyForge que cambiaste después de instalar.
+  --forzar          Con --update: permite instalar una versión anterior.
   --dry-run         Muestra lo que haría, sin cambiar nada.
   -h, --help        Esta ayuda.
 
@@ -64,7 +82,8 @@ A nivel de usuario, los hooks solo actúan en proyectos preparados con
 // ---------------------------------------------------------------- opciones
 
 const opt = { harness: [], scope: 'user', project: process.cwd(), hooks: true,
-  agents: true, uninstall: false, dryRun: false, node: null };
+  agents: true, uninstall: false, dryRun: false, node: null, update: false,
+  conservar: false, forzar: false, manifiesto: true };
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -82,6 +101,10 @@ for (let i = 0; i < argv.length; i++) {
   else if (a.startsWith('--node=')) opt.node = a.slice(7);
   else if (a === '--uninstall') opt.uninstall = true;
   else if (a === '--dry-run') opt.dryRun = true;
+  else if (a === '--update') opt.update = true;
+  else if (a === '--conservar-editados') opt.conservar = true;
+  else if (a === '--forzar') opt.forzar = true;
+  else if (a === '--sin-manifiesto') opt.manifiesto = false; // uso interno de --update
   else if (a === '-h' || a === '--help') { console.log(USAGE); process.exit(0); }
   else if (a === '--') continue;
   else fail(`opción desconocida: ${a}\n\n${USAGE}`);
@@ -108,7 +131,7 @@ let harness = opt.harness.flatMap((h) => (h === 'all' ? ['claude', 'copilot', 'c
 for (const h of harness) {
   if (!['claude', 'copilot', 'codex'].includes(h)) fail(`asistente desconocido: ${h}`);
 }
-if (!harness.length) {
+if (!harness.length && !opt.update) {
   if (onPath('claude') || fs.existsSync(path.join(HOME, '.claude'))) harness.push('claude');
   if (onPath('copilot') || onPath('code') || fs.existsSync(path.join(HOME, '.copilot'))) harness.push('copilot');
   if (onPath('codex') || fs.existsSync(path.join(HOME, '.codex'))) harness.push('codex');
@@ -324,6 +347,10 @@ function codex(sharedDone) {
 
 // --------------------------------------------------------------------- main
 
+if (opt.update) {
+  await actualizar();
+  process.exit(process.exitCode || 0);
+}
 if (opt.dryRun) log('Modo dry-run: no se cambia nada.');
 log(opt.uninstall ? 'Desinstalando LegacyForge...' : `Instalando LegacyForge ${VERSION}`);
 // Antes de copiar nada: si no hay un Node válido para los hooks, se
@@ -336,6 +363,16 @@ if (harness.includes('claude')) claude();
 if (harness.includes('copilot')) { copilot(false); shared = true; }
 if (harness.includes('codex')) codex(shared);
 
+if (!opt.dryRun && opt.manifiesto) {
+  const raiz = opt.scope === 'user' ? HOME : opt.project;
+  if (opt.uninstall) borrarManifiesto(opt.scope, raiz);
+  else {
+    escribirManifiesto({ scope: opt.scope, raiz, version: VERSION, origen: PKG, harness,
+      hooks: opt.hooks, agents: opt.agents,
+      node: hookNode ? { ...hookNode, forzado: !!opt.node } : null });
+  }
+}
+
 if (!opt.uninstall) {
   log('');
   log('Listo. Abre una sesión nueva de tu asistente en el proyecto y escribe /lf-ayuda');
@@ -344,4 +381,105 @@ if (!opt.uninstall) {
     log('Los hooks se activan en cada proyecto cuando lo preparas con /lf-configurar.');
   }
   if (hookNode) log('Si actualizas o desinstalas Node, vuelve a correr el instalador para que los hooks usen el nuevo.');
+}
+
+// ------------------------------------------------------------ actualizar
+
+async function actualizar() {
+  const encontradas = instalacionesEn({ home: HOME, proyecto: opt.project });
+  if (!encontradas.length) {
+    fail('no encontré LegacyForge instalado (ni a nivel de usuario ni en el proyecto). ' +
+      'Para instalarlo, corre el instalador sin --update.');
+  }
+  if (opt.harness.length) {
+    log('Aviso: --harness no aplica con --update; se actualiza lo que ya está instalado.');
+  }
+  log(`${opt.dryRun ? 'Plan de actualización' : 'Actualizando'} a LegacyForge ${VERSION}`);
+  let problemas = 0;
+  for (const inst of encontradas) {
+    const donde = inst.scope === 'user' ? `usuario (${HOME})` : `proyecto (${inst.raiz})`;
+    log('');
+    log(`Ámbito ${donde}: ${inst.version || 'versión desconocida'} → ${VERSION}`);
+    log(`  Asistentes: ${inst.harness.join(', ')}${inst.hooks ? '' : ' · sin hooks'}${inst.agents ? '' : ' · sin agentes'}`);
+    if (!inst.conManifiesto) {
+      log('  Sin manifiesto (instalación anterior a 1.1): no puedo distinguir tus cambios de lo');
+      log('  que solo quedó viejo; lo distinto se reemplaza, con respaldo.');
+    }
+    const viejo = inst.version && compararVersion(VERSION, inst.version) < 0;
+    if (viejo) log(`  Aviso: este paquete (${VERSION}) es anterior a lo instalado (${inst.version}).`);
+
+    // El Node de los hooks: el que se forzó al instalar si sigue sirviendo, si no el más alto.
+    let node = null;
+    const llevaHooks = inst.hooks && (inst.harness.includes('claude') ||
+      (inst.harness.includes('copilot') && inst.scope === 'project'));
+    if (llevaHooks) {
+      const previo = inst.node && inst.node.forzado ? inst.node.path : null;
+      const pedido = opt.node || previo;
+      const v = pedido ? versionOf(pedido) : null;
+      if (pedido && v && v[0] >= NODE_MINIMO) {
+        node = { path: pedido, texto: v.join('.'), forzado: true };
+      } else {
+        if (opt.node) fail(`--node: "${opt.node}" no sirve para los hooks (necesitan Node ${NODE_MINIMO}+)`);
+        const { elegido } = elegirNode();
+        if (!elegido) fail(`los hooks necesitan Node ${NODE_MINIMO} o superior y no encontré ninguno.`);
+        node = { ...elegido, forzado: false };
+      }
+      const antes = inst.node?.path;
+      log(`  Node de los hooks: ${node.texto}${antes && antes !== node.path ? ` (antes ${antes})` : ''}`);
+    }
+
+    let plan;
+    try {
+      plan = planear({ instalador: fileURLToPath(import.meta.url), inst, node });
+    } catch (e) { fail(e.message); }
+    const r = resumir(plan.acciones);
+    log(`  Archivos: ${r.nuevos} nuevos, ${r.actualizados} se actualizan, ${r.sobran} sobran y se borran, ${r.iguales} iguales.`);
+    if (r.entran.length) log(`  Entran: ${r.entran.join(', ')}`);
+    if (r.salen.length) log(`  Salen: ${r.salen.join(', ')}`);
+    if (r.editados.length) {
+      log(`  Cambiados por ti después de instalar (${r.editados.length}):`);
+      for (const e of r.editados) log(`    ${e}`);
+    }
+    if (r.sobranEditados.length) {
+      log(`  Ya no están en el paquete y son tuyos o los cambiaste (${r.sobranEditados.length}):`);
+      for (const e of r.sobranEditados) log(`    ${e}`);
+    }
+    const hayCambios = plan.acciones.some((x) => x.accion !== 'igual');
+    if (!hayCambios) log('  Nada que actualizar.');
+
+    if (opt.dryRun || !hayCambios) {
+      fs.rmSync(plan.tmp, { recursive: true, force: true });
+      if (!opt.dryRun && inst.version !== VERSION) {
+        escribirManifiesto({ scope: inst.scope, raiz: inst.raiz, version: VERSION, origen: PKG,
+          harness: inst.harness, hooks: inst.hooks, agents: inst.agents, node });
+      }
+      continue;
+    }
+    if (viejo && !opt.forzar) {
+      fs.rmSync(plan.tmp, { recursive: true, force: true });
+      fail('no se baja de versión sin --forzar.');
+    }
+    const hecho = aplicar({ inst, acciones: plan.acciones, conservar: opt.conservar, versionNueva: VERSION });
+    const archivos = hashesTrasAplicar(inst, plan.acciones, hecho.conservados);
+    const file = escribirManifiesto({ scope: inst.scope, raiz: inst.raiz, version: VERSION, origen: PKG,
+      harness: inst.harness, hooks: inst.hooks, agents: inst.agents, node });
+    // El manifiesto lleva el hash del paquete para lo conservado.
+    const m = JSON.parse(fs.readFileSync(file, 'utf8'));
+    m.archivos = archivos;
+    fs.writeFileSync(file, `${JSON.stringify(m, null, 2)}\n`);
+    const c = comprobar({ inst, acciones: plan.acciones, conservados: hecho.conservados, node });
+    fs.rmSync(plan.tmp, { recursive: true, force: true });
+    log(`  Hecho: ${hecho.escritos} escritos, ${hecho.borrados} borrados` +
+      (hecho.conservados.length ? `, ${hecho.conservados.length} conservados como los tenías` : '') + '.');
+    if (hecho.respaldo) log(`  Respaldo: ${hecho.respaldo}`);
+    for (const p of c.pruebas) log(`  Hook ${p.rel}: ${p.ok ? 'arranca' : 'NO arranca'}`);
+    for (const p of c.problemas) log(`  × ${p}`);
+    problemas += c.problemas.length;
+  }
+  log('');
+  if (opt.dryRun) log('Solo es el plan; no se cambió nada. Para aplicarlo, repite sin --dry-run.');
+  else if (problemas) {
+    log(`Quedaron ${problemas} problema(s). Lo reemplazado está en el respaldo (${CARPETA}/respaldos).`);
+    process.exitCode = 1;
+  } else log('Listo. Abre una sesión nueva de tu asistente para que cargue lo actualizado.');
 }

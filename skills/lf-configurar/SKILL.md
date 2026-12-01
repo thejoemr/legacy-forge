@@ -25,12 +25,11 @@ encargo lleva la plantilla y el límite de
 `../lf-asistente/plantillas/lf-plantillas-documentos.md`.
 
 Mientras trabajan, una sola pregunta al humano, si no está en
-`config.json`: dónde vive la memoria.
+`config.json`, en el cuadro de preguntas: dónde vive la memoria. Es de
+uso local y nunca se versiona (`../lf-asistente/references/almacenes.md`).
 
-- `.legacyforge/` excluida de git (recomendado: no ensucia el
-  repositorio).
-- `.legacyforge/` versionada con el equipo.
-- Otra carpeta fuera del proyecto.
+- `.legacyforge/` en el proyecto, excluida de git (recomendado).
+- Una carpeta fuera del proyecto (`LF_HOME`).
 
 ## 3. Lo que se propone
 
@@ -51,7 +50,9 @@ En pocas líneas:
 - Qué no se toca: todo lo que está fuera de los bloques.
 
 Pide APPLY. Con APPLY: escribe los documentos, el bloque, la carpeta y,
-si eligió excluirla, la línea en `.git/info/exclude`. Sin respaldo extra
+si vive en el proyecto, la línea `.legacyforge/` en `.git/info/exclude`.
+Si el proyecto no usa git, dile en una línea cómo excluirla en su
+control de versiones. Sin respaldo extra
 para archivos nuevos; los existentes los respalda `lf-respaldo`.
 
 ## 4. Cierre

@@ -1,15 +1,23 @@
 ---
 name: lf-simulacion
-description: "Casos de caja negra recorridos en el código por ambiente. Cuando algo falla a veces o solo en un ambiente."
+description: "Casos recorridos en el código como prueba de escritorio: qué pasa con un caso, antes de preguntar o pedir una prueba; y casos de caja negra cuando algo falla a veces o en un ambiente."
 ---
 
 # lf-simulacion
 
 Usada por: Simulador de caso (recorre un caso), Diseñador de pruebas y el asistente (genera los casos).
 
+## Cuándo
+
+- Siempre que la duda sea "¿qué pasa si…?" o "¿qué hace con este
+  caso?": se simula antes de preguntarle al humano o de pedirle que lo
+  pruebe. Un caso, el de la conversación, basta casi siempre.
+- Con varios casos y contextos, cuando algo falla a veces, solo en un
+  ambiente, o la primera simulación no explica todo.
+
 ## Para qué
 
-Adelantarse a pruebas y depuración: ver en el código qué pasaría con un
+Adelantarse a preguntas, pruebas y depuración: ver en el código qué pasaría con un
 caso, antes de pedirle al humano que lo pruebe.
 
 ## Generar casos (el asistente)

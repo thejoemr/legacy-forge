@@ -33,6 +33,13 @@
   Instala desde una copia local del repositorio.
 .PARAMETER Uninstall
   Quita LegacyForge (1.0 y 0.4) sin tocar nada mas.
+.PARAMETER Update
+  Actualiza lo que ya esta instalado (a nivel de usuario y en -Project), con
+  las mismas opciones con que se instalo. Con -DryRun solo muestra el plan.
+.PARAMETER ConservarEditados
+  Con -Update: no reemplaza ni borra los archivos de LegacyForge que cambiaste.
+.PARAMETER Forzar
+  Con -Update: permite instalar una version anterior.
 .PARAMETER DryRun
   Muestra lo que haria, sin cambiar nada.
 #>
@@ -48,6 +55,9 @@ param(
   [string]$Ref = $(if ($env:LF_REF) { $env:LF_REF } else { 'main' }),
   [string]$Source = '',
   [switch]$Uninstall,
+  [switch]$Update,
+  [switch]$ConservarEditados,
+  [switch]$Forzar,
   [switch]$DryRun
 )
 
@@ -119,6 +129,9 @@ try {
   if ($NoAgents) { $args2 += '--no-agents' }
   if ($Node) { $args2 += @('--node', $Node) }
   if ($Uninstall) { $args2 += '--uninstall' }
+  if ($Update) { $args2 += '--update' }
+  if ($ConservarEditados) { $args2 += '--conservar-editados' }
+  if ($Forzar) { $args2 += '--forzar' }
   if ($DryRun) { $args2 += '--dry-run' }
 
   & $nodeExe $installer @args2
