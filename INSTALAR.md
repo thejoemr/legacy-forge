@@ -1,9 +1,9 @@
-# Instalar o actualizar LegacyForge · instrucciones para el asistente
+# Instalar, actualizar o reinstalar LegacyForge · instrucciones para el asistente
 
 Este archivo es para ti, el asistente (Claude Code, GitHub Copilot o
-Codex), no para la persona. Te pidió instalar o actualizar LegacyForge;
-lo haces con tus propias herramientas, en tu shell, sin importar el
-sistema operativo. Lo lees del paquete que vas a instalar, así que
+Codex), no para la persona. Te pidió instalar, actualizar o limpiar
+LegacyForge; lo haces con tus propias herramientas, en tu shell, sin
+importar el sistema operativo. Lo lees del paquete que vas a instalar, así que
 siempre tienes las instrucciones de la versión nueva. Si lo leíste con
 una herramienta web que resume, consigue el paquete (paso 2) y léelo
 completo desde ahí.
@@ -16,11 +16,19 @@ Háblale en su idioma, breve. No le expliques este archivo: hazlo.
   `copilot`, Codex → `codex`. Lo sabes por ser quien eres; no lo
   detectes por el PATH. Instala solo para ti, salvo que te pida más.
 - El proyecto es la carpeta en la que trabajas (`<proyecto>`).
-- ¿Ya está instalado? Sí, si existe `~/.legacyforge-instalaciones/` o
-  hay carpetas `lf-` en tus skills (`~/.claude/skills`,
-  `~/.agents/skills`, o las del proyecto). Entonces vas por
-  **Actualizar** (parte B), aunque te haya dicho "instala". Si no, por
-  **Instalar** (parte A).
+- ¿Qué hay? Mira, en el HOME y en el proyecto, las carpetas de skills
+  (`.claude/skills`, `.agents/skills`, `.github/skills`,
+  `.copilot/skills`), de agentes y de hooks, y
+  `~/.legacyforge-instalaciones/`. De ahí sale la ruta:
+  - Nada de LegacyForge: **Instalar** (parte A).
+  - Una instalación 1.0 o posterior en orden: **Actualizar** (parte B),
+    aunque te haya dicho "instala".
+  - **Reinstalar de cero** (parte C) si: la versión es anterior a 1.0
+    (cabecera `0.x` en `lf-hooks.mjs`, un `lf-guard.mjs`, skills como
+    `lf-core`, `lf-help`, `lf-init` o `lf-diagnose`, skills en
+    `.github/skills`, o el plugin `legacyforge`); hay copias en el HOME y
+    en el proyecto a la vez o de versiones distintas; una actualización
+    falló; o él lo pide ("límpialo", "desde cero").
 - Si está como plugin de Claude Code (lo dice `/plugin`, y no hay
   manifiesto ni carpetas `lf-` en `~/.claude/skills`), no hay nada que
   correr: dile en una línea que se actualiza desde `/plugin`.
@@ -104,7 +112,9 @@ una sola autorización.
 
 `node <paquete>/scripts/instalar.mjs --update --project "<proyecto>" --dry-run`
 
-No escribe nada. Además:
+No escribe nada. Si el plan muestra una versión anterior a 1.0, archivos
+en lugares que no espera o falla, no sigas aquí: propón la parte C.
+Además:
 
 - Qué cambia para él: las entradas de `<paquete>/CHANGELOG.md` entre su
   versión y la nueva, contadas como comportamiento (qué hará distinto el
@@ -174,12 +184,68 @@ el respaldo, y que abra una sesión nueva de su asistente para que cargue
 las skills, agentes y hooks nuevos. Si la instalación es de proyecto y
 `.claude/` o `.agents/` están versionados, el commit es suyo.
 
+## C. Reinstalar de cero
+
+Para una instalación muy vieja o revuelta. Quita todo lo que dejó
+cualquier versión en las carpetas de los asistentes, del HOME y del
+proyecto, lo respalda y deja una instalación limpia. No toca la memoria
+(`.legacyforge/`), los documentos ni `AGENTS.md`.
+
+### C1. Para quién y dónde
+
+- Asistentes: tú, y los demás que tenían algo (carpetas de Copilot como
+  `.copilot/agents` o `.github/agents`, de Codex como `.agents/skills`
+  sin agentes). Si hubo de otros, pregunta en el cuadro si se reinstala
+  también para ellos (recomendado) o solo para ti.
+- Ámbito: el de la parte A1. Si antes estaba a nivel de usuario,
+  recomienda el mismo.
+
+### C2. Plan
+
+`node <paquete>/scripts/instalar.mjs --limpiar --harness <asistentes> --scope <ámbito> --project "<proyecto>" --dry-run`
+
+No escribe nada. En el chat, breve:
+
+- Qué se quita, por ámbito (usuario, proyecto), agrupado por carpeta, y
+  que sus otras skills, agentes y hooks no se tocan: solo lo `lf-` y las
+  entradas de hooks de LegacyForge en `settings.json`.
+- Qué se instala y con qué Node.
+- Dónde queda el respaldo (`~/.legacyforge-instalaciones/respaldos/`).
+- Los avisos del plan, cada uno con lo que toca hacer:
+  - Plugin de Claude Code: lo quita él con `/plugin uninstall …` (los
+    comandos vienen en el plan); tú no puedes.
+  - Restos de trabajo de 0.x (`.lf-borradores/`, `.lf-change-respaldo/`,
+    `.lf-setup-progreso.md`, `*.lf-bak`): pueden tener algo suyo. Dile
+    qué hay en una línea cada uno y pregunta en el cuadro: dejarlos, o
+    moverlos a la carpeta de respaldo.
+  - Bloque viejo en `AGENTS.md`: se regenera después con
+    `/lf-configurar`.
+
+Riesgo medio: quita archivos fuera del proyecto. Pide que escriba APPLY
+en el chat.
+
+### C3. Con APPLY
+
+1. El comando de C2 sin `--dry-run`. Si falla, muéstrale el error, la
+   carpeta de respaldo y no improvises arreglos.
+2. Si eligió mover los restos de trabajo: a la carpeta de respaldo que
+   imprimió el instalador, dentro de `proyecto/`.
+
+### C4. Cierre
+
+- Qué quedó instalado, la versión y dónde está el respaldo.
+- Si había plugin: que corra los `/plugin uninstall` del plan.
+- Que abra una sesión nueva de su asistente y, en este proyecto,
+  `/lf-configurar` para regenerar el bloque de `AGENTS.md`. En otros
+  proyectos con bloques viejos, `/lf-ayuda` lo avisa.
+
 ## Límites
 
 - No tocas archivos del proyecto salvo lo que instala `--scope project`
   y el bloque gestionado de `AGENTS.md`.
 - No agregas asistentes que no estaban al actualizar.
-- No tocas memoria, expediente ni `config.json`. El manifiesto y los
+- No tocas memoria, expediente ni `config.json`. Ni al reinstalar de
+  cero. El manifiesto y los
   respaldos viven en su HOME, nunca en el proyecto.
 - No bajas de versión sin que lo pida.
 - No lees ni muestras secretos.

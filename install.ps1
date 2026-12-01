@@ -40,6 +40,9 @@
   Con -Update: no reemplaza ni borra los archivos de LegacyForge que cambiaste.
 .PARAMETER Forzar
   Con -Update: permite instalar una version anterior.
+.PARAMETER Limpiar
+  Reinstala de cero: quita lo que dejo cualquier version (0.1 en adelante),
+  con respaldo, e instala limpio. No toca la memoria ni AGENTS.md.
 .PARAMETER DryRun
   Muestra lo que haria, sin cambiar nada.
 #>
@@ -58,6 +61,7 @@ param(
   [switch]$Update,
   [switch]$ConservarEditados,
   [switch]$Forzar,
+  [switch]$Limpiar,
   [switch]$DryRun
 )
 
@@ -132,6 +136,7 @@ try {
   if ($Update) { $args2 += '--update' }
   if ($ConservarEditados) { $args2 += '--conservar-editados' }
   if ($Forzar) { $args2 += '--forzar' }
+  if ($Limpiar) { $args2 += '--limpiar' }
   if ($DryRun) { $args2 += '--dry-run' }
 
   & $nodeExe $installer @args2

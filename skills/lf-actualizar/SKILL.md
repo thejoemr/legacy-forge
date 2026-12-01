@@ -24,7 +24,9 @@ cambiar cómo se actualiza sin que te quedes con pasos viejos.
      `https://codeload.github.com/thejoemr/legacy-forge/tar.gz/main`.
 2. Lee completo `<paquete>/INSTALAR.md` con tu lector de archivos y
    sigue la parte **B. Actualizar**, con el proyecto de trabajo
-   (`../lf-asistente/references/proyecto.md`) como `<proyecto>`.
+   (`../lf-asistente/references/proyecto.md`) como `<proyecto>`. Si la
+   instalación es muy vieja o está revuelta, el mismo archivo te lleva a
+   la parte **C. Reinstalar de cero**.
 
 Si lo instaló como plugin de Claude Code, no hay nada que correr: dile
 en una línea que se actualiza desde `/plugin`.

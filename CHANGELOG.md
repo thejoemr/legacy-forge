@@ -1,5 +1,32 @@
 # Registro de cambios de LegacyForge
 
+
+## Sin publicar · Reinstalar de cero
+
+- `--limpiar` en el instalador (`-Limpiar` en `install.ps1`): para una
+  instalación muy vieja o revuelta. Busca en el HOME y en el proyecto
+  todo lo que dejó cualquier versión desde 0.1 (skills `lf-` en
+  `.claude`, `.agents`, `.github`, `.copilot` y `.codex`; agentes `lf-`;
+  `lf-guard.mjs`, `lf-hooks-config.mjs`, `legacyforge.json`; entradas de
+  hooks de LegacyForge en `settings.json`; manifiestos), lo respalda en
+  `~/.legacyforge-instalaciones/respaldos/limpieza-…/` y lo quita; después
+  instala limpio. Lo ajeno (otras skills, agentes y hooks, las entradas
+  del equipo en `settings.json`) no se toca, y tampoco la memoria, los
+  documentos ni `AGENTS.md`. Reporta, sin tocarlos, el plugin de Claude
+  Code de 0.4.1, los restos de trabajo de 0.x (`.lf-borradores/`,
+  `.lf-change-respaldo/`, `.lf-setup-progreso.md`, `*.lf-bak`) y los
+  bloques viejos de `AGENTS.md`.
+- `INSTALAR.md`, parte C "Reinstalar de cero": el asistente la elige
+  si encuentra una versión anterior a 1.0, copias en el HOME y el
+  proyecto a la vez, una actualización que falló, o si se lo piden.
+  Pregunta para qué asistentes, muestra el plan con `--dry-run`, pide
+  APPLY, pregunta qué hacer con los restos de trabajo y cierra con
+  `/plugin uninstall` (si había plugin) y `/lf-configurar`.
+- `/lf-actualizar` lleva a la parte C cuando la instalación no está
+  para actualizarse.
+- `scripts/limpieza.mjs` y `scripts/test/limpiar.test.mjs` (25 pruebas,
+  en `npm test`).
+
 ## 1.1.0 · 2026-12-01 · Actualizar, enseñar el negocio, preguntar menos
 
 Base: uso real de 1.0. Cinco fallas: delegaba a otra persona datos que

@@ -190,6 +190,7 @@ Con `curl … | bash -s -- <opciones>`, `./install.sh <opciones>` o
 | `--update` | `-Update` | Actualiza lo instalado (usuario y `--project`) con las mismas opciones; respalda lo que reemplaza |
 | `--conservar-editados` | `-ConservarEditados` | Con `--update`: no toca los archivos de LegacyForge que cambiaste |
 | `--forzar` | `-Forzar` | Con `--update`: permite volver a una versión anterior |
+| `--limpiar` | `-Limpiar` | Reinstala de cero: quita lo que dejó cualquier versión (0.1 en adelante) en tu HOME y en el proyecto, con respaldo, e instala limpio. No toca la memoria ni `AGENTS.md` |
 | `--uninstall` | `-Uninstall` | Quita LegacyForge 1.0 y 0.4, nada más |
 | `--dry-run` | `-DryRun` | Muestra lo que haría sin cambiar nada |
 
@@ -218,6 +219,7 @@ cambios.
 | Quiero… | Haz esto |
 |---|---|
 | Actualizar | Igual que instalar: en tu asistente, `/lf-actualizar` (o la misma frase de instalar). Consigue la versión nueva con git y sigue su `INSTALAR.md`: te muestra el plan, te pregunta qué hacer con los archivos que cambiaste, pide un APPLY y regenera el bloque de `AGENTS.md` si es de otra versión. Manual: el comando de instalar con `--update` (`-Update`), primero con `--dry-run`. Plugin: `/plugin marketplace update legacy-forge`. |
+| Instalación muy vieja o revuelta | Dile a tu asistente: *"Reinstala LegacyForge de cero desde github.com/thejoemr/legacy-forge siguiendo su INSTALAR.md"*. También lo propone él si encuentra una versión anterior a 1.0 o copias repetidas. Quita todo rastro de cualquier versión, con respaldo, e instala limpio. |
 | Desde 1.0 | Tu instalación aún no tiene `/lf-actualizar`. Dile a tu asistente: *"Actualiza LegacyForge desde github.com/thejoemr/legacy-forge siguiendo su INSTALAR.md"*: verá que ya está instalado y hará la actualización. |
 | Desinstalar | El mismo comando con `--uninstall` (`-Uninstall`). Quita solo lo de LegacyForge. |
 

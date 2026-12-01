@@ -34,6 +34,7 @@ import {
   CARPETA, aplicar, borrarManifiesto, compararVersion, comprobar, escribirManifiesto,
   hashesTrasAplicar, instalacionesEn, planear, resumir,
 } from './actualizacion.mjs';
+import { avisosDeRestos, buscarRestos, describirRestos, hayRestos, limpiar } from './limpieza.mjs';
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOME = os.homedir();
@@ -73,6 +74,11 @@ Opciones:
                     Con --update: no reemplaza ni borra los archivos de
                     LegacyForge que cambiaste después de instalar.
   --forzar          Con --update: permite instalar una versión anterior.
+  --limpiar         Reinstala de cero: quita todo lo que dejó cualquier
+                    versión (0.1 en adelante) en tu HOME y en --project,
+                    lo respalda en ~/.legacyforge-instalaciones/respaldos/
+                    e instala limpio. No toca la memoria ni AGENTS.md.
+                    Para instalaciones muy viejas o revueltas.
   --dry-run         Muestra lo que haría, sin cambiar nada.
   -h, --help        Esta ayuda.
 
@@ -83,7 +89,7 @@ A nivel de usuario, los hooks solo actúan en proyectos preparados con
 
 const opt = { harness: [], scope: 'user', project: process.cwd(), hooks: true,
   agents: true, uninstall: false, dryRun: false, node: null, update: false,
-  conservar: false, forzar: false, manifiesto: true };
+  conservar: false, forzar: false, manifiesto: true, limpiar: false };
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -104,6 +110,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--update') opt.update = true;
   else if (a === '--conservar-editados') opt.conservar = true;
   else if (a === '--forzar') opt.forzar = true;
+  else if (a === '--limpiar' || a === '--clean') opt.limpiar = true;
   else if (a === '--sin-manifiesto') opt.manifiesto = false; // uso interno de --update
   else if (a === '-h' || a === '--help') { console.log(USAGE); process.exit(0); }
   else if (a === '--') continue;
@@ -116,6 +123,7 @@ function fail(m) {
 }
 
 if (!['user', 'project'].includes(opt.scope)) fail('--scope debe ser user o project');
+if (opt.limpiar && (opt.update || opt.uninstall)) fail('--limpiar no se combina con --update ni --uninstall');
 opt.project = path.resolve(opt.project.replace(/^~(?=$|[\\/])/, HOME));
 if (!fs.existsSync(opt.project)) fail(`no existe la carpeta del proyecto: ${opt.project}`);
 
@@ -352,12 +360,26 @@ if (opt.update) {
   process.exit(process.exitCode || 0);
 }
 if (opt.dryRun) log('Modo dry-run: no se cambia nada.');
-log(opt.uninstall ? 'Desinstalando LegacyForge...' : `Instalando LegacyForge ${VERSION}`);
+log(opt.uninstall ? 'Desinstalando LegacyForge...'
+  : `${opt.limpiar ? 'Reinstalando de cero' : 'Instalando'} LegacyForge ${VERSION}`);
 // Antes de copiar nada: si no hay un Node válido para los hooks, se
 // detiene aquí y no deja una instalación a medias.
 const llevaHooks = opt.hooks && !opt.uninstall &&
   (harness.includes('claude') || (harness.includes('copilot') && opt.scope === 'project'));
 if (llevaHooks) nodeDeLosHooks();
+let restos = null;
+if (opt.limpiar) {
+  restos = buscarRestos({ home: HOME, proyecto: opt.project });
+  log('');
+  log(opt.dryRun ? 'Se quitaría (de cualquier versión), con respaldo:' : 'Quitando lo que dejó cualquier versión anterior:');
+  describirRestos(restos, log);
+  if (!opt.dryRun && hayRestos(restos)) {
+    const l = limpiar(restos, { home: HOME, proyecto: opt.project });
+    if (l.respaldo) log(`  Respaldo: ${l.respaldo}`);
+  } else if (!opt.dryRun) limpiar(restos, { home: HOME, proyecto: opt.project });
+  log('');
+  log('Instalación limpia:');
+}
 let shared = false;
 if (harness.includes('claude')) claude();
 if (harness.includes('copilot')) { copilot(false); shared = true; }
@@ -371,6 +393,11 @@ if (!opt.dryRun && opt.manifiesto) {
       hooks: opt.hooks, agents: opt.agents,
       node: hookNode ? { ...hookNode, forzado: !!opt.node } : null });
   }
+}
+
+if (restos) {
+  log('');
+  avisosDeRestos(restos, log);
 }
 
 if (!opt.uninstall) {
