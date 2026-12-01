@@ -16,7 +16,7 @@ const errors = [];
 const warn = [];
 const err = (m) => errors.push(m);
 
-const ENTRADAS = ['lf-ayuda', 'lf-iniciar', 'lf-revisar', 'lf-cerrar'];
+const ENTRADAS = ['lf-ayuda', 'lf-configurar', 'lf-revisar', 'lf-cerrar'];
 const HOOKS = ['lf-guard-apply', 'lf-guard-agentes', 'lf-guard-secretos', 'lf-guard-git',
   'lf-guard-produccion', 'lf-respaldo', 'lf-formato', 'lf-salidas', 'lf-informe',
   'lf-inicio', 'lf-cierre'];
@@ -99,7 +99,8 @@ for (const s of trabajo) {
 
 // Menciones lf-…
 const conocidos = new Set([...Object.keys(skills), ...Object.keys(agents), ...HOOKS, ...PLANTILLAS,
-  'lf-hooks', 'lf-plantilla', 'lf-setup', 'lf-architecture', 'lf-product', 'lf-correccion', 'lf-test', 'lf-guard']);
+  'lf-hooks', 'lf-plantilla', 'lf-setup', 'lf-architecture', 'lf-product', 'lf-correccion', 'lf-test', 'lf-guard',
+  'lf-iniciar']); // nombre anterior de lf-configurar, citado al migrar
 function scan(file) {
   // El README nombra piezas del paquete 0.4 en su sección de rescate.
   const text = fs.readFileSync(file, 'utf8').split('\n## Qué se rescató')[0]

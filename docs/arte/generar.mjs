@@ -235,14 +235,14 @@ function titulo() {
 }
 
 function mapa() {
-  const W = 960, H = 300;
+  const W = 960, H = 350;
   const b = [`<rect width="${W}" height="${H}" fill="${C.cielo}"/>`, estrellas(W, 80, 40, 3)];
   b.push(`<rect x="0" y="120" width="${W}" height="${H - 120}" fill="${C.verdeOsc}"/>`);
   for (let x = 0; x < W; x += 16) b.push(`<rect x="${x}" y="120" width="8" height="4" fill="${C.verde}"/>`);
   const arbolPal = { V: C.verde, O: C.verdeOsc, T: C.cafe };
-  [[30, 250], [200, 132], [370, 256], [560, 132], [730, 132], [900, 256]].forEach(([x, y]) => b.push(sprite(ARBOL, x, y, 5, arbolPal)));
+  [[30, 250], [200, 132], [560, 132], [730, 132], [900, 250]].forEach(([x, y]) => b.push(sprite(ARBOL, x, y, 5, arbolPal)));
   const niveles = [
-    ['1-1', 'INSTALAR', C.azul], ['1-2', '/LF-INICIAR', C.verde], ['1-3', 'TU PREGUNTA', C.oro],
+    ['1-1', 'INSTALAR', C.azul], ['1-2', '/LF-CONFIGURAR', C.verde], ['1-3', 'TU PREGUNTA', C.oro],
     ['1-4', 'APPLY', C.rojo], ['1-5', '/LF-CERRAR', C.morado],
   ];
   const xs = niveles.map((_, i) => 120 + i * 170);
@@ -261,6 +261,20 @@ function mapa() {
     b.push(`<rect x="${x + 4 - w / 2}" y="${ty - 8}" width="${w}" height="30" fill="${C.noche}" opacity="0.85"/>`);
     b.push(texto(nombre, x + 4, ty, 2, C.tinta, { centro: true }));
   });
+  // Qué se hace una vez y qué se repite en cada requerimiento.
+  const llave = (x1, x2, yy, col, txt) => {
+    b.push(`<rect x="${x1}" y="${yy}" width="${x2 - x1}" height="4" fill="${col}"/>`);
+    b.push(`<rect x="${x1}" y="${yy - 12}" width="4" height="12" fill="${col}"/>`);
+    b.push(`<rect x="${x2 - 4}" y="${yy - 12}" width="4" height="12" fill="${col}"/>`);
+    const w = ancho(txt, 2) + 16, cx = (x1 + x2) / 2;
+    b.push(`<rect x="${cx - w / 2}" y="${yy + 8}" width="${w}" height="26" fill="${C.noche}"/>`);
+    b.push(texto(txt, cx, yy + 14, 2, col, { centro: true }));
+  };
+  llave(xs[0] - 30, xs[1] + 40, y + 90, C.azul, 'UNA VEZ');
+  llave(xs[2] - 30, xs[4] + 40, y + 90, C.oro, 'CADA REQUERIMIENTO');
+  // flecha de regreso de 1-5 a 1-3
+  for (let x = xs[2] + 4; x < xs[4] + 4; x += 12) b.push(`<rect x="${x}" y="${y + 74}" width="6" height="4" fill="${C.oro}" opacity="0.7"/>`);
+  b.push(sprite(['..K', '.KK', 'KKK', '.KK', '..K'], xs[2] - 2, y + 70, 3, { K: C.oro }));
   b.push(sprite(CASTILLO, W - 96, y - 44, 6, { K: C.negro, G: C.gris, R: C.rojo }));
   b.push(texto('MUNDO 1: TU PROYECTO HEREDADO', W / 2, 24, 3, C.oro, { centro: true, sombra: C.noche }));
   // el héroe (tú) camina por el camino

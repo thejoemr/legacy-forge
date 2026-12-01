@@ -34,6 +34,8 @@ const SKILLS_04 = ['lf-analyze', 'lf-architecture', 'lf-branch', 'lf-change', 'l
   'lf-delegate', 'lf-diagnose', 'lf-explain', 'lf-help', 'lf-init', 'lf-memory',
   'lf-optimize', 'lf-product', 'lf-propose', 'lf-setup', 'lf-team', 'lf-test'];
 const AGENTS_04 = ['lf-explorador', 'lf-simulador', 'lf-escenarios'];
+// Skills de 1.0 que cambiaron de nombre: se quitan al instalar y desinstalar.
+const SKILLS_RENOMBRADAS = ['lf-iniciar']; // ahora lf-configurar
 
 const SKILLS = fs.readdirSync(path.join(PKG, 'skills')).filter((d) => d.startsWith('lf-'));
 const AGENTS = fs.readdirSync(path.join(PKG, 'agents')).map((f) => f.replace(/\.md$/, ''));
@@ -57,7 +59,7 @@ Opciones:
   -h, --help        Esta ayuda.
 
 A nivel de usuario, los hooks solo actúan en proyectos preparados con
-/lf-iniciar. Con --scope project actúan siempre en ese proyecto.`;
+/lf-configurar. Con --scope project actúan siempre en ese proyecto.`;
 
 // ---------------------------------------------------------------- opciones
 
@@ -143,7 +145,7 @@ function pruneEmpty(dir) {
 }
 
 function skills(dir) {
-  for (const s of SKILLS_04) rm(path.join(dir, s));
+  for (const s of [...SKILLS_04, ...SKILLS_RENOMBRADAS]) rm(path.join(dir, s));
   if (opt.uninstall) {
     for (const s of SKILLS) rm(path.join(dir, s));
     pruneEmpty(dir);
@@ -337,9 +339,9 @@ if (harness.includes('codex')) codex(shared);
 if (!opt.uninstall) {
   log('');
   log('Listo. Abre una sesión nueva de tu asistente en el proyecto y escribe /lf-ayuda');
-  log('(en Codex, $lf-ayuda). La primera vez en un proyecto, /lf-iniciar.');
+  log('(en Codex, $lf-ayuda). La primera vez en un proyecto, /lf-configurar.');
   if (opt.scope === 'user' && opt.hooks) {
-    log('Los hooks se activan en cada proyecto cuando lo preparas con /lf-iniciar.');
+    log('Los hooks se activan en cada proyecto cuando lo preparas con /lf-configurar.');
   }
   if (hookNode) log('Si actualizas o desinstalas Node, vuelve a correr el instalador para que los hooks usen el nuevo.');
 }

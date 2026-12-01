@@ -1,5 +1,5 @@
 {
-  "description": "LegacyForge: APPLY, agentes de solo lectura, secretos, git, producción, respaldo, formato, salidas, informes, inicio y cierre. Solo actúa en proyectos preparados con /lf-iniciar.",
+  "description": "LegacyForge: APPLY, agentes de solo lectura, secretos, git, producción, respaldo, formato, salidas, informes, inicio y cierre. Solo actúa en proyectos preparados con /lf-configurar.",
   "hooks": {
     "SessionStart": [
       { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/lf-hooks.mjs\" --solo-preparados" } ] }

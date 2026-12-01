@@ -1,13 +1,15 @@
 ---
-name: lf-iniciar
-description: "Prepara un proyecto: documentos, instrucciones y memoria. Solo con /lf-iniciar."
+name: lf-configurar
+description: "Configura LegacyForge en un proyecto, una sola vez: documentos, instrucciones y memoria. Se repite solo si cambió la versión o los documentos quedaron viejos. Solo con /lf-configurar."
 disable-model-invocation: true
 ---
 
-# /lf-iniciar
+# /lf-configurar
 
-Prepara el proyecto para trabajar con el asistente, con una sola
-autorización al final.
+Configura el proyecto para trabajar con el asistente, con una sola
+autorización al final. Se hace una vez por proyecto, no por sesión ni
+por requerimiento; se repite solo si las instrucciones son de otra
+versión o los documentos quedaron desactualizados.
 
 ## 1. Lo que ya hay (D0)
 

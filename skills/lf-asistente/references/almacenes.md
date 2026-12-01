@@ -7,7 +7,7 @@ dónde viven, los ve, los corrige y los borra.
 
 Por defecto `.legacyforge/` en la raíz del proyecto, excluida de git con
 `.git/info/exclude` (no ensucia el repositorio). El humano puede pedir
-otra cosa al iniciar: versionarla con el equipo, o fuera del proyecto
+otra cosa al configurar el proyecto: versionarla con el equipo, o fuera del proyecto
 (`LF_HOME`). Lo que eligió queda en `.legacyforge/config.json`.
 
 ```
