@@ -99,7 +99,7 @@ for (const s of trabajo) {
 
 // Menciones lf-…
 const conocidos = new Set([...Object.keys(skills), ...Object.keys(agents), ...HOOKS, ...PLANTILLAS,
-  'lf-hooks', 'lf-plantilla', 'lf-setup', 'lf-architecture', 'lf-product', 'lf-correccion', 'lf-test', 'lf-guard',
+  'lf-hooks', 'lf-plantilla', 'lf-borradores', 'lf-change-respaldo', 'lf-setup-progreso', 'lf-bak', 'lf-setup', 'lf-architecture', 'lf-product', 'lf-correccion', 'lf-test', 'lf-guard',
   'lf-iniciar']); // nombre anterior de lf-configurar, citado al migrar
 function scan(file) {
   // El README nombra piezas del paquete 0.4 en su sección de rescate.
@@ -131,7 +131,20 @@ for (const p of PLANTILLAS) {
 const hookSrc = fs.readFileSync(path.join(root, 'hooks', 'lf-hooks.mjs'), 'utf8');
 for (const h of HOOKS) if (!hookSrc.includes(h)) err(`hook ${h} no aparece en lf-hooks.mjs`);
 
-// Versiones: VERSION manda; los manifiestos y el bloque de AGENTS.md la repiten.
+// Nada de LegacyForge se versiona: la lista de lo local es la misma en el
+// instalador (scripts/local.mjs) y en el hook (lf-hooks.mjs).
+{
+  const lista = (file) => {
+    const m = /const LOCALES = \[([\s\S]*?)\];/.exec(fs.readFileSync(path.join(root, file), 'utf8'));
+    return m ? [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]).join('|') : null;
+  };
+  const a = lista('scripts/local.mjs');
+  const b = lista('hooks/lf-hooks.mjs');
+  if (!a || !b) err('falta la lista LOCALES en scripts/local.mjs o en hooks/lf-hooks.mjs');
+  else if (a !== b) err('LOCALES de scripts/local.mjs y de hooks/lf-hooks.mjs no coinciden');
+}
+
+// Versiones: VERSION manda; los manifiestos y las instrucciones de Codex la repiten.
 const version = fs.existsSync(path.join(root, 'VERSION'))
   ? fs.readFileSync(path.join(root, 'VERSION'), 'utf8').trim() : null;
 if (version) {

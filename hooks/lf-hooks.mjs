@@ -413,13 +413,51 @@ const GIT_NEEDS_APPLY = [
   [/\bgit\s+push\b[^;|&\n]*\s:\S/, 'eliminar una rama remota'],
 ];
 
-// La memoria, el expediente y los respaldos son locales: nunca se versionan.
-const MEMORIA_LOCAL = 'la carpeta .legacyforge/ (memoria, expediente, respaldos) es de uso ' +
-  'local y nunca entra al repositorio. Agrega solo los archivos del cambio.';
+// Nada de LegacyForge se versiona en un proyecto: memoria, documentos e
+// instalación por proyecto. La misma lista vive en scripts/local.mjs.
+const LOCALES = [
+  '.legacyforge/',
+  '.claude/skills/lf-*/',
+  '.claude/agents/lf-*.md',
+  '.claude/hooks/lf-hooks.mjs',
+  '.claude/settings.local.json',
+  '.claude/settings*.antes-de-legacyforge',
+  '.agents/skills/lf-*/',
+  '.github/agents/lf-*.agent.md',
+  '.github/hooks/lf-hooks.mjs',
+  '.github/hooks/legacyforge.json',
+];
+const EXCLUDE_INICIO = '# >>> LegacyForge: local, nunca se versiona';
+const EXCLUDE_FIN = '# <<< LegacyForge';
 
-function memoriaEnStage(cwd) {
+function esDeLegacyForge(rel) {
+  const r = rel.replace(/\\/g, '/').replace(/^\.\//, '');
+  return /^\.legacyforge(\/|$)/.test(r) ||
+    /^\.(claude|agents)\/skills\/lf-[^/]+(\/|$)/.test(r) ||
+    /^\.claude\/agents\/lf-[^/]+\.md$/.test(r) ||
+    /^\.claude\/hooks\/lf-hooks\.mjs$/.test(r) ||
+    /^\.claude\/settings(\.local)?\.json\.antes-de-legacyforge$/.test(r) ||
+    /^\.claude\/settings\.local\.json$/.test(r) ||
+    /^\.github\/agents\/lf-[^/]+\.agent\.md$/.test(r) ||
+    /^\.github\/hooks\/(lf-hooks\.mjs|legacyforge\.json)$/.test(r);
+}
+
+const NO_SE_VERSIONA = 'lo de LegacyForge (memoria, documentos, skills, agentes y hooks ' +
+  'instalados en el proyecto) es de uso local y nunca entra al repositorio. Agrega solo los ' +
+  'archivos del cambio.';
+
+function deLegacyForgeEnStage(cwd) {
   const out = git('diff --cached --name-only', cwd) || '';
-  return out.split('\n').some((f) => /(^|\/)\.legacyforge\//.test(f.trim()));
+  return out.split('\n').map((f) => f.trim()).filter((f) => f && esDeLegacyForge(f));
+}
+
+// Los argumentos de un git add que nombran algo de LegacyForge.
+function addDeLegacyForge(cmd) {
+  const m = /\bgit\s+add\b([^;|&\n]*)/.exec(cmd);
+  if (!m) return false;
+  return m[1].trim().split(/\s+/).filter((a) => a && !a.startsWith('-'))
+    .map((a) => a.replace(/^["']|["']$/g, '').replace(/\/+$/, ''))
+    .some((a) => esDeLegacyForge(a) || /^\.legacyforge/.test(a));
 }
 
 function guardGit(input, raw, root) {
@@ -428,9 +466,13 @@ function guardGit(input, raw, root) {
   for (const [re, why] of GIT_RULES) {
     if (re.test(cmd)) block(`comando de git no permitido: ${why}`);
   }
-  if (/\bgit\s+add\b[^;|&\n]*\.legacyforge\b/.test(cmd)) block(MEMORIA_LOCAL);
-  if (/\bgit\s+commit\b/.test(cmd) && memoriaEnStage(path.resolve(input.cwd || root, dir || '.'))) {
-    block(`${MEMORIA_LOCAL} Hay archivos suyos en el stage: git restore --staged .legacyforge`);
+  if (addDeLegacyForge(cmd)) block(NO_SE_VERSIONA);
+  if (/\bgit\s+commit\b/.test(cmd)) {
+    const enStage = deLegacyForgeEnStage(path.resolve(input.cwd || root, dir || '.'));
+    if (enStage.length) {
+      block(`${NO_SE_VERSIONA} Hay ${enStage.length} archivo(s) suyos en el stage: ` +
+        `git restore --staged ${[...new Set(enStage.map((f) => f.split('/').slice(0, 3).join('/')))].join(' ')}`);
+    }
   }
   for (const [re, what] of GIT_NEEDS_APPLY) {
     if (re.test(cmd) && !hasGrant(input)) {
@@ -716,7 +758,8 @@ function informe(input) {
 function inicio(input) {
   const root = projectRoot(input);
   const lf = lfDir(root);
-  const lines = ['LegacyForge: carga la skill lf-asistente y síguela.'];
+  const lines = ['LegacyForge: carga la skill lf-asistente y síguela. Nada de LegacyForge ' +
+    '(memoria, documentos, instalación) se versiona en este proyecto.'];
   const branch = branchOf(root);
   if (branch !== null || git('rev-parse --git-dir', root)) {
     const dirty = (git('status --porcelain', root) || '').trim().split('\n').filter(Boolean).length;
@@ -728,8 +771,8 @@ function inicio(input) {
     lines.push('Sin memoria: proyecto no preparado (sugiere /lf-configurar si el humano empieza).');
     return process.stdout.write(lines.join('\n') + '\n');
   }
-  const memoria = memoriaLocal(root, lf);
-  if (memoria) lines.push(memoria);
+  const local = zonaLocal(root);
+  if (local) lines.push(local);
   const exp = path.join(lf, 'expediente', caseDir(root));
   if (fs.existsSync(exp)) {
     const n = fs.existsSync(path.join(exp, 'informes')) ? fs.readdirSync(path.join(exp, 'informes')).length : 0;
@@ -753,29 +796,34 @@ function inicio(input) {
   process.stdout.write(lines.join('\n') + '\n');
 }
 
-// La memoria nunca se versiona: si vive en el proyecto, se excluye en
+// Nada de LegacyForge se versiona: se mantiene al día la sección de
 // .git/info/exclude (local, tampoco se versiona) y se avisa si ya hay
 // archivos suyos en el repositorio.
-function memoriaLocal(root, lf) {
-  if (!isInside(lf, root) || !git('rev-parse --git-dir', root)) return null;
-  const rel = path.relative(root, lf).split(path.sep).join('/');
+function zonaLocal(root) {
+  if (!git('rev-parse --git-dir', root)) return null;
   const avisos = [];
-  const versionados = (git(`ls-files -- "${rel}"`, root) || '').trim().split('\n').filter(Boolean);
-  if (versionados.length) {
-    avisos.push(`Atención: ${versionados.length} archivo(s) de ${rel}/ están versionados y la ` +
-      'memoria es solo local. Díselo al humano en una línea y dale el comando para sacarlos ' +
-      `del repositorio sin borrarlos: git rm -r --cached "${rel}" (y el commit, si él quiere).`);
-  }
-  const ignorada = spawnSync('git', ['check-ignore', '-q', '--no-index', `${rel}/config.json`],
-    { cwd: root, stdio: 'ignore', timeout: 5000 }).status === 0;
-  if (!ignorada) {
-    try {
-      const exclude = path.resolve(root, git('rev-parse --git-path info/exclude', root).trim());
+  try {
+    const exclude = path.resolve(root, git('rev-parse --git-path info/exclude', root).trim());
+    const actual = fs.existsSync(exclude) ? fs.readFileSync(exclude, 'utf8') : '';
+    const seccion = `${EXCLUDE_INICIO}\n${LOCALES.join('\n')}\n${EXCLUDE_FIN}\n`;
+    const i = actual.indexOf(EXCLUDE_INICIO);
+    const j = i >= 0 ? actual.indexOf(EXCLUDE_FIN, i) : -1;
+    const nuevo = i >= 0 && j >= 0
+      ? `${actual.slice(0, i)}${seccion}${actual.slice(j + EXCLUDE_FIN.length).replace(/^\r?\n/, '')}`
+      : `${actual}${actual && !actual.endsWith('\n') ? '\n' : ''}${seccion}`;
+    if (nuevo !== actual) {
       fs.mkdirSync(path.dirname(exclude), { recursive: true });
-      const actual = fs.existsSync(exclude) ? fs.readFileSync(exclude, 'utf8') : '';
-      fs.appendFileSync(exclude, `${actual && !actual.endsWith('\n') ? '\n' : ''}${rel}/\n`);
-      avisos.push(`Agregué ${rel}/ a .git/info/exclude: la memoria es local y no se versiona.`);
-    } catch { /* sin permiso: se queda el aviso de arriba si aplica */ }
+      fs.writeFileSync(exclude, nuevo);
+      avisos.push('Puse lo de LegacyForge en .git/info/exclude: es local y no se versiona.');
+    }
+  } catch { /* sin permiso: queda el aviso de abajo si aplica */ }
+  const lista = (git('ls-files -- .legacyforge .claude .agents .github', root) || '')
+    .split('\n').map((f) => f.trim()).filter((f) => f && esDeLegacyForge(f));
+  if (lista.length) {
+    const raices = [...new Set(lista.map((f) => (/^(\.legacyforge|\.(?:claude|agents)\/skills\/lf-[^/]+)/.exec(f) || [f])[0]))];
+    avisos.push(`Atención: ${lista.length} archivo(s) de LegacyForge están versionados y deben ser ` +
+      'solo locales. Díselo al humano en una línea y dale el comando para sacarlos del repositorio ' +
+      `sin borrarlos: git rm -r --cached ${raices.map((r) => `"${r}"`).join(' ')} (y el commit, si él quiere).`);
   }
   return avisos.join('\n') || null;
 }

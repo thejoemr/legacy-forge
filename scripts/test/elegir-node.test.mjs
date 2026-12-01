@@ -61,7 +61,7 @@ if (process.platform !== 'win32') {
 
   const ok = run('--harness', 'claude,copilot', '--scope', 'project', '--project', P, '--node', process.execPath);
   t('instala con --node', ok.status === 0, ok.stderr);
-  const settings = JSON.parse(fs.readFileSync(path.join(P, '.claude', 'settings.json'), 'utf8'));
+  const settings = JSON.parse(fs.readFileSync(path.join(P, '.claude', 'settings.local.json'), 'utf8'));
   const cmd = settings.hooks.SessionStart[0].hooks[0].command;
   t('claude: ruta absoluta', cmd.startsWith(comandoNode(path.resolve(process.execPath)).command), cmd);
   const cop = JSON.parse(fs.readFileSync(path.join(P, '.github', 'hooks', 'legacyforge.json'), 'utf8'));
@@ -82,7 +82,7 @@ if (process.platform !== 'win32') {
   t('--node inválido no copia nada', bad.status === 1 && !fs.existsSync(path.join(P2, '.claude')));
 
   const again = run('--harness', 'claude', '--scope', 'project', '--project', P, '--node', process.execPath);
-  const s2 = JSON.parse(fs.readFileSync(path.join(P, '.claude', 'settings.json'), 'utf8'));
+  const s2 = JSON.parse(fs.readFileSync(path.join(P, '.claude', 'settings.local.json'), 'utf8'));
   t('reinstalar no duplica', again.status === 0 && s2.hooks.SessionStart.length === 1);
 }
 

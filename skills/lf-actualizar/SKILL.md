@@ -33,8 +33,8 @@ en una línea que se actualiza desde `/plugin`.
 
 ## Límites
 
-- Lo que no se negocia sigue igual durante la actualización: el bloque
-  de `AGENTS.md` solo se toca con APPLY, y nada de memoria, expediente
-  ni `config.json`.
+- Lo que no se negocia sigue igual durante la actualización: nada
+  del proyecto cambia sin APPLY, y nada de memoria, expediente ni
+  `config.json`. Nada de LegacyForge se versiona.
 - Si el paquete no trae `INSTALAR.md` (es anterior a 1.1): dile que ese
   paquete es más viejo que lo instalado y no sigas.

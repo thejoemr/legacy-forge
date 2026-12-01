@@ -67,7 +67,8 @@ bloquea).
 
 - Sin marcadores tipo `<carpeta>` o `<tabla>`: rutas, tablas, columnas,
   URL, servidor, base, pantalla y ruta de menú se resuelven desde el
-  código, la configuración, SETUP.md y la memoria.
+  código, la configuración, `.legacyforge/documentos/SETUP.md` y la
+  memoria.
 - Comandos completos para su sistema operativo y su shell.
 - Consultas completas, de solo lectura, con límite y valores del caso.
 - Si un dato no se puede resolver, el valor más probable y cómo

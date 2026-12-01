@@ -3,9 +3,10 @@
 Los escribe solo el asistente. Los agentes los leen. El humano elige
 dónde viven, los ve, los corrige y los borra.
 
-Son de uso local: nunca entran al repositorio del proyecto. Guardan
-salidas de comandos, datos de casos y respaldos que no son para el
-equipo ni para el historial de git.
+Son de uso local: nunca entran al repositorio del proyecto, como nada de
+LegacyForge (tampoco los documentos ni la instalación por proyecto).
+Guardan salidas de comandos, datos de casos y respaldos que no son para
+el equipo ni para el historial de git.
 
 ## Ubicación
 
@@ -14,9 +15,10 @@ git con `.git/info/exclude`, que es local y tampoco se versiona. La otra
 opción es fuera del proyecto (`LF_HOME`). Lo que eligió queda en
 `.legacyforge/config.json`.
 
-El hook de inicio agrega la exclusión si falta y avisa si encuentra
-archivos de `.legacyforge/` ya versionados; `lf-guard-git` bloquea un
-`git add` que los incluya. Con otro control de versiones (Subversion,
+El hook de inicio mantiene en `.git/info/exclude` la sección de
+LegacyForge (memoria, documentos, skills, agentes y hooks instalados en
+el proyecto) y avisa si encuentra algo suyo ya versionado; `lf-guard-git`
+bloquea un `git add` o un commit que los incluya. Con otro control de versiones (Subversion,
 TFS), se le dice al humano cómo excluirla; el asistente no lo cambia.
 
 ```
@@ -31,6 +33,7 @@ TFS), se le dice al humano cómo excluirla; el asistente no lo cambia.
     calibracion.md       aciertos por zona y tipo de corazonada
     criterio.md          cómo prefiere trabajar el humano
     sesiones.md          una entrada por sesión cerrada
+  documentos/            SETUP, ARCHITECTURE y PRODUCT (/lf-configurar)
   expediente/<rama>/     el caso en curso
     caso.md              pedido, caso concreto, tamaño, decisiones
     mapa.md              territorios, hipótesis vivas y descartadas

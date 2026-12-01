@@ -52,7 +52,7 @@ function listar(dir, rel = '') {
 // Archivos que pone el instalador bajo la raíz del ámbito (HOME o el
 // proyecto). Los generados (configuración de hooks) se regeneran siempre:
 // conservan las entradas del equipo, así que no cuentan como "editados".
-const GENERADOS = new Set(['.claude/settings.json', '.github/hooks/legacyforge.json']);
+const GENERADOS = new Set(['.claude/settings.json', '.claude/settings.local.json', '.github/hooks/legacyforge.json']);
 const NUESTRO = [
   /^\.claude\/skills\/lf-[^/]+\/.+/,
   /^\.claude\/agents\/lf-[^/]+\.md$/,
@@ -158,19 +158,23 @@ export function instalacionesEn({ home, proyecto }) {
 // Instala la versión nueva en una carpeta temporal con las mismas opciones.
 function instalarEnTemporal({ instalador, inst, node }) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lf-actualizar-'));
-  // settings.json se combina con el del equipo: se parte del actual.
-  const settings = aAbs(inst.raiz, '.claude/settings.json');
-  if (fs.existsSync(settings)) {
-    fs.mkdirSync(path.join(tmp, '.claude'), { recursive: true });
-    fs.copyFileSync(settings, path.join(tmp, '.claude', 'settings.json'));
+  // Los settings se combinan con lo que ya tienen: se parte de los actuales.
+  for (const f of ['settings.json', 'settings.local.json']) {
+    const actual = aAbs(inst.raiz, `.claude/${f}`);
+    if (fs.existsSync(actual)) {
+      fs.mkdirSync(path.join(tmp, '.claude'), { recursive: true });
+      fs.copyFileSync(actual, path.join(tmp, '.claude', f));
+    }
   }
+  // Nada de la preparación toca el HOME real (Codex, respaldos, manifiestos).
+  const homeFalso = inst.scope === 'user' ? tmp : path.join(tmp, '.lf-home');
+  fs.mkdirSync(homeFalso, { recursive: true });
   const args = [instalador, '--harness', inst.harness.join(','), '--scope', inst.scope,
     '--project', inst.scope === 'project' ? tmp : os.tmpdir(), '--sin-manifiesto'];
   if (!inst.hooks) args.push('--no-hooks');
   if (!inst.agents) args.push('--no-agents');
   if (node) args.push('--node', node.path);
-  const env = { ...process.env };
-  if (inst.scope === 'user') { env.HOME = tmp; env.USERPROFILE = tmp; }
+  const env = { ...process.env, HOME: homeFalso, USERPROFILE: homeFalso, CODEX_HOME: path.join(homeFalso, '.codex') };
   const r = spawnSync(process.execPath, args, { encoding: 'utf8', env, cwd: tmp });
   if (r.status !== 0) {
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -212,7 +216,9 @@ export function planear({ instalador, inst, node }) {
   }
   const enNuevo = new Set(nuevos);
   for (const rel of actuales) {
-    if (enNuevo.has(rel) || GENERADOS.has(rel)) continue;
+    if (enNuevo.has(rel)) continue;
+    // Un generado que ya no existe: solo tenía entradas de LegacyForge.
+    if (GENERADOS.has(rel)) { acciones.push({ rel, accion: 'sobra' }); continue; }
     // Con manifiesto, lo que no instaló LegacyForge o cambió después es del humano.
     const suyo = anteriores && anteriores[rel] !== sha(aAbs(inst.raiz, rel));
     acciones.push({ rel, accion: suyo ? 'sobra-editado' : 'sobra' });

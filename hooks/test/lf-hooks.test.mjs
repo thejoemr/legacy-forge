@@ -332,6 +332,28 @@ const blocks = (name, r, re) => t(name, r.code === 2 && (!re || re.test(r.err)),
   t('inicio: avisa memoria versionada', /versionados[\s\S]*git rm -r --cached/.test(run(d, 'SessionStart', {}).out));
 }
 
+// ------------------------------------- nada de LegacyForge se versiona
+{
+  const d = project({ config: {} });
+  blocks('git add de una skill instalada', pre(d, 'Bash', { command: 'git add .claude/skills/lf-asistente' }), /local/);
+  blocks('git add de un agente instalado', pre(d, 'Bash', { command: 'git add .github/agents/lf-critico.agent.md' }), /local/);
+  blocks('git add del hook instalado', pre(d, 'Bash', { command: 'git add ./.claude/hooks/lf-hooks.mjs' }), /local/);
+  blocks('git add de settings.local.json', pre(d, 'Bash', { command: 'git add .claude/settings.local.json' }), /local/);
+  blocks('git add de los documentos', pre(d, 'Bash', { command: 'git add .legacyforge/documentos/SETUP.md' }), /local/);
+  allows('git add del paquete LegacyForge (al desarrollarlo)', pre(d, 'Bash', { command: 'git add hooks/lf-hooks.mjs skills/lf-asistente/SKILL.md' }));
+  allows('git add de .claude/settings.json del equipo', pre(d, 'Bash', { command: 'git add .claude/settings.json' }));
+  run(d, 'SessionStart', { source: 'startup' });
+  const exclude = fs.readFileSync(path.join(d, '.git', 'info', 'exclude'), 'utf8');
+  t('inicio: excluye toda la instalación', ['.claude/skills/lf-*/', '.github/hooks/legacyforge.json',
+    '.claude/settings.local.json', '.legacyforge/'].every((x) => exclude.includes(x)), exclude);
+  fs.mkdirSync(path.join(d, '.claude', 'skills', 'lf-asistente'), { recursive: true });
+  fs.writeFileSync(path.join(d, '.claude', 'skills', 'lf-asistente', 'SKILL.md'), 'x');
+  execSync('git add -f .claude/skills/lf-asistente/SKILL.md', { cwd: d });
+  blocks('commit con una skill instalada en el stage', pre(d, 'Bash', { command: 'git commit -m x' }), /restore --staged \.claude\/skills\/lf-asistente/);
+  execSync('git commit -qm skill', { cwd: d });
+  t('inicio: avisa skill versionada', /git rm -r --cached "\.claude\/skills\/lf-asistente"/.test(run(d, 'SessionStart', {}).out));
+}
+
 // ------------------------------------------------------------ general
 {
   const d = project();

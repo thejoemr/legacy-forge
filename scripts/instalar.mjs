@@ -34,7 +34,8 @@ import {
   CARPETA, aplicar, borrarManifiesto, compararVersion, comprobar, escribirManifiesto,
   hashesTrasAplicar, instalacionesEn, planear, resumir,
 } from './actualizacion.mjs';
-import { avisosDeRestos, buscarRestos, describirRestos, hayRestos, limpiar } from './limpieza.mjs';
+import { buscarRestos, comprobarLimpia, describirRestos, hayRestos, limpiar } from './limpieza.mjs';
+import { comandoSacar, escribirBloqueCodex, excluirDeGit, quitarBloqueCodex } from './local.mjs';
 
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOME = os.homedir();
@@ -77,8 +78,13 @@ Opciones:
   --limpiar         Reinstala de cero: quita todo lo que dejó cualquier
                     versión (0.1 en adelante) en tu HOME y en --project,
                     lo respalda en ~/.legacyforge-instalaciones/respaldos/
-                    e instala limpio. No toca la memoria ni AGENTS.md.
-                    Para instalaciones muy viejas o revueltas.
+                    e instala limpio. Quita también el bloque de
+                    AGENTS.md/CLAUDE.md y mueve SETUP, ARCHITECTURE y
+                    PRODUCT a .legacyforge/documentos/. Al final comprueba
+                    que solo quede la instalación nueva. No toca la memoria.
+  --con-restos-de-trabajo
+                    Con --limpiar: también los borradores y respaldos de
+                    0.x (.lf-borradores/, .lf-change-respaldo/…), al respaldo.
   --dry-run         Muestra lo que haría, sin cambiar nada.
   -h, --help        Esta ayuda.
 
@@ -89,7 +95,7 @@ A nivel de usuario, los hooks solo actúan en proyectos preparados con
 
 const opt = { harness: [], scope: 'user', project: process.cwd(), hooks: true,
   agents: true, uninstall: false, dryRun: false, node: null, update: false,
-  conservar: false, forzar: false, manifiesto: true, limpiar: false };
+  conservar: false, forzar: false, manifiesto: true, limpiar: false, conRestos: false };
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -111,6 +117,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--conservar-editados') opt.conservar = true;
   else if (a === '--forzar') opt.forzar = true;
   else if (a === '--limpiar' || a === '--clean') opt.limpiar = true;
+  else if (a === '--con-restos-de-trabajo') opt.conRestos = true;
   else if (a === '--sin-manifiesto') opt.manifiesto = false; // uso interno de --update
   else if (a === '-h' || a === '--help') { console.log(USAGE); process.exit(0); }
   else if (a === '--') continue;
@@ -225,18 +232,33 @@ function settings(file, command) {
     }
   }
   if (Object.keys(hooks).length) cur.hooks = hooks; else delete cur.hooks;
-  const backup = `${file}.antes-de-legacyforge`;
+  const backup = respaldoDeSettings(file);
   if (!command && Object.keys(cur).length === 0 && !fs.existsSync(backup)) {
     rm(file); // lo creó LegacyForge y quedó vacío
     return;
   }
   act(`actualizar ${file}`, () => {
-    if (command && fs.existsSync(file) && !fs.existsSync(backup)) {
-      fs.copyFileSync(file, backup);
-    }
+    respaldarSettings(file);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, `${JSON.stringify(cur, null, 2)}\n`);
   });
+}
+
+// La copia del settings.json original del equipo. En el ámbito de
+// proyecto vive fuera del proyecto, para que nada de LegacyForge se
+// versione; a nivel de usuario, junto al archivo, como siempre.
+function respaldoDeSettings(file) {
+  if (opt.scope === 'user') return `${file}.antes-de-legacyforge`;
+  const slug = `${path.basename(opt.project).replace(/[^\w.-]/g, '_')}-${
+    Buffer.from(path.resolve(opt.project)).toString('base64url').slice(-8)}`;
+  return path.join(CARPETA, 'respaldos', 'settings-originales', slug, `${path.basename(file)}.antes-de-legacyforge`);
+}
+function respaldarSettings(file) {
+  const backup = respaldoDeSettings(file);
+  if (fs.existsSync(file) && !fs.existsSync(backup)) {
+    fs.mkdirSync(path.dirname(backup), { recursive: true });
+    fs.copyFileSync(file, backup);
+  }
 }
 
 // El Node de los hooks se elige una vez y se reutiliza para cada asistente.
@@ -287,7 +309,17 @@ function claude() {
   const hooksDir = path.join(base, 'hooks');
   rm(path.join(hooksDir, 'lf-guard.mjs'));
   rm(path.join(hooksDir, 'lf-hooks-config.mjs'));
-  const file = path.join(base, 'settings.json');
+  // En el proyecto, los hooks van en settings.local.json (personal, no se
+  // versiona); del settings.json del equipo se quitan las entradas viejas.
+  const file = path.join(base, opt.scope === 'user' ? 'settings.json' : 'settings.local.json');
+  const delEquipo = path.join(base, 'settings.json');
+  if (opt.scope === 'project' && fs.existsSync(delEquipo)) {
+    const t = fs.readFileSync(delEquipo, 'utf8');
+    if (/lf-hooks\.mjs|lf-guard\.mjs/.test(t)) {
+      settings(delEquipo, null);
+      log(`  hooks quitados del settings.json del equipo (respaldo fuera del proyecto)`);
+    }
+  }
   if (opt.uninstall || !opt.hooks) {
     rm(path.join(hooksDir, 'lf-hooks.mjs'));
     if (fs.existsSync(file)) settings(file, null);
@@ -350,7 +382,29 @@ function codex(sharedDone) {
   if (!sharedDone) skills(dir);
   else if (!opt.uninstall) log(`  skills      -> ${dir} (compartidas con Copilot)`);
   pruneEmpty(path.dirname(dir));
-  if (!opt.uninstall) log('  Codex no tiene subagentes ni hooks: el asistente hace cada encargo como una pasada de solo lectura.');
+  // Codex no tiene hooks: sus instrucciones van en su AGENTS.md a nivel de
+  // usuario y solo aplican en proyectos preparados. Nunca en el proyecto.
+  if (opt.uninstall) {
+    if (quitarBloqueCodex({ home: HOME, dryRun: opt.dryRun })) log('  instrucciones quitadas de ~/.codex/AGENTS.md');
+  } else {
+    const { estado, archivo } = escribirBloqueCodex({ pkg: PKG, home: HOME, dryRun: opt.dryRun });
+    log(`  instrucciones -> ${archivo}${estado === 'igual' ? ' (sin cambios)' : ''}`);
+    log('  Codex no tiene subagentes ni hooks: el asistente hace cada encargo como una pasada de solo lectura.');
+  }
+}
+
+// Nada de LegacyForge se versiona en el proyecto: .git/info/exclude.
+function excluirDelProyecto(proyecto) {
+  const r = excluirDeGit(proyecto, { dryRun: opt.dryRun });
+  if (r.sinGit) {
+    log('  El proyecto no usa git: excluye tú .legacyforge/ y las carpetas lf- en tu control de versiones.');
+    return;
+  }
+  if (r.cambio) log(`  ${opt.dryRun ? '[dry-run] ' : ''}excluido de git en ${r.archivo} (local, no se versiona)`);
+  if (r.versionados.length) {
+    log(`  Atención: ${r.versionados.length} archivo(s) de LegacyForge ya están versionados. Para sacarlos`);
+    log(`  del repositorio sin borrarlos: ${comandoSacar(r.versionados)} (y el commit).`);
+  }
 }
 
 // --------------------------------------------------------------------- main
@@ -369,14 +423,18 @@ const llevaHooks = opt.hooks && !opt.uninstall &&
 if (llevaHooks) nodeDeLosHooks();
 let restos = null;
 if (opt.limpiar) {
-  restos = buscarRestos({ home: HOME, proyecto: opt.project });
+  restos = buscarRestos({ home: HOME, proyecto: opt.project, conRestos: opt.conRestos });
   log('');
   log(opt.dryRun ? 'Se quitaría (de cualquier versión), con respaldo:' : 'Quitando lo que dejó cualquier versión anterior:');
   describirRestos(restos, log);
-  if (!opt.dryRun && hayRestos(restos)) {
-    const l = limpiar(restos, { home: HOME, proyecto: opt.project });
+  if (opt.scope === 'project' && restos.borrar.some((x) => x.ambito === 'usuario')) {
+    log('  Atención: también se quita lo instalado a nivel de usuario, que sirve a todos tus');
+    log('  proyectos. Si lo usas en otros, reinstala a nivel de usuario (--scope user).');
+  }
+  if (!opt.dryRun) {
+    const l = limpiar(restos);
     if (l.respaldo) log(`  Respaldo: ${l.respaldo}`);
-  } else if (!opt.dryRun) limpiar(restos, { home: HOME, proyecto: opt.project });
+  }
   log('');
   log('Instalación limpia:');
 }
@@ -384,6 +442,10 @@ let shared = false;
 if (harness.includes('claude')) claude();
 if (harness.includes('copilot')) { copilot(false); shared = true; }
 if (harness.includes('codex')) codex(shared);
+if (opt.scope === 'project' && !opt.uninstall) {
+  log('Git del proyecto:');
+  excluirDelProyecto(opt.project);
+}
 
 if (!opt.dryRun && opt.manifiesto) {
   const raiz = opt.scope === 'user' ? HOME : opt.project;
@@ -395,9 +457,18 @@ if (!opt.dryRun && opt.manifiesto) {
   }
 }
 
-if (restos) {
+if (restos && !opt.dryRun) {
+  // Una instalación limpia se comprueba, no se supone.
+  const c = comprobarLimpia({ home: HOME, proyecto: opt.project, scope: opt.scope, harness, version: VERSION });
   log('');
-  avisosDeRestos(restos, log);
+  if (c.problemas.length) {
+    log(`Comprobación: NO quedó limpia (${c.problemas.length}):`);
+    for (const p of c.problemas) log(`  × ${p}`);
+    process.exitCode = 1;
+  } else {
+    log('Comprobación: limpia. Lo único de LegacyForge que queda es la instalación nueva.');
+  }
+  for (const p of c.pendientes) log(`  Pendiente: ${p}`);
 }
 
 if (!opt.uninstall) {
@@ -471,7 +542,17 @@ async function actualizar() {
       log(`  Ya no están en el paquete y son tuyos o los cambiaste (${r.sobranEditados.length}):`);
       for (const e of r.sobranEditados) log(`    ${e}`);
     }
-    const hayCambios = plan.acciones.some((x) => x.accion !== 'igual');
+    let hayCambios = plan.acciones.some((x) => x.accion !== 'igual');
+    // Lo que no pasa por la comparación de archivos: las instrucciones de
+    // Codex (en su AGENTS.md de usuario) y la exclusión de git del proyecto.
+    if (inst.harness.includes('codex')) {
+      const c = escribirBloqueCodex({ pkg: PKG, home: HOME, dryRun: true });
+      if (c.estado !== 'igual') {
+        log(`  Instrucciones de Codex (${c.archivo}): ${c.estado === 'nuevo' ? 'se agregan' : 'se actualizan'}`);
+        if (!opt.dryRun) escribirBloqueCodex({ pkg: PKG, home: HOME });
+      }
+    }
+    if (inst.scope === 'project') excluirDelProyecto(inst.raiz);
     if (!hayCambios) log('  Nada que actualizar.');
 
     if (opt.dryRun || !hayCambios) {

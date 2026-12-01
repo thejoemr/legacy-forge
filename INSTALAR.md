@@ -119,14 +119,13 @@ Además:
 - Qué cambia para él: las entradas de `<paquete>/CHANGELOG.md` entre su
   versión y la nueva, contadas como comportamiento (qué hará distinto el
   asistente), no como archivos.
-- `AGENTS.md` del proyecto: si el bloque `<!-- legacyforge:inicio vX -->`
-  es de otra versión que la nueva, se regenera en el mismo paso desde
-  `<paquete>/skills/lf-asistente/plantillas/documentos/bloque-instrucciones.md`,
-  conservando la ubicación de la memoria que ya dice. Fuera de los
-  marcadores no se toca nada.
+- Lo de versiones anteriores dentro del proyecto: un bloque
+  `<!-- legacyforge:inicio … -->` en `AGENTS.md` o `CLAUDE.md`, o SETUP,
+  ARCHITECTURE o PRODUCT con marcas `lf-` en la raíz. Desde 1.1 nada de
+  LegacyForge va en archivos del equipo ni se versiona: al cerrar,
+  recomienda `/lf-configurar`, que los pasa a local con su APPLY.
 
-Si el plan dice "Nada que actualizar" y el bloque está al día: dilo en
-una línea y termina.
+Si el plan dice "Nada que actualizar": dilo en una línea y termina.
 
 ### B2. Archivos que él cambió
 
@@ -154,8 +153,8 @@ En pocas líneas:
 - Por ámbito (usuario, proyecto): cuántos archivos nuevos, que se
   actualizan y que sobran; las piezas que entran y salen; qué pasa con
   los que él cambió.
-- El Node de los hooks si cambia, y los avisos del plan.
-- El bloque de `AGENTS.md`, si se regenera.
+- El Node de los hooks si cambia, y los avisos del plan (archivos de
+  LegacyForge versionados, con su comando para sacarlos).
 - Dónde queda el respaldo (`~/.legacyforge-instalaciones/respaldos/`) y
   qué no se toca: memoria, expediente, `config.json`, documentos y las
   entradas del equipo en `settings.json`.
@@ -171,9 +170,7 @@ Pide que escriba APPLY en el chat.
 
 1. El comando de B1 sin `--dry-run`, con `--conservar-editados` si eligió
    conservar.
-2. El bloque de `AGENTS.md` (y `CLAUDE.md` si lo repite), solo entre los
-   marcadores.
-3. Si la salida trae "×" o "NO arranca": dilo primero, con el respaldo y
+2. Si la salida trae "×" o "NO arranca": dilo primero, con el respaldo y
    cómo volver (copiar lo que lista `indice.txt`). No lo arregles por tu
    cuenta.
 
@@ -181,15 +178,28 @@ Pide que escriba APPLY en el chat.
 
 Una línea con la versión que quedó y lo principal que cambia, otra con
 el respaldo, y que abra una sesión nueva de su asistente para que cargue
-las skills, agentes y hooks nuevos. Si la instalación es de proyecto y
-`.claude/` o `.agents/` están versionados, el commit es suyo.
+las skills, agentes y hooks nuevos. Si en el proyecto quedó algo de una
+versión anterior (bloque en `AGENTS.md`, documentos en la raíz, archivos
+versionados), que corra `/lf-configurar`.
 
 ## C. Reinstalar de cero
 
 Para una instalación muy vieja o revuelta. Quita todo lo que dejó
-cualquier versión en las carpetas de los asistentes, del HOME y del
-proyecto, lo respalda y deja una instalación limpia. No toca la memoria
-(`.legacyforge/`), los documentos ni `AGENTS.md`.
+cualquier versión, lo respalda, instala de nuevo y **comprueba** que lo
+único de LegacyForge que queda es la instalación nueva:
+
+- En el HOME y en el proyecto, todo lo `lf-*` o `legacyforge*` en
+  skills, agents, hooks, commands, prompts, instructions y chatmodes de
+  `.claude`, `.agents`, `.github`, `.copilot` y `.codex`, y las entradas
+  de hooks de LegacyForge en `settings.json` y `settings.local.json`.
+- El bloque de LegacyForge en el `AGENTS.md` de Codex a nivel de usuario
+  (se escribe de nuevo si Codex se reinstala).
+- En el proyecto: el bloque de `AGENTS.md`, `CLAUDE.md` y
+  `copilot-instructions.md` (lo del equipo se queda), las copias
+  `settings*.antes-de-legacyforge` y `*.lf-bak`; SETUP, ARCHITECTURE y
+  PRODUCT con marcas `lf-` pasan a `.legacyforge/documentos/`.
+
+No toca la memoria (`.legacyforge/`) ni nada que no sea de LegacyForge.
 
 ### C1. Para quién y dónde
 
@@ -198,7 +208,9 @@ proyecto, lo respalda y deja una instalación limpia. No toca la memoria
   sin agentes). Si hubo de otros, pregunta en el cuadro si se reinstala
   también para ellos (recomendado) o solo para ti.
 - Ámbito: el de la parte A1. Si antes estaba a nivel de usuario,
-  recomienda el mismo.
+  recomienda el mismo. Si elige "solo este proyecto", la limpieza
+  también quita lo instalado a nivel de usuario, que sirve a sus otros
+  proyectos: el plan lo avisa y tú lo dices.
 
 ### C2. Plan
 
@@ -207,8 +219,9 @@ proyecto, lo respalda y deja una instalación limpia. No toca la memoria
 No escribe nada. En el chat, breve:
 
 - Qué se quita, por ámbito (usuario, proyecto), agrupado por carpeta, y
-  que sus otras skills, agentes y hooks no se tocan: solo lo `lf-` y las
-  entradas de hooks de LegacyForge en `settings.json`.
+  que sus otras skills, agentes, comandos y hooks no se tocan.
+- Qué pasa en los archivos del equipo (bloques que se quitan, documentos
+  que se mueven); si están versionados, el commit es suyo.
 - Qué se instala y con qué Node.
 - Dónde queda el respaldo (`~/.legacyforge-instalaciones/respaldos/`).
 - Los avisos del plan, cada uno con lo que toca hacer:
@@ -216,37 +229,46 @@ No escribe nada. En el chat, breve:
     comandos vienen en el plan); tú no puedes.
   - Restos de trabajo de 0.x (`.lf-borradores/`, `.lf-change-respaldo/`,
     `.lf-setup-progreso.md`, `*.lf-bak`): pueden tener algo suyo. Dile
-    qué hay en una línea cada uno y pregunta en el cuadro: dejarlos, o
-    moverlos a la carpeta de respaldo.
-  - Bloque viejo en `AGENTS.md`: se regenera después con
-    `/lf-configurar`.
+    qué hay en una línea cada uno y pregunta en el cuadro: llevarlos al
+    respaldo (`--con-restos-de-trabajo`, recomendado para que quede
+    limpio) o dejarlos.
 
 Riesgo medio: quita archivos fuera del proyecto. Pide que escriba APPLY
 en el chat.
 
 ### C3. Con APPLY
 
-1. El comando de C2 sin `--dry-run`. Si falla, muéstrale el error, la
-   carpeta de respaldo y no improvises arreglos.
-2. Si eligió mover los restos de trabajo: a la carpeta de respaldo que
-   imprimió el instalador, dentro de `proyecto/`.
+1. El comando de C2 sin `--dry-run`, con `--con-restos-de-trabajo` si lo
+   eligió. Si falla, muéstrale el error, la carpeta de respaldo y no
+   improvises arreglos.
+2. Lee la línea "Comprobación". Si dice "NO quedó limpia", lo primero
+   que le dices son esos puntos, uno por línea, y no lo das por
+   terminado. No los arregles por tu cuenta: dile qué encontró y qué
+   harías, y espera su decisión.
 
 ### C4. Cierre
 
-- Qué quedó instalado, la versión y dónde está el respaldo.
-- Si había plugin: que corra los `/plugin uninstall` del plan.
-- Que abra una sesión nueva de su asistente y, en este proyecto,
-  `/lf-configurar` para regenerar el bloque de `AGENTS.md`. En otros
-  proyectos con bloques viejos, `/lf-ayuda` lo avisa.
+- Que quedó limpia (la comprobación lo dijo), la versión y dónde está
+  el respaldo.
+- Los pendientes de la comprobación, cada uno con lo que toca: el
+  `/plugin uninstall` del plugin; el `git rm -r --cached …` y el commit
+  si había archivos de LegacyForge versionados; los restos de trabajo
+  que eligió dejar. Mientras queden, no es del todo limpia: dilo así.
+- Que abra una sesión nueva de su asistente. En otros proyectos con
+  restos de versiones anteriores, `/lf-ayuda` lo avisa y
+  `/lf-configurar` los pasa a local.
 
 ## Límites
 
 - No tocas archivos del proyecto salvo lo que instala `--scope project`
-  y el bloque gestionado de `AGENTS.md`.
+  y, al reinstalar de cero, lo que la parte C dice.
+- Nada de LegacyForge se versiona: la instalación por proyecto queda en
+  `.git/info/exclude` y sus hooks de Claude Code en
+  `.claude/settings.local.json`.
 - No agregas asistentes que no estaban al actualizar.
-- No tocas memoria, expediente ni `config.json`. Ni al reinstalar de
-  cero. El manifiesto y los
-  respaldos viven en su HOME, nunca en el proyecto.
+- No tocas memoria, expediente ni `config.json`, ni al reinstalar de
+  cero. El manifiesto y los respaldos viven en su HOME, nunca en el
+  proyecto.
 - No bajas de versión sin que lo pida.
 - No lees ni muestras secretos.
 - Para desinstalar: `node <paquete>/scripts/instalar.mjs --uninstall`
