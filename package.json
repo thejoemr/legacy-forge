@@ -9,7 +9,7 @@
   "files": ["VERSION", "skills", "agents", "agents-copilot", "hooks", "scripts"],
   "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node hooks/test/lf-hooks.test.mjs && node scripts/verificar.mjs",
+    "test": "node hooks/test/lf-hooks.test.mjs && node scripts/test/elegir-node.test.mjs && node scripts/verificar.mjs",
     "agentes": "node scripts/agentes.mjs"
   },
   "repository": "github:thejoemr/legacy-forge",

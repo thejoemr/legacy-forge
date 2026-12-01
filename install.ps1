@@ -3,7 +3,8 @@
   Instalador de LegacyForge para Claude Code, GitHub Copilot y Codex (Windows PowerShell 5.1+ o PowerShell 7).
 
 .DESCRIPTION
-  Descarga el repositorio y ejecuta scripts/instalar.mjs. Requiere Node.js 18+.
+  Descarga el repositorio y ejecuta scripts/instalar.mjs. Requiere Node.js 18+
+  instalado; no hace falta que sea el del PATH: usa el mas alto.
 
   Uso rapido (sin clonar):
     irm https://raw.githubusercontent.com/thejoemr/legacy-forge/main/install.ps1 | iex
@@ -23,6 +24,9 @@
   No instala los hooks (no recomendado).
 .PARAMETER NoAgents
   No instala los agentes.
+.PARAMETER Node
+  Ruta del node.exe con el que corren los hooks. Sin este parametro se usa
+  el mas alto instalado (18 o superior), aunque no sea el del PATH.
 .PARAMETER Ref
   Rama o etiqueta a descargar (por defecto: main).
 .PARAMETER Source
@@ -40,6 +44,7 @@ param(
   [switch]$NoHooks,
   [switch]$Hooks,   # compatibilidad con 0.4: los hooks ya se instalan por defecto
   [switch]$NoAgents,
+  [string]$Node = '',
   [string]$Ref = $(if ($env:LF_REF) { $env:LF_REF } else { 'main' }),
   [string]$Source = '',
   [switch]$Uninstall,
@@ -51,13 +56,42 @@ $Repo = 'thejoemr/legacy-forge'
 $Tmp = $null
 
 try {
-  $node = Get-Command node -ErrorAction SilentlyContinue
-  if (-not $node) { throw 'error: LegacyForge necesita Node.js 18 o superior en el PATH (https://nodejs.org)' }
-  # node --version devuelve "v22.11.0". Se lee asi, sin pasarle codigo a node:
-  # Windows PowerShell 5.1 quita las comillas internas de los argumentos.
-  $nodeVersion = (& node --version).Trim()
-  $major = [int]($nodeVersion.TrimStart('v').Split('.')[0])
-  if ($major -lt 18) { throw "error: LegacyForge necesita Node.js 18 o superior (tienes $nodeVersion)" }
+  # Busca el Node mas alto instalado (18 o superior) para correr el
+  # instalador, aunque el "node" del PATH sea otro (nvm-windows, fnm o
+  # volta pueden activar la version vieja que fija el proyecto). El
+  # instalador hace despues su propia busqueda para los hooks.
+  $cands = @()
+  $cands += Get-Command node -All -CommandType Application -ErrorAction SilentlyContinue | ForEach-Object { $_.Source }
+  $globs = @()
+  if ($env:NVM_HOME) { $globs += Join-Path $env:NVM_HOME 'v*\node.exe' }
+  if ($env:APPDATA) {
+    $globs += Join-Path $env:APPDATA 'nvm\v*\node.exe'
+    $globs += Join-Path $env:APPDATA 'fnm\node-versions\*\installation\node.exe'
+  }
+  if ($env:FNM_DIR) { $globs += Join-Path $env:FNM_DIR 'node-versions\*\installation\node.exe' }
+  if ($env:LOCALAPPDATA) { $globs += Join-Path $env:LOCALAPPDATA 'Volta\tools\image\node\*\node.exe' }
+  if ($env:ProgramFiles) { $globs += Join-Path $env:ProgramFiles 'nodejs\node.exe' }
+  if (${env:ProgramFiles(x86)}) { $globs += Join-Path ${env:ProgramFiles(x86)} 'nodejs\node.exe' }
+  $scoop = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $HOME 'scoop' }
+  $globs += Join-Path $scoop 'apps\nodejs*\current\node.exe'
+  foreach ($g in $globs) { $cands += Get-ChildItem -Path $g -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName } }
+
+  $nodeExe = $null
+  $best = [version]'0.0.0'
+  $seen = @{}
+  foreach ($c in $cands) {
+    if (-not $c -or $seen.ContainsKey($c.ToLower())) { continue }
+    $seen[$c.ToLower()] = $true
+    if ($c -match '\\shims\\|\\Volta\\bin\\') { continue }
+    # node --version devuelve "v22.11.0". Se lee asi, sin pasarle codigo a node:
+    # Windows PowerShell 5.1 quita las comillas internas de los argumentos.
+    try { $v = (& $c --version 2>$null | Select-Object -First 1) } catch { continue }
+    if (-not $v -or $v -notmatch '^v(\d+)\.(\d+)\.(\d+)') { continue }
+    $ver = [version]"$($Matches[1]).$($Matches[2]).$($Matches[3])"
+    if ($ver.Major -ge 18 -and $ver -gt $best) { $best = $ver; $nodeExe = $c }
+  }
+  if (-not $nodeExe) { throw 'error: LegacyForge necesita Node.js 18 o superior y no encontre ninguno (https://nodejs.org)' }
+  Write-Host "Usando Node v$best ($nodeExe)"
 
   if (-not $Source -and $PSCommandPath) {
     $here = Split-Path -Parent $PSCommandPath
@@ -83,10 +117,11 @@ try {
   $args2 += @('--scope', $Scope, '--project', $Project)
   if ($NoHooks) { $args2 += '--no-hooks' }
   if ($NoAgents) { $args2 += '--no-agents' }
+  if ($Node) { $args2 += @('--node', $Node) }
   if ($Uninstall) { $args2 += '--uninstall' }
   if ($DryRun) { $args2 += '--dry-run' }
 
-  & node $installer @args2
+  & $nodeExe $installer @args2
   if ($LASTEXITCODE -ne 0) { throw "error: el instalador termino con codigo $LASTEXITCODE" }
 }
 finally {
