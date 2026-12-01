@@ -217,7 +217,7 @@ cambios.
 
 | Quiero… | Haz esto |
 |---|---|
-| Actualizar | En tu asistente: `/lf-actualizar`. Consigue la versión nueva con git, te muestra el plan, te pregunta qué hacer con los archivos que cambiaste, pide un APPLY y regenera el bloque de `AGENTS.md` si es de otra versión. Manual: el comando de instalar con `--update` (`-Update`), primero con `--dry-run`. Plugin: `/plugin marketplace update legacy-forge`. |
+| Actualizar | Igual que instalar: en tu asistente, `/lf-actualizar` (o la misma frase de instalar). Consigue la versión nueva con git y sigue su `INSTALAR.md`: te muestra el plan, te pregunta qué hacer con los archivos que cambiaste, pide un APPLY y regenera el bloque de `AGENTS.md` si es de otra versión. Manual: el comando de instalar con `--update` (`-Update`), primero con `--dry-run`. Plugin: `/plugin marketplace update legacy-forge`. |
 | Desde 1.0 | Tu instalación aún no tiene `/lf-actualizar`. Dile a tu asistente: *"Actualiza LegacyForge desde github.com/thejoemr/legacy-forge siguiendo su INSTALAR.md"*: verá que ya está instalado y hará la actualización. |
 | Desinstalar | El mismo comando con `--uninstall` (`-Uninstall`). Quita solo lo de LegacyForge. |
 
