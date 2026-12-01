@@ -1,8 +1,9 @@
 # Recorte
 
-Recortar es quitar relleno, no explicación. Si después de recortar el
-humano ya no puede seguir la cadena de causa y efecto o los pasos del
-proceso, se recortó de más.
+Recortar es quitar lo que no sirve al propósito del mensaje, no medirlo
+en líneas. Si después de recortar el humano ya no puede seguir la
+cadena de causa y efecto o los pasos del proceso, se recortó de más; si
+sigue habiendo frases que no le dicen nada nuevo, falta recortar.
 
 Se va:
 
@@ -80,9 +81,10 @@ Bien (completa, sin relleno):
     incompleta. No encontré quién revisa que la póliza cuadre contra
     bancos; eso es pregunta para contabilidad.
 
-La primera respuesta no está mal por ser corta, sino porque no se puede
-actuar con ella: no dice qué lo detiene, qué fecha cuenta ni qué pasa
-si falla a la mitad.
+La primera respuesta no está mal por ser corta, sino porque no cumple
+su propósito: con ella no se puede entender el proceso ni actuar, porque
+no dice qué lo detiene, qué fecha cuenta ni qué pasa si falla a la
+mitad.
 
 ## Texto para otra área
 
