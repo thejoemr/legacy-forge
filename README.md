@@ -18,25 +18,31 @@ Ningún archivo cambia sin que escribas <code>APPLY</code>.</p>
 
 ## 🪙 INSERT COIN · Partida rápida
 
-Tres pasos y estás jugando:
+Dos pasos se hacen una sola vez; los otros dos, en cada requerimiento:
 
 ```text
 ╔══════════════════════════════════════════════════════════════════╗
-║  1  INSTALA      (una vez por máquina)                           ║
+║  1  INSTALA      · una vez por máquina                           ║
 ║     macOS/Linux:  curl -fsSL https://raw.githubusercontent.com/  ║
 ║                   thejoemr/legacy-forge/main/install.sh | bash   ║
 ║     Windows:      irm https://raw.githubusercontent.com/         ║
 ║                   thejoemr/legacy-forge/main/install.ps1 | iex   ║
 ║                                                                  ║
-║  2  PREPARA      (una vez por proyecto, en tu asistente)         ║
-║     /lf-iniciar   → revisa la propuesta → escribe APPLY          ║
+║  2  CONFIGURA    · una vez por proyecto, en tu asistente         ║
+║     /lf-configurar → revisa la propuesta → escribe APPLY         ║
 ║                                                                  ║
-║  3  JUEGA        (cada requerimiento)                            ║
-║     Cuéntale qué pasa: "el reporte de ventas tarda 10 minutos"   ║
+╟──────────────────────────────────────────────────────────────────╢
+║  3  JUEGA        · cada requerimiento                   ↺        ║
+║     Cuéntale qué pasa: "el reporte de ventas tarda 10 min"       ║
+║     Revisa la propuesta → APPLY                                  ║
+║                                                                  ║
+║  4  CIERRA       · al terminar ese requerimiento                 ║
+║     /lf-cerrar → resumen, pendientes, memoria                    ║
+║     ...y vuelve al 3 con el siguiente requerimiento              ║
 ╚══════════════════════════════════════════════════════════════════╝
 ```
 
-> En Codex los comandos empiezan con `$` en lugar de `/` (`$lf-iniciar`).
+> En Codex los comandos empiezan con `$` en lugar de `/` (`$lf-configurar`).
 
 ---
 
@@ -64,7 +70,7 @@ decide.**
 ## 🗺️ El mapa · cómo se usa
 
 <p align="center">
-  <img src="docs/arte/mapa.svg" alt="Mapa: 1-1 instalar, 1-2 /lf-iniciar, 1-3 tu pregunta, 1-4 APPLY, 1-5 /lf-cerrar" width="960">
+  <img src="docs/arte/mapa.svg" alt="Mapa: una vez, 1-1 instalar y 1-2 /lf-configurar; en cada requerimiento, 1-3 tu pregunta, 1-4 APPLY y 1-5 /lf-cerrar" width="960">
 </p>
 
 ### ▶ NIVEL 1-1 · INSTALAR
@@ -95,7 +101,7 @@ encuentra. Se hace **una vez por máquina** (o por proyecto, si prefieres).
 
 Sin opciones, el instalador **detecta qué asistentes tienes** e instala a
 nivel de usuario, para todos tus proyectos. A ese nivel los hooks solo
-actúan en los proyectos que prepares con `/lf-iniciar`; en los demás
+actúan en los proyectos que prepares con `/lf-configurar`; en los demás
 no hacen nada.
 
 #### 🕹️ Paso a paso
@@ -196,7 +202,7 @@ no se tocan.
 
 | Quiero… | Haz esto |
 |---|---|
-| Actualizar | Vuelve a correr el instalador (o `/plugin marketplace update legacy-forge`). Si el bloque de `AGENTS.md` de un proyecto es de otra versión, `/lf-ayuda` lo avisa y `/lf-iniciar` lo regenera. |
+| Actualizar | Vuelve a correr el instalador (o `/plugin marketplace update legacy-forge`). Si el bloque de `AGENTS.md` de un proyecto es de otra versión, `/lf-ayuda` lo avisa y `/lf-configurar` lo regenera. |
 | Desinstalar | El mismo comando con `--uninstall` (`-Uninstall`). Quita solo lo de LegacyForge. |
 
 ### Si tenías la 0.4
@@ -214,13 +220,15 @@ entradas en `settings.json`.
 
 ---
 
-### ▶ NIVEL 1-2 · `/lf-iniciar` · preparar el proyecto
+### ▶ NIVEL 1-2 · `/lf-configurar` · configurar el proyecto
 
-**Objetivo:** que el asistente conozca tu proyecto. **Una vez por
-proyecto.**
+**Objetivo:** que el asistente conozca tu proyecto. **Una sola vez por
+proyecto**, no en cada sesión. Solo se repite si `/lf-ayuda` avisa que
+las instrucciones son de otra versión o que los documentos quedaron
+viejos.
 
 ```text
- tú  > /lf-iniciar
+ tú  > /lf-configurar
  🤖  > Lanzo 3 Documentadores en paralelo (SETUP, ARCHITECTURE, PRODUCT)…
        Mientras: ¿dónde guardo la memoria?
          1) .legacyforge/ excluida de git (recomendado)
@@ -289,7 +297,9 @@ codificación y el fin de línea no cambien, y bloquean `git push --force`,
 
 ### ▶ NIVEL 1-5 · `/lf-cerrar` · guardar partida
 
-**Objetivo:** terminar el requerimiento en orden.
+**Objetivo:** terminar **este requerimiento** en orden. No cierra el
+proyecto ni deshace `/lf-configurar`: al siguiente requerimiento vuelves
+al nivel 1-3.
 
 En un solo mensaje recibes: lo hecho y en qué rama quedó, lo que queda
 abierto (sin commit, pruebas sin confirmar), lo que se guardará en la
@@ -299,14 +309,23 @@ empieza donde te quedaste.
 
 ### 🎮 Controles
 
-| Botón | Cuándo |
-|---|---|
-| `/lf-ayuda` | No sé por dónde empezar. Revisa el estado del proyecto y te dice qué sigue. |
-| `/lf-iniciar` | Primera vez en un proyecto, o el asistente dice que las instrucciones son de otra versión. |
-| *(tu pregunta)* | Cada requerimiento. Conviene una sesión por requerimiento. |
-| `/lf-revisar <zona>` | ¿Qué conviene mejorar en esta zona? |
-| `APPLY` · `APPLY con mejora` | Autorizar el cambio propuesto, escrito en el chat. |
-| `/lf-cerrar` | Terminé. |
+| Botón | Cada cuánto | Para qué |
+|---|---|---|
+| `/lf-ayuda` | Cuando quieras | Revisa el estado del proyecto y te dice qué sigue. |
+| `/lf-configurar` | **Una vez por proyecto** | Configura LegacyForge en el proyecto. Se repite solo si cambió la versión o los documentos quedaron viejos. |
+| *(tu pregunta)* | **Cada requerimiento** | Empieza un requerimiento: no hay comando, solo cuéntalo. Conviene una sesión por requerimiento. |
+| `/lf-revisar <zona>` | Cuando quieras | ¿Qué conviene mejorar en esta zona? No cambia nada. |
+| `APPLY` · `APPLY con mejora` | Cada cambio propuesto | Autoriza el cambio, escrito en el chat. |
+| `/lf-cerrar` | **Al terminar cada requerimiento** | Cierra ese requerimiento: resumen, pendientes, memoria y textos para otras áreas. |
+
+```text
+  una vez por máquina     INSTALAR
+          │
+  una vez por proyecto    /lf-configurar ─ APPLY
+          │
+  cada requerimiento   ┌─▶ tu pregunta ─▶ APPLY ─▶ /lf-cerrar ─┐
+                       └───────────── siguiente ◀──────────────┘
+```
 
 ---
 
@@ -366,7 +385,7 @@ bloquea.
 |---|---|---|
 | Núcleo (`lf-asistente`) | 1 | `skills/lf-asistente/` con `references/` y `plantillas/` |
 | Skills de trabajo | 40 | `skills/lf-*/` |
-| Puntos de entrada | 4 | `/lf-ayuda`, `/lf-iniciar`, `/lf-revisar`, `/lf-cerrar` |
+| Puntos de entrada | 4 | `/lf-ayuda`, `/lf-configurar`, `/lf-revisar`, `/lf-cerrar` |
 | Agentes | 13 | `agents/` (Claude Code) y `agents-copilot/` (Copilot), generados por `scripts/agentes.mjs` |
 | Hooks | 11 | `hooks/lf-hooks.mjs`, un solo script |
 | Plantillas | 9 | `skills/lf-asistente/plantillas/` |
@@ -374,7 +393,7 @@ bloquea.
 
 ## 💾 Partidas guardadas · configuración
 
-`.legacyforge/config.json`, que se crea con `/lf-iniciar`:
+`.legacyforge/config.json`, que se crea con `/lf-configurar`:
 
 ```json
 {
@@ -399,8 +418,8 @@ bloquea.
 | `LegacyForge necesita Node.js 18 o superior` | No hay Node 18+ en la máquina | Instala Node 18+ (https://nodejs.org) y repite. |
 | Los hooks fallan con `SyntaxError` o `Unexpected token` | Se instalaron antes de esta versión y usan el `node` del proyecto | Vuelve a correr el instalador: ahora fija el Node más alto. |
 | Los hooks dejaron de correr tras cambiar de Node | La ruta guardada ya no existe | Vuelve a correr el instalador. |
-| El asistente no conoce `/lf-iniciar` | La sesión se abrió antes de instalar | Abre una sesión nueva. |
-| No bloquea nada en un proyecto | A nivel de usuario los hooks solo actúan en proyectos preparados | Corre `/lf-iniciar` en ese proyecto. |
+| El asistente no conoce `/lf-configurar` | La sesión se abrió antes de instalar | Abre una sesión nueva. |
+| No bloquea nada en un proyecto | A nivel de usuario los hooks solo actúan en proyectos preparados | Corre `/lf-configurar` en ese proyecto. |
 | Copilot no aplica los hooks | En Copilot van por proyecto | `--harness copilot --scope project --project <ruta>`. |
 | Quiero ver qué decide cada hook | — | `LF_HOOKS_DEBUG=1` y revisa `<tmp>/legacyforge/debug.log`. |
 
@@ -469,7 +488,7 @@ El verificador comprueba que:
 | `simulacion.md` (técnicas de caja negra, ficha de entornos) | Rescatado en `lf-simulacion`, `lf-entornos` y `lf-plantilla-entornos` |
 | lf-change (estados, codificación heredada, respaldo) | Rescatado en `lf-cambio` y `lf-legado`. El respaldo pasa a un hook (`lf-respaldo`). |
 | lf-branch, lf-diagnose (escalera de costo), lf-test (prioridad de casos, interrupciones), lf-optimize, lf-memory, lf-propose, lf-debate | Rescatados en `lf-versiones`, `lf-diagnostico`, `lf-pruebas`, `lf-rendimiento`, `lf-memoria`, `lf-oportunidades` y `lf-debate` |
-| Plantillas SETUP, ARCHITECTURE y PRODUCT, `exploracion.md`, `conceptos.md`, bloque gestionado de lf-init, lf-help | Rescatados en `plantillas/documentos/`, `lf-documentador`, `/lf-iniciar` y `/lf-ayuda` |
+| Plantillas SETUP, ARCHITECTURE y PRODUCT, `exploracion.md`, `conceptos.md`, bloque gestionado de lf-init, lf-help | Rescatados en `plantillas/documentos/`, `lf-documentador`, `/lf-configurar` y `/lf-ayuda` |
 | `lf-guard.mjs`: APPLY exacto, secretos, git, ramas protegidas, clasificación de herramientas, parches de Codex, depuración | Rescatado y ampliado en `lf-hooks.mjs`: escritura por terminal, agentes, producción, respaldo, formato, salidas, informe, inicio y cierre |
 | Lista de comprobación del crítico, pasos del verificador | Rescatados en `lf-critico` y `lf-verificador` |
 | Lanzamiento de ayudantes por umbrales (commits, archivos leídos) | Descartado. Los agentes se lanzan por definición (`lf-orquestacion`). |
@@ -477,7 +496,7 @@ El verificador comprueba que:
 | Excepciones de lf-guard para SETUP, ARCHITECTURE, PRODUCT, AGENTS y borradores | Descartado. Esos documentos piden APPLY; solo `.legacyforge/` queda exenta. |
 | Skills por fase (`lf-analyze`, `lf-diagnose`, `lf-change`…) con su propia orquestación | Descartado. Una skill por habilidad; los flujos viven en `lf-asistente/references/flujos.md`. |
 | lf-core, lf-team, lf-delegate (como contenedores) | Descartados como piezas. Su contenido útil quedó en el núcleo, en `lf-orquestacion` y en `lf-delegacion`. |
-| lf-setup, lf-architecture y lf-product como skills sueltas | Descartadas. Las reemplaza el Documentador con `/lf-iniciar`. |
+| lf-setup, lf-architecture y lf-product como skills sueltas | Descartadas. Las reemplaza el Documentador con `/lf-configurar`. |
 | Nombres en inglés (`lf-change`, `lf-test`…) | Descartados. Todo en español, como la definición. |
 | `.lf-change-respaldo/`, `.lf-borradores/`, `.lf-setup-progreso.md` | Descartados. Todo se guarda en `.legacyforge/`. |
 

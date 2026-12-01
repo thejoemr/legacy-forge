@@ -15,7 +15,7 @@ recuerda.
 ## Dónde
 
 Archivos y ubicación en `../lf-asistente/references/almacenes.md`. El
-humano eligió dónde vive al iniciar; puede verla, corregirla y borrarla.
+humano eligió dónde vive al configurar el proyecto; puede verla, corregirla y borrarla.
 
 ## Qué se guarda
 

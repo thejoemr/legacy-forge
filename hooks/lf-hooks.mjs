@@ -667,7 +667,7 @@ function inicio(input) {
     lines.push('Sin git: el respaldo es la única vuelta atrás.');
   }
   if (!fs.existsSync(lf)) {
-    lines.push('Sin memoria: proyecto no preparado (sugiere /lf-iniciar si el humano empieza).');
+    lines.push('Sin memoria: proyecto no preparado (sugiere /lf-configurar si el humano empieza).');
     return process.stdout.write(lines.join('\n') + '\n');
   }
   const exp = path.join(lf, 'expediente', caseDir(root));

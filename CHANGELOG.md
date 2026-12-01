@@ -25,6 +25,12 @@ Cambiado:
   que encuentran, no solo con el del PATH. `install.ps1` acepta `-Node`.
 - `scripts/test/elegir-node.test.mjs` (nuevo, en `npm test`): detección,
   shims, formato del comando y el instalador de punta a punta.
+- `/lf-iniciar` pasa a llamarse `/lf-configurar`. Junto a `/lf-cerrar`
+  parecía un par de inicio y fin de sesión, pero uno se usa una vez por
+  proyecto y el otro al terminar cada requerimiento. Las descripciones
+  de `/lf-configurar`, `/lf-cerrar` y la guía de `/lf-ayuda` lo dicen
+  explícitamente. El instalador quita la skill `lf-iniciar` al
+  actualizar. Los proyectos ya preparados no necesitan repetir nada.
 - `README.md`: reescrito con estilo de videojuego pixel art; instalación
   paso a paso y uso por niveles. Imágenes en `docs/arte/`, generadas por
   `docs/arte/generar.mjs`.
@@ -65,7 +71,7 @@ Cambiado:
 
 Sin cambios de comportamiento en hooks (`lf-informe` sigue revisando
 solo los cinco encabezados) ni en el bloque de instrucciones, que solo
-sube de versión: no hace falta volver a correr `/lf-iniciar`.
+sube de versión: no hace falta volver a correr `/lf-configurar`.
 
 Sin probar en un asistente real.
 
@@ -84,7 +90,7 @@ Nuevo:
   plantillas (encargo, informe, decisión, registro, entornos, DESC,
   postmortem, runbook, documentos).
 - 40 skills de trabajo, una por habilidad del rol, en español.
-- 4 puntos de entrada: `/lf-ayuda`, `/lf-iniciar`, `/lf-revisar`,
+- 4 puntos de entrada: `/lf-ayuda`, `/lf-configurar`, `/lf-revisar`,
   `/lf-cerrar`.
 - 13 agentes de solo lectura, una instancia por unidad de trabajo, con
   skills precargadas e informe de cinco secciones. `agents/` (Claude
