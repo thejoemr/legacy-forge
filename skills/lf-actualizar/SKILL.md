@@ -16,35 +16,41 @@ opciones con que se instaló (asistentes, hooks, agentes, Node).
 
 ## 1. Cómo correrlo (D0)
 
-Con el proyecto de trabajo (`../lf-asistente/references/proyecto.md`)
-como `<proyecto>`, el comando para su sistema:
+Con tus herramientas, en tu shell, sin importar el sistema operativo:
 
-- macOS, Linux, WSL o Git Bash:
-  `curl -fsSL https://raw.githubusercontent.com/thejoemr/legacy-forge/main/install.sh | bash -s -- --update --project "<proyecto>"`
-- Windows PowerShell:
-  `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/thejoemr/legacy-forge/main/install.ps1))) -Update -Project "<proyecto>"`
-- Si tiene un clon del paquete (el manifiesto de
-  `~/.legacyforge-instalaciones/` dice `origen` y esa carpeta es un
-  repositorio git): `node "<origen>/scripts/instalar.mjs" --update --project "<proyecto>"`.
-  Antes, `git -C "<origen>" fetch` y, si le faltan commits, pregúntale en
-  el cuadro si los trae (`pull --ff-only`) o actualiza con lo que hay.
+1. El paquete. Si el manifiesto de `~/.legacyforge-instalaciones/` dice
+   `origen` y esa carpeta es un clon de git: `git -C "<origen>" fetch`,
+   y si le faltan commits, pregúntale en el cuadro si los trae
+   (`pull --ff-only`) o actualiza con lo que hay. Si no: clónalo en una
+   carpeta temporal,
+   `git clone --depth 1 https://github.com/thejoemr/legacy-forge <temporal>`.
+   Sin git, descarga y descomprime
+   `https://codeload.github.com/thejoemr/legacy-forge/tar.gz/main`, o usa
+   `npx github:thejoemr/legacy-forge -- <opciones>` en lugar de
+   `node <paquete>/scripts/instalar.mjs <opciones>`.
+2. Un Node 18 o posterior para correrlo: el del manifiesto (`node.path`)
+   o el que encuentres (`INSTALAR.md` del paquete, paso 3).
+3. El comando, con el proyecto de trabajo
+   (`../lf-asistente/references/proyecto.md`) como `<proyecto>`:
+   `node <paquete>/scripts/instalar.mjs --update --project "<proyecto>"`.
+
+Al terminar, borra la carpeta temporal si clonaste una.
 
 Si lo instaló como plugin de Claude Code (no hay manifiesto ni archivos
 `lf-` en `~/.claude/skills`), no hay nada que correr: dile en una línea
 que se actualiza desde el gestor de plugins (`/plugin`).
 
 Si no tienes terminal, el comando va en un pedido en el chat
-(lf-delegacion) y él te pega la salida.
+(lf-delegacion), escrito para su shell, y él te pega la salida.
 
 ## 2. Plan
 
-El mismo comando con `--dry-run` (en PowerShell, `-DryRun`). No escribe
-nada. Además:
+El mismo comando con `--dry-run`. No escribe nada. Además:
 
 - Qué cambia para el humano: las entradas del CHANGELOG del paquete
   entre su versión y la nueva, contadas como comportamiento (qué hará
-  distinto el asistente), no como archivos. Del clon, o de
-  `https://raw.githubusercontent.com/thejoemr/legacy-forge/main/CHANGELOG.md`.
+  distinto el asistente), no como archivos. Están en el `CHANGELOG.md`
+  del paquete.
 - `AGENTS.md`: si el bloque `<!-- legacyforge:inicio vX -->` es de otra
   versión que la nueva, se regenera dentro del mismo APPLY desde
   `../lf-asistente/plantillas/documentos/bloque-instrucciones.md`,
@@ -62,8 +68,8 @@ Luego la decisión, en el cuadro:
 
 - Reemplazarlos con la versión nueva; los suyos quedan en el respaldo.
   Recomendada, salvo que su cambio sea algo que el paquete no trae.
-- Conservarlos (`--conservar-editados`; en PowerShell
-  `-ConservarEditados`). Seguirán marcados como suyos la próxima vez.
+- Conservarlos (`--conservar-editados`). Seguirán marcados como suyos
+  la próxima vez.
 
 Si su cambio es una mejora, dilo en una línea: conviene llevarla al
 paquete para no cargarla a mano en cada actualización.

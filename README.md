@@ -22,11 +22,10 @@ Dos pasos se hacen una sola vez; los otros dos, en cada requerimiento:
 
 ```text
 ╔══════════════════════════════════════════════════════════════════╗
-║  1  INSTALA      · una vez por máquina                           ║
-║     macOS/Linux:  curl -fsSL https://raw.githubusercontent.com/  ║
-║                   thejoemr/legacy-forge/main/install.sh | bash   ║
-║     Windows:      irm https://raw.githubusercontent.com/         ║
-║                   thejoemr/legacy-forge/main/install.ps1 | iex   ║
+║  1  INSTALA      · una vez, dentro de tu asistente               ║
+║     Dile: "Instala LegacyForge desde                             ║
+║     github.com/thejoemr/legacy-forge siguiendo su INSTALAR.md"   ║
+║     Él clona, te hace una pregunta, te muestra el plan e instala ║
 ║                                                                  ║
 ║  2  CONFIGURA    · una vez por proyecto, en tu asistente         ║
 ║     /lf-configurar → revisa la propuesta → escribe APPLY         ║
@@ -78,6 +77,11 @@ decide.**
 **Objetivo:** dejar skills, agentes y hooks donde tu asistente los
 encuentra. Se hace **una vez por máquina** (o por proyecto, si prefieres).
 
+Lo instala **tu propio asistente**: sabe si es Claude Code, Copilot o
+Codex, en qué proyecto está y qué shell tiene, así que no importa tu
+sistema operativo. Sigue [`INSTALAR.md`](INSTALAR.md), un archivo
+escrito para él, no para ti.
+
 #### 🎒 Requisitos (HUD)
 
 ```text
@@ -91,25 +95,27 @@ encuentra. Se hace **una vez por máquina** (o por proyecto, si prefieres).
 
 #### 🎮 Elige tu modo de juego
 
-| Modo | Para quién | Comando |
+| Modo | Para quién | Cómo |
 |---|---|---|
+| 🤖 **Tu asistente** (recomendado) | Claude Code, Copilot o Codex, en cualquier sistema | Dile: *"Instala LegacyForge desde github.com/thejoemr/legacy-forge siguiendo su INSTALAR.md"* |
 | 🟣 **Plugin** | Solo Claude Code | `/plugin marketplace add thejoemr/legacy-forge`<br>`/plugin install legacyforge@legacy-forge` |
-| 🐧 **Bash** | macOS, Linux, WSL, Git Bash | `curl -fsSL https://raw.githubusercontent.com/thejoemr/legacy-forge/main/install.sh \| bash` |
-| 🪟 **PowerShell** | Windows | `irm https://raw.githubusercontent.com/thejoemr/legacy-forge/main/install.ps1 \| iex` |
-| 📦 **npx** | Cualquiera con npm | `npx github:thejoemr/legacy-forge` |
+| 🧰 **Manual** | Sin asistente a la mano | `curl -fsSL https://raw.githubusercontent.com/thejoemr/legacy-forge/main/install.sh \| bash` (macOS, Linux, WSL, Git Bash)<br>`irm https://raw.githubusercontent.com/thejoemr/legacy-forge/main/install.ps1 \| iex` (Windows)<br>`npx github:thejoemr/legacy-forge` (con npm) |
 | 🧪 **Desde un clon** | Quien desarrolla LegacyForge | `node scripts/instalar.mjs` |
 
-Sin opciones, el instalador **detecta qué asistentes tienes** e instala a
-nivel de usuario, para todos tus proyectos. A ese nivel los hooks solo
-actúan en los proyectos que prepares con `/lf-configurar`; en los demás
-no hacen nada.
+Tu asistente instala para sí mismo y te pregunta una sola cosa: para
+todos tus proyectos (recomendado) o solo el actual. A nivel de usuario
+los hooks solo actúan en los proyectos que prepares con
+`/lf-configurar`; en los demás no hacen nada. El modo manual, sin
+opciones, detecta qué asistentes tienes en el PATH.
 
 #### 🕹️ Paso a paso
 
-1. Abre una terminal **fuera** de tu proyecto heredado (o dentro, da igual:
-   ver el power-up de abajo).
-2. Corre el comando de tu modo de juego.
-3. Lee la pantalla de carga. Debe verse así:
+1. En tu asistente, dentro de tu proyecto, pídele que lo instale (la
+   frase de arriba).
+2. Él clona el paquete, busca un Node 18 o posterior y te pregunta el
+   ámbito: todos tus proyectos o solo este.
+3. Te muestra el plan (qué queda dónde y con qué Node), confirmas, y
+   corre el instalador en su propio shell. La salida se ve así:
 
 ```text
 Usando Node v22.11.0 (/home/tu/.nvm/versions/node/v22.11.0/bin/node)
@@ -129,8 +135,9 @@ GitHub Copilot (usuario):
 Listo. Abre una sesión nueva de tu asistente en el proyecto y escribe /lf-ayuda
 ```
 
-4. **Copilot:** sus hooks van por proyecto. En cada proyecto:
-   `./install.sh --harness copilot --scope project --project ~/src/mi-proyecto`.
+4. **Copilot:** sus hooks van por proyecto. En cada proyecto donde los
+   quieras, pídele a Copilot que instale LegacyForge "solo en este
+   proyecto".
 5. Abre una **sesión nueva** de tu asistente (las que ya estaban abiertas
    no ven lo instalado).
 
@@ -210,7 +217,8 @@ cambios.
 
 | Quiero… | Haz esto |
 |---|---|
-| Actualizar | En tu asistente: `/lf-actualizar`. Te muestra el plan, te pregunta qué hacer con los archivos que cambiaste, pide un APPLY y regenera el bloque de `AGENTS.md` si es de otra versión. Sin asistente: el comando de instalar con `--update` (`-Update`), primero con `--dry-run`. Si lo instalaste como plugin: `/plugin marketplace update legacy-forge`. |
+| Actualizar | En tu asistente: `/lf-actualizar`. Consigue la versión nueva con git, te muestra el plan, te pregunta qué hacer con los archivos que cambiaste, pide un APPLY y regenera el bloque de `AGENTS.md` si es de otra versión. Manual: el comando de instalar con `--update` (`-Update`), primero con `--dry-run`. Plugin: `/plugin marketplace update legacy-forge`. |
+| Desde 1.0 | Tu instalación aún no tiene `/lf-actualizar`. Dile a tu asistente: *"Actualiza LegacyForge desde github.com/thejoemr/legacy-forge siguiendo su INSTALAR.md"*: verá que ya está instalado y hará la actualización. |
 | Desinstalar | El mismo comando con `--uninstall` (`-Uninstall`). Quita solo lo de LegacyForge. |
 
 ### Si tenías la 0.4
