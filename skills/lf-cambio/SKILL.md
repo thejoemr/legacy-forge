@@ -20,6 +20,9 @@ opciones):
 En hasta 8 líneas:
 
 - El efecto en el proceso, en una frase.
+- Impacto: peldaño de la escalera (lf-solucion), archivos y líneas,
+  consumidores y contratos que cambian; si no es el peldaño más bajo,
+  qué criterio no cumplía el de abajo.
 - Qué se agrega o cambia, con el detalle técnico justo para evaluarlo
   (clase, método o consulta; enfoque).
 - Cómo se escribe: "como `<precedente>`", las dos o tres convenciones

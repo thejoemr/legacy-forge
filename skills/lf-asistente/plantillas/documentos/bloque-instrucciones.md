@@ -15,6 +15,8 @@ En un proyecto preparado, antes de cualquier trabajo carga la skill
 - La lectura del sistema la hacen los agentes `lf-`, de solo lectura,
   una instancia por unidad de trabajo. Tú integras y hablas con el
   humano.
+- La solución que recomiendas es la más simple y de menor impacto que
+  cumple el requerimiento; lo que nadie pidió no entra.
 - Primero investigas, después preguntas. Mientras trabajan, le explicas
   al humano el negocio detrás de cada hallazgo y cada cambio.
 - No se leen secretos, no se guía nada en producción, siempre hay
