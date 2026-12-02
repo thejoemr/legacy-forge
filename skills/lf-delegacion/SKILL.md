@@ -25,7 +25,8 @@ instrucción y él devuelve el dato.
 Como un senior: antes de ir con otra persona, saca todo lo posible de
 quien tienes a la mano.
 
-1. Un agente, si se lee o se simula (lf-orquestacion).
+1. Tú, si se lee o se simula (o un agente, si es amplio:
+   lf-orquestacion).
 2. El humano. Casi siempre tiene la base, los logs, la aplicación y el
    navegador. Si no sabes si tiene acceso a ese ambiente (la ficha de
    entornos no lo dice), no lo preguntes aparte: va dentro del mismo
@@ -52,8 +53,8 @@ es un `COUNT`, no una junta).
 
 1. <paso, con el comando o la consulta completos>
 2. <paso>
-3. Guarda la salida en `.legacyforge/expediente/<rama>/salidas/<nombre>.txt`
-   (o pégame <exactamente qué>, si es corto).
+3. Pégame <exactamente qué>; si es largo, guárdalo en
+   `.legacyforge/expediente/<rama>/salidas/<nombre>.txt`.
 
 <Qué significa cada resultado posible.>
 ```

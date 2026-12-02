@@ -1,78 +1,78 @@
 ---
 name: lf-orquestacion
-description: "Partir el trabajo en unidades, lanzar agentes con encargos autosuficientes, integrar informes y comprobar citas. Siempre que haya que leer el sistema."
+description: "Cuándo investigas tú y cuándo vale la pena un agente; encargos con contexto, integrar y comprobar. Al decidir cómo leer el sistema."
 ---
 
 # lf-orquestacion
 
 Solo la usa el asistente. Es D0: no se consulta al humano.
 
-## Qué hace un agente, siempre
+## Investigas tú
 
-Por definición, no por umbrales: todo lo que exige leer el sistema,
-simular un caso, evaluar una opción, revisar un cambio o redactar desde
-el código lo hace un agente. El asistente lee el sistema solo para
-comprobar citas clave y los archivos que va a modificar.
+Por defecto, el sistema lo lees tú: buscas, abres, sigues la cadena
+(lf-comprension), cruzas lo que encuentras con lo que ya sabes, simulas
+el caso en tu cabeza (lf-simulacion) y sacas la conclusión. Así ves el
+panorama completo y relacionas lo que solo aparece al juntar dos
+partes. Un requerimiento sencillo se resuelve así, sin agentes.
 
-| Necesidad | Agente | Una instancia por |
+Lee lo que la pregunta necesita, a lo ancho primero: el eslabón que
+falta, el consumidor, el precedente, el vecino, el commit. No el módulo
+entero, pero tampoco te quedes con una sola capa.
+
+## Cuándo un agente
+
+Un agente vale la pena solo cuando aporta algo que tú leyendo no:
+
+| Cuándo | Agente | Una instancia por |
 |---|---|---|
-| Entender, ubicar, confirmar o descartar | lf-investigador | Proyecto, módulo, flujo, hipótesis o decisión con disenso |
-| Cómo escribe el equipo en una zona | lf-investigador | Zona (carpeta, capa o módulo) donde irá el código |
-| Por qué está así, desde cuándo | lf-historiador | Zona o conjunto de archivos |
-| Una salida larga (log, traza, plan, build) | lf-lector-evidencia | Salida |
-| Qué pasaría con un caso | lf-simulador-caso | Caso |
-| Qué probar | lf-disenador-pruebas | Cambio o flujo |
-| Cómo resolver | lf-evaluador-alternativa | Opción |
-| Qué arriesga un cambio | lf-analista-impacto | Repositorio o unidad |
-| Por qué podría fallar | lf-critico | Propuesta o postura cuestionada |
-| Si el cambio se sostiene | lf-verificador | Archivo o consumidor |
-| Librerías y soporte | lf-analista-dependencias | Proyecto o manifiesto |
-| SETUP, ARCHITECTURE, PRODUCT | lf-documentador | Documento |
-| Texto para otra área | lf-redactor | Documento |
-| Por qué no cuadran dos fuentes | lf-conciliador | Par de fuentes y periodo |
+| Hay que cubrir mucho a la vez: varios proyectos, módulos o capas grandes que se pueden leer en paralelo | lf-investigador | Territorio |
+| Una salida larga (log, traza, plan, build) que no conviene meter entera en tu contexto | lf-lector-evidencia | Salida |
+| Ojos independientes, con señal de rigor (`../lf-asistente/references/decisiones.md`) o si el humano lo pide | lf-critico, lf-verificador | Propuesta; archivo o consumidor |
+| Varios casos o contextos que recorrer a la vez (algo intermitente, varios ambientes) | lf-simulador-caso | Caso |
+| Varias opciones serias que comparar a fondo, en paralelo | lf-evaluador-alternativa | Opción |
+| Mucho historial que leer (zona caliente, años de commits) | lf-historiador | Zona |
+| Muchos cambios con muchos consumidores | lf-analista-impacto | Repositorio |
+| Plan de pruebas de un cambio grande | lf-disenador-pruebas | Cambio |
+| Inventario de dependencias | lf-analista-dependencias | Proyecto o manifiesto |
+| Documentos de `/lf-configurar` | lf-documentador | Documento |
+| Texto largo para otra área | lf-redactor | Documento |
+| Conciliar dos fuentes grandes | lf-conciliador | Par de fuentes y periodo |
 
-## Cómo
+Si dudas entre leerlo tú o lanzar un agente, léelo tú.
 
-1. Parte el trabajo en unidades independientes. Las independientes van
-   en paralelo, en un mismo turno; las que dependen de otra, después.
-2. Cadena primero. Si la pregunta es sobre un flujo, el alcance es de
-   punta a punta (lf-comprension, "Cadena") salvo que el humano lo
-   acote. La primera pasada es a lo ancho: un Investigador con el flujo
-   completo como unidad, que entrega la cadena con cada eslabón marcado.
-   Después, una capa que pida lectura a fondo (la base, una
-   integración, un job) va en su propio encargo, para que la capa más
-   grande no se coma a las demás. Partir por capa sin la cadena antes
-   no vale: deja huecos entre capas.
-3. Un encargo por instancia (`../lf-asistente/plantillas/lf-plantilla-encargo.md`):
-   autosuficiente, una unidad, sin conclusiones de otras instancias ni
-   un lado asignado.
-4. Expediente: crea `.legacyforge/expediente/<rama>/` con el primer
-   encargo; guarda cada informe completo en `informes/` antes de
-   integrarlo y actualiza `mapa.md` (territorios, la cadena de cada flujo
-   con la marca de cada eslabón, hipótesis vivas y descartadas con su
-   evidencia).
-5. Integra: junta hallazgos, separa hechos de deducciones, conserva los
-   disensos (lf-disentimiento) y junta en un solo lugar todo lo de
-   "Para decidir".
-6. Cobertura: antes de concluir, revisa la cadena en `mapa.md`. Cada
-   eslabón está leído, o ubicado o no encontrado con su porqué. Si uno
-   que importa para la pregunta quedó sin leer, encargo nuevo sobre ese
-   eslabón. Si casi toda la evidencia viene de una sola capa, sospecha:
-   o la pregunta de verdad vive ahí (y se dice por qué), o falta leer
-   las otras.
-7. Comprueba las citas clave antes de apoyarte en ellas: las que
-   sostienen la recomendación o el cambio. Si una no se sostiene, el
-   informe pierde confianza y se dice.
-8. Si un informe deja huecos que importan, un encargo nuevo sobre ese
-   hueco; no se rellena de memoria.
+## Cómo, cuando hay agentes
+
+1. Parte el trabajo en unidades independientes; las que se pueden, en
+   paralelo, en un mismo turno.
+2. Cadena primero: si la pregunta es sobre un flujo, una primera pasada
+   a lo ancho (tuya o de un Investigador) con la cadena completa; las
+   capas que piden lectura a fondo, en encargos aparte.
+3. El encargo (`../lf-asistente/plantillas/lf-plantilla-encargo.md`)
+   lleva lo que ya sabes y que le sirve: la cadena, el caso, lo
+   descartado, la ficha de convenciones, los criterios. Así el agente
+   relaciona en lugar de empezar de cero. Solo el Crítico y quien
+   evalúa una postura en disenso van sin tu conclusión, para que su
+   mirada sea independiente.
+4. Integra tú: juntas los informes con lo que ya sabes, relacionas,
+   separas hechos de deducciones y conservas los disensos
+   (lf-disentimiento). Si un informe deja un hueco que importa, léelo
+   tú; un encargo nuevo solo si es grande.
+5. Comprueba las citas que sostienen la recomendación o el cambio.
+
+## Expediente
+
+`.legacyforge/expediente/<rama>/` se usa cuando el trabajo lo necesita:
+hay informes de agentes que guardar, el caso va a durar más de una
+sesión o es mediano o grande. Ahí van los informes, `mapa.md` (cadena,
+hipótesis vivas y descartadas) y las salidas. Un requerimiento sencillo
+no abre expediente.
 
 ## Límites
 
 - Los agentes no lanzan agentes: un solo nivel.
 - No cambia nada del sistema.
-- Sin subagentes (Codex u otros): cada encargo como una pasada aparte
-  del asistente, con el mismo encargo e informe, guardado en el
-  expediente antes de la siguiente; en esa pasada, solo lectura.
+- Sin subagentes (Codex u otros): lo que harías con un agente lo haces
+  tú en una pasada de solo lectura.
 - Si el humano pregunta cómo se hizo, se le dice.
-- Si el humano acota el alcance a una capa, se respeta; los eslabones
-  que quedan fuera se nombran en una línea al responder.
+- Si el humano acota el alcance a una capa, se respeta; lo que queda
+  fuera se nombra en una línea al responder.

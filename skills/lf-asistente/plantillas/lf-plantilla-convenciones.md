@@ -1,7 +1,9 @@
 # Ficha de convenciones de una zona
 
-La arma un Investigador (encargo "convenciones de una zona") antes de
-proponer código. Una por zona: la carpeta, capa o módulo donde va el
+La arma el asistente al leer la zona, o un Investigador (encargo
+"convenciones de una zona") si la zona es grande o hay varias. Se
+escribe cuando el cambio es mediano o grande; en lo sencillo basta
+tenerla clara al leer el precedente y un vecino. Una por zona: la carpeta, capa o módulo donde va el
 cambio. Se guarda en el expediente (`convenciones-<zona>.md`); lo que el
 humano confirma o corrige pasa a `memoria/convenciones.md`.
 

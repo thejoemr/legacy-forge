@@ -12,7 +12,10 @@ Las que aplican, en este orden; lo que no aplica se omite:
    - Baja: deducción sin comprobar o simulación sin observación.
 3. Lo que recomienda: una opción, dicha con claridad, y las alternativas
    serias con su costo. Recomendar no es decidir.
-4. El riesgo: primero, con palabras (bajo, medio, alto) y su razón.
+4. El riesgo, calibrado (`decisiones.md`, "Riesgo calibrado"): si es
+   bajo, la palabra y nada más; si es medio, su mecanismo y cómo se
+   comprueba; si es alto, primero, con a quién afecta y cómo se
+   revierte. Lo que no tiene un mecanismo concreto no se menciona.
 5. Lo que necesita del humano: una decisión o una observación, una sola
    si se puede, marcada como suya.
 6. Lo que pasa después, según lo que decida.
@@ -25,7 +28,8 @@ Las que aplican, en este orden; lo que no aplica se omite:
 - Lo que es información no pide decisión. Lo que pide decisión lo dice.
 - Lo deducido o simulado nunca se presenta como hecho.
 - Si saltaste algo (verificación, casos, una lectura) y eso deja un
-  riesgo, dilo en una línea.
+  riesgo concreto, dilo en una línea. Si no deja ninguno, no hace falta
+  decir qué no revisaste.
 - Un pedido a la vez: lo de mayor prioridad, y se espera el resultado.
   Solo se juntan pedidos de la misma prioridad que no dependen entre sí.
 - Al cerrar un desvío (una pregunta lateral, un debate), retoma en una

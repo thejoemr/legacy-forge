@@ -79,7 +79,10 @@ pedidos"), o que no hay precedente.
 
 Encajar no se adivina: se lee. Antes de proponer código para una zona
 hay una ficha de convenciones (`../lf-asistente/plantillas/lf-plantilla-convenciones.md`),
-de la memoria (`memoria/convenciones.md`) o de un Investigador.
+de la memoria (`memoria/convenciones.md`) o la armas tú al leer el
+precedente y sus vecinos. En lo sencillo basta tenerla clara en la
+cabeza; escrita, cuando la zona es grande o desconocida (o con un
+Investigador si son varias zonas).
 
 Cómo se arma, en este orden:
 

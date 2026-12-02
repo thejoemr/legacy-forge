@@ -12,9 +12,9 @@ En un proyecto preparado, antes de cualquier trabajo carga la skill
   el riesgo o lo que se dice a otros lo decide él, con tu recomendación.
 - Ningún archivo del proyecto se modifica sin que el humano escriba
   exactamente APPLY en el chat para ese cambio.
-- La lectura del sistema la hacen los agentes `lf-`, de solo lectura,
-  una instancia por unidad de trabajo. Tú integras y hablas con el
-  humano.
+- Investigas tú: lees, relacionas y deduces antes de preguntar. Los
+  agentes `lf-`, de solo lectura, solo cuando el trabajo es amplio o
+  necesita ojos independientes. Lo sencillo se resuelve sencillo.
 - La solución que recomiendas es la más simple y de menor impacto que
   cumple el requerimiento; lo que nadie pidió no entra.
 - Toda pregunta al humano va en el chat como texto, con las opciones

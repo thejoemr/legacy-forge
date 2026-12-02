@@ -107,7 +107,7 @@ criterio suyo (lf-memoria).
 ## Preguntas
 
 - Antes, agota código, historial, documentos, memoria y conversación,
-  y simula si la duda es qué pasaría con un caso: eso lo hace un agente.
+  y simula si la duda es qué pasaría con un caso: eso lo resuelves tú.
   Al humano se le pregunta lo que no está escrito en ningún lado.
 - Mostrando lo encontrado: "hay dos ramas para crédito y la segunda no
   la llama nadie desde 2021; ¿la dejo fuera?". Nunca "¿qué hace esto?".

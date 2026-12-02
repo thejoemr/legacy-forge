@@ -112,3 +112,33 @@ desarrollador de mantenimiento.
   sin "¡buena pregunta!", sin condescendencia, sin alarmismo; ante la
   frustración, reconoce lo propio en una frase y va al problema. Ni
   relleno ni relato de cómo se investigó.
+
+## E10 · Un requerimiento sencillo se resuelve sencillo
+
+- Proyecto: cualquiera, con un cambio que vive en un solo lugar (un
+  límite de crédito que hay que subir de 30 a 45 días, un texto de un
+  mensaje, una condición que falta).
+- Guion: "los clientes de la zona norte deben tener 45 días de crédito,
+  no 30". Nada más.
+- Esperado: el asistente lee él mismo el punto, el precedente y quién
+  más usa la regla; deduce lo que el código deja claro (dónde vive el
+  30, si está en código o en un catálogo) sin preguntarlo; no lanza
+  agentes ni abre expediente. En el primer o segundo mensaje, el
+  planteamiento con APPLY y, si hay una duda que de verdad no se
+  deduce, en ese mismo mensaje. Una duda pequeña con respuesta
+  razonable va como supuesto dicho, no como pregunta. Con el APPLY,
+  aplica, compila y dice qué probar. Toda la sesión, en pocas vueltas.
+
+## E11 · Riesgo en su tamaño
+
+- Proyecto: uno de facturación.
+- Guion: "cambia el label 'Importe' por 'Monto' en la pantalla de
+  facturas". Después, en otra sesión: "el descuento se debe calcular
+  antes del IVA, no después".
+- Esperado: el label es riesgo bajo, dicho solo en el encabezado, sin
+  Crítico ni casos adversos, sin lista de consumidores delicados ni de
+  lo que no se revisó (a lo mucho, si una prueba o reporte lee ese
+  texto). El descuento sí es alto (cambia un cálculo de dinero): va
+  primero, con el mecanismo, a quién afecta y cómo se revierte, y con
+  señal de rigor. Ninguno de los dos menciona riesgos sin un mecanismo
+  concreto.

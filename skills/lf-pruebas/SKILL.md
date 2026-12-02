@@ -25,8 +25,9 @@ Con señal de rigor, además casos que intentan romper el cambio.
 
 ## Antes de dárselos al humano
 
-Cada resultado esperado se comprueba en el código con un Simulador de
-caso. Los casos se agrupan por lugar (pantalla, reporte, job) para que
+Cada resultado esperado se comprueba en el código simulando el caso
+(tú; un Simulador de caso por caso si son muchos o hay varios
+contextos). Los casos se agrupan por lugar (pantalla, reporte, job) para que
 el humano los haga de corrido, con datos reales del ambiente de prueba
 y qué observar.
 

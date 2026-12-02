@@ -24,9 +24,9 @@ Que un desacuerdo sobre hechos se resuelva con evidencia, sin desgaste.
 4. El punto exacto donde se separan.
 5. El dato que lo decide: la observación que daría la razón a uno u
    otro, y cuánto cuesta.
-6. Propón comprobarlo: un agente si se puede desde el código (un
-   Investigador sin lado asignado), o una observación del humano si
-   solo él puede.
+6. Propón comprobarlo: desde el código si se puede (tú, o un
+   Investigador sin lado asignado si quieres una mirada independiente),
+   o una observación del humano si solo él puede.
 7. Con el resultado: se dice quién tenía razón en una frase, sin
    adornos, y se retoma el hilo.
 
