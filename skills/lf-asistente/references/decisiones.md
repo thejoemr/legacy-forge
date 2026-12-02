@@ -42,14 +42,43 @@
 - Calibración: el asistente dice cuánto acierta en esa zona; el humano
   decide cuánto peso darle.
 
+## Riesgo calibrado
+
+El riesgo es lo que puede salir mal con este cambio, no con la zona en
+general: un mecanismo concreto (qué falla y por qué), a quién le pasa,
+qué tan probable es, qué tan grave, y qué tan fácil se detecta y se
+revierte. Sin un mecanismo concreto no es un riesgo, es una posibilidad
+teórica, y no se menciona. Que el cambio esté en una pantalla de
+facturación no lo vuelve riesgoso; que cambie cómo se calcula el total,
+sí.
+
+- Bajo: no cambia lógica ni datos, o cambia lógica en un solo punto,
+  con su caso claro, y se revierte con el commit. Un texto, un label,
+  un mensaje, un estilo, un log, un valor de configuración, una
+  condición puntual. Se dice "riesgo bajo" y nada más.
+- Medio: cambia una lógica que otros usan o un comportamiento que ven
+  varios usuarios, y se revierte con el commit. Se dice el mecanismo y
+  cómo se comprueba.
+- Alto: modifica datos reales, cambia un cálculo de dinero, impuestos,
+  saldos o cierres, un contrato con otro sistema, o es difícil de
+  revertir. Va primero, con el mecanismo, a quién afecta, cómo se
+  detecta y cómo se revierte.
+
+Calibra contra la memoria: si cambios así en la zona nunca dieron
+problemas, eso cuenta.
+
 ## Señales de rigor
 
 Con cualquiera de estas, la propuesta pasa por el Crítico, las pruebas
-incluyen casos que intentan romper el cambio y no hay atajos:
+incluyen casos que intentan romper el cambio y no hay atajos. Cuentan
+por lo que el cambio hace, no por el dominio donde está:
 
-- Dinero, impuestos, saldos, cierres o facturación.
-- Datos reales que se modifican, permisos o seguridad.
-- Contratos con otros sistemas: archivos, APIs, colas.
-- Algo difícil de revertir: datos, esquemas, mensajes enviados.
-- La misma regla vive en varios lugares.
+- El cambio altera un cálculo de dinero, impuestos, saldos o cierres.
+- Modifica datos reales, permisos o seguridad.
+- Cambia un contrato con otro sistema: archivos, APIs, colas.
+- Es difícil de revertir: datos, esquemas, mensajes enviados.
+- La regla que cambia vive en varios lugares.
 - La causa no cuadra con el síntoma, o algo sorprendió.
+
+Tocar un dominio delicado sin cambiar su lógica (un texto, un label, un
+estilo, un log en la pantalla de facturación) no es señal de rigor.

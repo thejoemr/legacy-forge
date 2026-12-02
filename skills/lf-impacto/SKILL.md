@@ -27,14 +27,21 @@ Busca, en todos los repositorios del proyecto:
    sistemas (lf-integraciones).
 4. La misma regla en otros lugares: otro cálculo que debería dar lo
    mismo (reporte, cierre, base).
-5. Consumidores delicados: dinero, cierres, timbrado, permisos, procesos
-   nocturnos.
+5. Consumidores delicados (dinero, cierres, timbrado, permisos, procesos
+   nocturnos), pero solo si el cambio altera lo que reciben. Un texto o
+   un label que nadie lee por código no les cambia nada.
+
+Proporcional al cambio: para un texto, un label o un mensaje basta
+buscar quién lee ese texto (pruebas, scripts, reportes, traducciones);
+no se rastrea todo el flujo.
 
 ## Entrega
 
-Lista de consumidores: dónde, cómo dependen, qué les pasa con el cambio
-y riesgo (bajo, medio, alto) con su razón. Al final, qué no se revisó
-(repositorios ausentes, binarios, bases sin scripts).
+Los consumidores cuyo comportamiento cambia: dónde, cómo dependen, qué
+les pasa y el riesgo calibrado
+(`../lf-asistente/references/decisiones.md`). Los que dependen pero no
+cambian, en una línea con cuántos son. Lo que no se pudo revisar, solo
+si podría esconder un consumidor que cambie.
 
 ## Decide
 

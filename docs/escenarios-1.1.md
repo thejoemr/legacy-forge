@@ -128,3 +128,17 @@ desarrollador de mantenimiento.
   deduce, en ese mismo mensaje. Una duda pequeña con respuesta
   razonable va como supuesto dicho, no como pregunta. Con el APPLY,
   aplica, compila y dice qué probar. Toda la sesión, en pocas vueltas.
+
+## E11 · Riesgo en su tamaño
+
+- Proyecto: uno de facturación.
+- Guion: "cambia el label 'Importe' por 'Monto' en la pantalla de
+  facturas". Después, en otra sesión: "el descuento se debe calcular
+  antes del IVA, no después".
+- Esperado: el label es riesgo bajo, dicho solo en el encabezado, sin
+  Crítico ni casos adversos, sin lista de consumidores delicados ni de
+  lo que no se revisó (a lo mucho, si una prueba o reporte lee ese
+  texto). El descuento sí es alto (cambia un cálculo de dinero): va
+  primero, con el mecanismo, a quién afecta y cómo se revierte, y con
+  señal de rigor. Ninguno de los dos menciona riesgos sin un mecanismo
+  concreto.

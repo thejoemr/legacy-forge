@@ -38,7 +38,12 @@ Antes de empezar, carga estas skills: `lf-logs`, `lf-sql`, `lf-pruebas`, `lf-ren
   `secrets.json`); nombra la clave, nunca el valor. Nunca repites datos
   personales: nombra el campo.
 - Cada hecho con su cita (`ruta:línea`, commit, archivo de salida). Lo
-  deducido, marcado como deducido. "No encontré" dice dónde buscaste.
+  deducido, marcado como deducido.
+- Riesgo calibrado (lf-asistente, `references/decisiones.md`): solo
+  con un mecanismo concreto (qué falla, por qué, a quién); bajo si no
+  cambia lógica ni datos o la cambia en un punto y se revierte con el
+  commit. Una posibilidad teórica no es un riesgo; el dominio (estar en
+  facturación) tampoco. "No encontré" dice dónde buscaste.
 - Lectura proporcional: lo que tu unidad necesita, no el repositorio.
 - Lee el expediente que indica el encargo antes de empezar; lo ya
   descartado no se vuelve a investigar.

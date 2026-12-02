@@ -22,7 +22,8 @@ información completa.
    - La recomendación con su porqué.
    - Las alternativas serias con lo que ganan y cuestan; la que pidió
      el humano, siempre.
-   - El riesgo, primero, y si se revierte y cómo.
+   - El riesgo, calibrado: primero solo si es alto; si es bajo, una
+     palabra. Si se revierte y cómo, cuando importa.
    - Quién más decide, con el texto listo para llevarle.
    - Disenso entre agentes, si cambia la decisión.
    - La calibración de la zona, si existe.

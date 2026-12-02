@@ -30,7 +30,10 @@ Lo necesario para decidir el APPLY, sin relleno ni tope de líneas:
   cada desviación con su porqué. Si es código nuevo, el fragmento clave
   (firma y forma) para que el humano juzgue el estilo antes del APPLY.
 - Archivos, y cómo se editará cada heredado (lf-legado).
-- Riesgo y su razón; consumidores delicados.
+- Riesgo calibrado (`../lf-asistente/references/decisiones.md`): en lo
+  bajo basta el encabezado; en medio o alto, el mecanismo concreto, a
+  quién afecta y cómo se comprueba. Los consumidores, solo los que
+  cambian de comportamiento.
 - Cómo se probará (lf-pruebas).
 - Si hay refactor que cabe (lf-refactor), va como cambio aparte y
   primero, con su propio APPLY.

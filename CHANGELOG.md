@@ -6,7 +6,7 @@
 
 
 
-## Sin publicar · El asistente investiga y deduce; lo sencillo, sencillo
+## Sin publicar · El asistente investiga y deduce; lo sencillo, sencillo; riesgo en su tamaño
 
 Base: uso real. Un requerimiento sencillo se volvía una sesión enorme;
 el asistente no buscaba, no deducía ni relacionaba la información, y
@@ -46,7 +46,17 @@ agentes.
   `lf-cambio` (revisas tu diff; Verificadores con señal de rigor),
   `lf-simulacion`, `lf-pruebas`, `lf-disentimiento`, `lf-negociacion`,
   `lf-debate`, las instrucciones de Codex y el README.
-- `docs/escenarios-1.1.md`: E10.
+- Riesgo calibrado (`decisiones.md`): el riesgo es un mecanismo
+  concreto de este cambio (qué falla, por qué, a quién, qué tan probable,
+  grave, detectable y reversible); sin mecanismo, no se menciona. Bajo
+  (texto, label, estilo, log, configuración, una condición puntual que
+  se revierte con el commit): solo la palabra. Medio: el mecanismo y cómo
+  se comprueba. Alto: primero, con a quién afecta y cómo se revierte.
+  Las señales de rigor cuentan por lo que el cambio hace, no por el
+  dominio: un label en facturación no es señal. `entrega.md`,
+  `lf-cambio`, `lf-decision`, `lf-impacto` (proporcional al cambio; solo
+  consumidores que cambian) y los agentes, alineados.
+- `docs/escenarios-1.1.md`: E10 y E11.
 
 ## Sin publicar · Calidad del mensaje, no topes de líneas
 
