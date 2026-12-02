@@ -37,9 +37,10 @@ Técnicas de caja negra, las que apliquen:
   reciclado a media operación, reloj distinto entre servidor y base,
   configuración que difiere.
 
-Un caso por encargo al Simulador.
+Uno o dos casos los recorres tú. Muchos casos o varios contextos: un
+caso por encargo a un Simulador, en paralelo.
 
-## Recorrer un caso (el Simulador)
+## Recorrer un caso (tú o el Simulador)
 
 1. Fija la entrada y el contexto de ambiente.
 2. Recorre el código paso a paso con esos valores: cada condición, qué

@@ -23,8 +23,8 @@ D3 no entra en "discrepo y cumplo": eso no se hace.
 
 ## Vigilar la señal
 
-Al iniciar en una zona con registros vigentes, un Investigador revisa si
-alguna señal se cumplió (o el asistente lo nota en el trabajo). Si se
+Al iniciar en una zona con registros vigentes, el asistente revisa si
+alguna señal se cumplió, o lo nota en el trabajo. Si se
 cumplió: una línea al humano, con la evidencia. Reabrir lo decide él.
 
 ## Disenso entre agentes

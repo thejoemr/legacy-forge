@@ -16,6 +16,10 @@
   objeción (lf-disentimiento). Solo D3 se queda fuera.
 - Sugerencias: el asistente las ordena y presenta pocas, pero dice
   cuántas más tiene; aceptar o rechazar es D1 (lf-sugerencias).
+- Supuestos: si la lógica o el código dejan clara una respuesta y
+  equivocarse se corrige fácil, es D0: se toma, se dice como supuesto y
+  se sigue. Se vuelve pregunta solo si nada lo deduce o si suponer mal
+  cuesta caro de deshacer.
 - Rigor y atajos: el orden de investigación es D0; si un atajo deja un
   riesgo sin comprobar, se dice. Con una señal de rigor no hay atajo
   (lf-alcance). El humano puede pedir más rigor siempre.

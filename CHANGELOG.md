@@ -5,6 +5,49 @@
 
 
 
+
+## Sin publicar · El asistente investiga y deduce; lo sencillo, sencillo
+
+Base: uso real. Un requerimiento sencillo se volvía una sesión enorme;
+el asistente no buscaba, no deducía ni relacionaba la información, y
+ante una duda pequeña la delegaba al humano. Causas: la regla de
+`lf-orquestacion` hacía que todo lo que exige leer el sistema lo hiciera
+un agente, y el asistente solo leía para comprobar citas, así que quien
+veía el panorama nunca leía el código; los agentes trabajaban aislados,
+sin lo que sabían los demás; los flujos tenían los mismos pasos para
+todo (en un requerimiento sencillo, más de diez instancias de agentes y
+tres o cuatro vueltas con el humano); y ninguna regla decía "si la
+lógica lo deja claro, actúa". Decisión del humano: reemplaza la de
+"agentes por definición, no por umbrales" de la propuesta de director y
+agentes.
+
+- `lf-orquestacion`: investigas tú por defecto (lees, sigues la cadena,
+  cruzas, simulas en tu cabeza y concluyes); un agente solo cuando
+  aporta algo que tú leyendo no (cubrir mucho en paralelo, una salida
+  larga, ojos independientes con señal de rigor, varios casos o
+  contextos, varias opciones a fondo, mucho historial, documentos). "Si
+  dudas entre leerlo tú o lanzar un agente, léelo tú." Los encargos
+  llevan lo que ya sabes, para que el agente relacione; solo el Crítico
+  y el disenso van sin tu conclusión. El expediente, solo cuando hace
+  falta.
+- `lf-asistente`, "Cómo trabajas": tamaño primero, investigas tú, regla
+  de duda (si el código, la configuración, el historial, la memoria o
+  la lógica lo dejan claro, actúas y dices que lo dedujiste; una duda
+  pequeña con respuesta razonable va como supuesto dicho; se pregunta
+  solo lo que no se deduce o lo que, mal supuesto, cuesta caro).
+- `flujos.md`: el tamaño decide el camino. Sencillo: lees el punto, el
+  precedente y quién más lo usa; la solución mínima, simulada;
+  planteamiento con APPLY; aplicar, compilar, revisar tu diff y decir
+  qué probar. Mediano o grande, con los agentes que aportan.
+- `lf-alcance`: se dimensiona al empezar, con una lectura rápida.
+- `decisiones.md`: un supuesto razonable y fácil de corregir es D0.
+- Ajustes en `lf-comunicacion`, `lf-delegacion`, `lf-solucion` (la
+  ficha de convenciones, escrita solo en medianos y grandes),
+  `lf-cambio` (revisas tu diff; Verificadores con señal de rigor),
+  `lf-simulacion`, `lf-pruebas`, `lf-disentimiento`, `lf-negociacion`,
+  `lf-debate`, las instrucciones de Codex y el README.
+- `docs/escenarios-1.1.md`: E10.
+
 ## Sin publicar · Calidad del mensaje, no topes de líneas
 
 Base: uso real. Los topes de longitud dejaban las explicaciones

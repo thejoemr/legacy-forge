@@ -11,7 +11,7 @@
 </p>
 
 <p align="center"><b>Un asistente para mantener software heredado.</b><br>
-El asistente plantea · los agentes investigan · <b>tú decides</b>.<br>
+El asistente investiga y plantea · <b>tú decides</b>.<br>
 Ningún archivo cambia sin que escribas <code>APPLY</code>.</p>
 
 <p align="center"><img src="docs/arte/separador.svg" alt="" width="960"></p>
@@ -50,12 +50,13 @@ Dos pasos se hacen una sola vez; los otros dos, en cada requerimiento:
 Heredaste un sistema. Nadie sabe bien cómo funciona, el que lo escribió
 ya no está y un cambio mal hecho puede tumbar la facturación del mes.
 
-LegacyForge le da a tu asistente (Claude Code, GitHub Copilot o Codex)
-una **party de 13 agentes de solo lectura** que investigan, simulan,
-evalúan y redactan, y **12 guardianes** (hooks) que hacen cumplir las
-reglas aunque el modelo se equivoque. El asistente junta lo que
-encontraron y te lo presenta con una recomendación. **Tú eres quien
-decide.**
+LegacyForge convierte a tu asistente (Claude Code, GitHub Copilot o
+Codex) en un desarrollador senior de mantenimiento: lee el código,
+relaciona lo que encuentra, deduce antes de preguntarte y resuelve lo
+sencillo de forma sencilla. Cuando el trabajo es amplio o pide ojos
+independientes, se apoya en una **party de 13 agentes de solo
+lectura**, y **12 guardianes** (hooks) hacen cumplir las reglas aunque
+el modelo se equivoque. **Tú eres quien decide.**
 
 | Regla del juego | Qué significa |
 |---|---|
@@ -369,9 +370,11 @@ empieza donde te quedaste.
   <img src="docs/arte/party.svg" alt="Los 13 agentes de LegacyForge" width="960">
 </p>
 
-Todos son de solo lectura y no hablan contigo: hablan con el asistente.
-Cada uno es una instancia por unidad de trabajo y devuelve un informe con
-cinco secciones: **Respuesta, Evidencia, Confianza, No revisado y Para
+El asistente investiga él mismo; los agentes entran cuando aportan algo
+que él leyendo no: cubrir varios proyectos o capas en paralelo, ojos
+independientes con dinero, datos o contratos de por medio, o leer una
+salida enorme. Todos son de solo lectura y no hablan contigo: hablan
+con el asistente. Cada uno devuelve un informe con cinco secciones: **Respuesta, Evidencia, Confianza, No revisado y Para
 decidir**.
 
 | Agente | Una instancia por |

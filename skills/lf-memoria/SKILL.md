@@ -41,7 +41,8 @@ Solo lo confirmado que costó averiguar:
 
 ## Cómo
 
-1. Al confirmar algo, anótalo en `pendientes.md` del expediente (D0).
+1. Al confirmar algo, anótalo en `pendientes.md` del expediente si lo
+   hay; si no, tenlo presente para la siguiente pausa (D0).
 2. Guarda cuando hay una pausa natural o al cerrar, y dile en una línea
    qué guardaste: "guardé que el folio fiscal lo genera el timbrado".
 3. Si el humano corrige u olvida algo, se corrige o se borra en ese

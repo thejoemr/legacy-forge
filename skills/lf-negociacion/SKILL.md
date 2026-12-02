@@ -22,7 +22,7 @@ negocia con nadie.
    temporal con su deuda, otra vía que atiende el mismo interés.
 3. Criterios objetivos: evidencia neutral que ambos aceptarían (cuánto
    tardó algo parecido, volumen real, incidentes previos, lo que dice el
-   contrato o la norma). Los busca un Investigador si están en el
+   contrato o la norma). Los busca el asistente si están en el
    sistema.
 4. Lo que no se negocia: D3 (por ejemplo, saltarse pruebas en algo que
    toca dinero) dicho como límite, con la alternativa.

@@ -8,7 +8,8 @@ disable-model-invocation: true
 
 Cuando el humano dice que terminó un requerimiento. Se usa al final de
 cada uno; no tiene pareja al empezar (para empezar basta contar lo que
-se necesita). Todo sale del expediente; no se relee el sistema.
+se necesita). Todo sale de la conversación y del expediente, si lo hubo; no se
+relee el sistema.
 
 ## 1. Revisar (D0)
 

@@ -66,8 +66,9 @@ Termina tu turno. El humano escribe APPLY en el chat.
   reescriba nada (`--check`, `--verify-no-changes`, `--dry-run` o
   equivalente). Lo que marque en líneas tuyas se corrige; lo que ya
   estaba en el archivo, no.
-- Un Verificador por archivo o consumidor, en paralelo, con la ficha de
-  convenciones en el encargo.
+- Revisa tu propio diff contra los consumidores y las convenciones. Con
+  señal de rigor o muchos archivos, además, un Verificador por archivo o
+  consumidor, en paralelo, con la ficha de convenciones en el encargo.
 - Una desviación de estilo en lo que escribiste se corrige en el mismo
   archivo sin nuevo APPLY (es parte del mismo cambio) y se dice en una
   línea; si cambia lo que hace el código, se vuelve a plantear.
